@@ -1,0 +1,48 @@
+import 'package:flutter/material.dart';
+
+import 'admin_shell.dart';
+
+import 'admin_dashboard.dart';
+
+class FindyAdminApp extends StatelessWidget {
+  const FindyAdminApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: FindyColors.primary,
+          brightness: Brightness.dark,
+        ).copyWith(
+          primary: FindyColors.primary,
+          onPrimary: Colors.white,
+          secondary: FindyColors.accent,
+          surface: FindyColors.bg,
+        );
+
+    return Theme(
+      data: ThemeData(
+        useMaterial3: true,
+        colorScheme: scheme,
+        scaffoldBackgroundColor: FindyColors.bg,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: FindyColors.bg,
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+        ),
+        navigationRailTheme: const NavigationRailThemeData(
+          backgroundColor: FindyColors.bg,
+          indicatorColor: FindyColors.primary,
+        ),
+        navigationDrawerTheme: const NavigationDrawerThemeData(
+          backgroundColor: FindyColors.bg,
+          indicatorColor: FindyColors.primary,
+        ),
+        inputDecorationTheme: const InputDecorationTheme(
+          border: OutlineInputBorder(),
+        ),
+      ),
+      child: const AdminShell(),
+    );
+  }
+}
