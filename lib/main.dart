@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'admin/admin_app.dart';
 
 // TEAMMATE'S HOME SCREEN
@@ -6,6 +7,7 @@ import 'screens/home/homePage.dart' hide AppColors;
 
 // MY THEME
 import 'core/constants/app_colors.dart';
+import 'app/app_settings.dart';
 
 // MY AUTHENTICATION SCREENS
 import 'features/auth/login_screen.dart';
@@ -19,23 +21,77 @@ import 'features/items/post_found_item_screen.dart';
 import 'features/items/post_lost_item_screen.dart';
 import 'screens/communities/browseScreen.dart';
 import 'screens/communities/communities_dashboard/community_shell.dart';
+import 'profile/settings_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  final AppSettings _settings = AppSettings();
+
+  @override
+  void initState() {
+    super.initState();
+    _settings.addListener(_onSettingsChanged);
+  }
+
+  @override
+  void dispose() {
+    _settings
+      ..removeListener(_onSettingsChanged)
+      ..dispose();
+    super.dispose();
+  }
+
+  void _onSettingsChanged() {
+    if (mounted) setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Findy',
       debugShowCheckedModeBanner: false,
+      themeMode: _settings.themeMode,
+      locale: _settings.locale,
+      supportedLocales: const [
+        Locale('en'),
+        Locale('fr'),
+        Locale('ar'),
+      ],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
 
-      // MY DARK BURGUNDY THEME
+      // Light theme used when selected in profile settings.
       theme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.light,
+        scaffoldBackgroundColor: const Color(0xFFFFF7F8),
+        colorScheme: const ColorScheme.light(
+          primary: AppColors.primary,
+          secondary: AppColors.accent,
+          surface: Colors.white,
+          onSurface: Color(0xFF280C14),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFFFF7F8),
+          foregroundColor: Color(0xFF280C14),
+          centerTitle: true,
+        ),
+      ),
+      darkTheme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
         scaffoldBackgroundColor: AppColors.background,
@@ -49,6 +105,10 @@ class MyApp extends StatelessWidget {
           foregroundColor: AppColors.text,
           centerTitle: true,
         ),
+      ),
+      builder: (context, child) => AppSettingsScope(
+        settings: _settings,
+        child: child!,
       ),
 
       // FIRST SCREEN: MY LOGIN SCREEN
@@ -76,6 +136,7 @@ class MyApp extends StatelessWidget {
 
         // My enterprise screen
         '/create-community': (context) => const CreateCommunityScreen(),
+        '/settings': (context) => const SettingsScreen(),
       },
     );
   }

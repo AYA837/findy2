@@ -27,10 +27,14 @@
 // here – they belong to the app shell (same as the Home / Browse pages).
 // ============================================================================
 
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hello_ensia/features/auth/login_screen.dart';
 import 'package:hello_ensia/screens/communities/item_details_page.dart';
+import 'package:hello_ensia/app/app_settings.dart';
+import 'package:hello_ensia/profile/settings_screen.dart';
 
 // TODO: adjust this path/class name to match your real login page file.
 
@@ -79,11 +83,13 @@ class UserProfile {
   final String fullName;
   final String email;
   final String? photoUrl; // null -> we show the initials avatar
+  final Uint8List? photoBytes;
 
   const UserProfile({
     required this.fullName,
     required this.email,
     this.photoUrl,
+    this.photoBytes,
   });
 
   /// "Amira Mansouri" -> "AM". Computed here so widgets stay dumb.
@@ -209,6 +215,28 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final settings = AppSettingsScope.maybeOf(context);
+    if (settings != null) {
+      return ListenableBuilder(
+        listenable: settings,
+        builder: (context, _) => _buildProfile(
+          context,
+          UserProfile(
+            fullName: settings.hasCustomFullName
+                ? settings.fullName
+                : user.fullName,
+            email: user.email,
+            photoUrl: user.photoUrl,
+            photoBytes: settings.profilePhoto ?? user.photoBytes,
+          ),
+        ),
+      );
+    }
+
+    return _buildProfile(context, user);
+  }
+
+  Widget _buildProfile(BuildContext context, UserProfile displayedUser) {
     final handleItemTap =
         onItemTap ?? (item) => _openItemDetails(context, item);
 
@@ -222,7 +250,10 @@ class ProfilePage extends StatelessWidget {
           slivers: [
             // ---- Title row: back button + "Your profile" + settings icon --
             SliverToBoxAdapter(
-              child: _TopBar(onSettingsTap: onSettingsTap),
+              child: _TopBar(
+                onSettingsTap: onSettingsTap ??
+                    () => _openSettings(context, displayedUser.fullName),
+              ),
             ),
 
             // ---- User card (avatar, name, email, change photo, edit) -----
@@ -230,9 +261,11 @@ class ProfilePage extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: _S.lg),
                 child: _UserCard(
-                  user: user,
-                  onEditTap: onEditProfileTap,
-                  onChangePhotoTap: onChangePhotoTap,
+                  user: displayedUser,
+                  onEditTap: onEditProfileTap ??
+                      () => _openSettings(context, displayedUser.fullName),
+                  onChangePhotoTap: onChangePhotoTap ??
+                      () => _openSettings(context, displayedUser.fullName),
                 ),
               ),
             ),
@@ -325,6 +358,16 @@ class ProfilePage extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => LoginScreen()),
+    );
+  }
+
+  void _openSettings(BuildContext context, String initialName) {
+    Navigator.of(
+      context,
+    ).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SettingsScreen(initialName: initialName),
+      ),
     );
   }
 }
@@ -618,9 +661,12 @@ class _Avatar extends StatelessWidget {
             backgroundColor: _C.primary,
             // TODO(BL): swap for CachedNetworkImageProvider if you use
             // network photos (better caching).
-            backgroundImage:
-                user.photoUrl != null ? NetworkImage(user.photoUrl!) : null,
-            child: user.photoUrl == null
+            backgroundImage: user.photoBytes != null
+                ? MemoryImage(user.photoBytes!)
+                : user.photoUrl != null
+                ? NetworkImage(user.photoUrl!)
+                : null,
+            child: user.photoBytes == null && user.photoUrl == null
                 ? Text(
                     user.initials,
                     style: GoogleFonts.plusJakartaSans(
