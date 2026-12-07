@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'admin/admin_app.dart';
 
 // TEAMMATE'S HOME SCREEN
@@ -23,24 +23,28 @@ import 'screens/communities/browseScreen.dart';
 import 'screens/communities/communities_dashboard/community_shell.dart';
 import 'profile/settings_screen.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const MyApp());
+  final settings = await AppSettings.load();
+  runApp(MyApp(settings: settings));
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, this.settings});
+
+  final AppSettings? settings;
 
   @override
   State<MyApp> createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
-  final AppSettings _settings = AppSettings();
+  late final AppSettings _settings;
 
   @override
   void initState() {
     super.initState();
+    _settings = widget.settings ?? AppSettings();
     _settings.addListener(_onSettingsChanged);
   }
 
@@ -63,16 +67,8 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       themeMode: _settings.themeMode,
       locale: _settings.locale,
-      supportedLocales: const [
-        Locale('en'),
-        Locale('fr'),
-        Locale('ar'),
-      ],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
 
       // Light theme used when selected in profile settings.
       theme: ThemeData(
@@ -106,10 +102,8 @@ class _MyAppState extends State<MyApp> {
           centerTitle: true,
         ),
       ),
-      builder: (context, child) => AppSettingsScope(
-        settings: _settings,
-        child: child!,
-      ),
+      builder: (context, child) =>
+          AppSettingsScope(settings: _settings, child: child!),
 
       // FIRST SCREEN: MY LOGIN SCREEN
       home: const LoginScreen(),

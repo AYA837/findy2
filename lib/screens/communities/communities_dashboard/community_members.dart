@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import 'community_home.dart';
 import 'mock_data.dart';
@@ -19,23 +20,25 @@ class _MembersPageState extends State<MembersPage> {
   bool _showRequests = false;
 
   Future<void> _remove(Member m) async {
+    final l10n = AppLocalizations.of(context);
     final ok = await confirmDialog(
       context,
-      title: 'Remove member?',
-      message: '${m.name} will be removed from this community.',
-      confirmLabel: 'Remove',
+      title: l10n.removeMemberQuestion,
+      message: l10n.removeMemberConfirmation(m.name),
+      confirmLabel: l10n.remove,
     );
     if (ok) AppData.instance.removeMember(m);
   }
 
   Future<void> _decide(JoinRequest q, {required bool approve}) async {
+    final l10n = AppLocalizations.of(context);
     final ok = await confirmDialog(
       context,
-      title: approve ? 'Approve request?' : 'Reject request?',
+      title: approve ? l10n.approveRequestQuestion : l10n.rejectRequestQuestion,
       message: approve
-          ? '${q.name} will become a member of the community.'
-          : '${q.name} will not be able to join with this request.',
-      confirmLabel: approve ? 'Approve' : 'Reject',
+          ? l10n.approveRequestConfirmation(q.name)
+          : l10n.rejectRequestConfirmation(q.name),
+      confirmLabel: approve ? l10n.approve : l10n.reject,
     );
     if (!ok) return;
     if (approve) {
@@ -46,6 +49,7 @@ class _MembersPageState extends State<MembersPage> {
   }
 
   void _openDetails(Member m) {
+    final l10n = AppLocalizations.of(context);
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -64,15 +68,15 @@ class _MembersPageState extends State<MembersPage> {
             children: [
               // The phone number is only shown here (details), not in the list,
               // so the admin sees it only when they open a member on purpose.
-              InfoRow('Phone', m.phone),
-              InfoRow('Joined', fmtDate(m.joined)),
+              InfoRow(l10n.phoneNumber, m.phone),
+              InfoRow(l10n.joined, fmtDate(context, m.joined)),
             ],
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Close'),
+            child: Text(l10n.close),
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: FindyColors.red),
@@ -80,7 +84,7 @@ class _MembersPageState extends State<MembersPage> {
               Navigator.pop(ctx);
               _remove(m);
             },
-            child: const Text('Remove'),
+            child: Text(l10n.remove),
           ),
         ],
       ),
@@ -96,7 +100,8 @@ class _MembersPageState extends State<MembersPage> {
     );
   }
 
-  Widget _memberList(AppData d) {
+  Widget _memberList(BuildContext context, AppData d) {
+    final l10n = AppLocalizations.of(context);
     final q = _query.trim().toLowerCase();
     final list = d.members
         .where((m) => q.isEmpty || m.name.toLowerCase().contains(q))
@@ -105,17 +110,17 @@ class _MembersPageState extends State<MembersPage> {
       children: [
         TextField(
           onChanged: (v) => setState(() => _query = v),
-          decoration: const InputDecoration(
-            hintText: 'Search members',
+          decoration: InputDecoration(
+            hintText: l10n.searchMembers,
             prefixIcon: Icon(Icons.search),
           ),
         ),
         const SizedBox(height: 16),
         if (list.isEmpty)
-          const Padding(
-            padding: EdgeInsets.all(32),
+          Padding(
+            padding: const EdgeInsets.all(32),
             child: Text(
-              'No members found',
+              l10n.noMembersFound,
               style: TextStyle(color: FindyColors.muted),
             ),
           ),
@@ -141,7 +146,7 @@ class _MembersPageState extends State<MembersPage> {
                           ),
                         ),
                         Text(
-                          'Joined ${fmtDate(m.joined)}',
+                          l10n.joinedDate(fmtDate(context, m.joined)),
                           style: const TextStyle(
                             color: FindyColors.muted,
                             fontSize: 12.5,
@@ -151,7 +156,7 @@ class _MembersPageState extends State<MembersPage> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Remove member',
+                    tooltip: l10n.removeMemberAction,
                     onPressed: () => _remove(m),
                     icon: const Icon(
                       Icons.person_remove_outlined,
@@ -166,25 +171,23 @@ class _MembersPageState extends State<MembersPage> {
     );
   }
 
-  Widget _requestList(AppData d) {
+  Widget _requestList(BuildContext context, AppData d) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       children: [
         if (!d.requiresApproval)
-          const Padding(
-            padding: EdgeInsets.only(bottom: 12),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
             child: Text(
-              'This community is public, so people join instantly. Turn on "Require approval" in Settings to review new requests.',
-              style: TextStyle(
-                color: FindyColors.muted,
-                fontSize: 12.5,
-              ),
+              l10n.publicCommunityApprovalHint,
+              style: TextStyle(color: FindyColors.muted, fontSize: 12.5),
             ),
           ),
         if (d.requests.isEmpty)
-          const Padding(
-            padding: EdgeInsets.all(32),
+          Padding(
+            padding: const EdgeInsets.all(32),
             child: Text(
-              'No pending requests',
+              l10n.noPendingRequests,
               style: TextStyle(color: FindyColors.muted),
             ),
           ),
@@ -211,7 +214,9 @@ class _MembersPageState extends State<MembersPage> {
                               ),
                             ),
                             Text(
-                              'Requested ${fmtDate(r.requestedOn)}',
+                              l10n.requestedDate(
+                                fmtDate(context, r.requestedOn),
+                              ),
                               style: const TextStyle(
                                 color: FindyColors.muted,
                                 fontSize: 12.5,
@@ -220,7 +225,7 @@ class _MembersPageState extends State<MembersPage> {
                           ],
                         ),
                       ),
-                      const StatusChip('Pending', FindyColors.amber),
+                      StatusChip(l10n.pending, FindyColors.amber),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -229,12 +234,12 @@ class _MembersPageState extends State<MembersPage> {
                     children: [
                       OutlinedButton(
                         onPressed: () => _decide(r, approve: false),
-                        child: const Text('Reject'),
+                        child: Text(l10n.reject),
                       ),
                       const SizedBox(width: 10),
                       FilledButton(
                         onPressed: () => _decide(r, approve: true),
-                        child: const Text('Approve'),
+                        child: Text(l10n.approve),
                       ),
                     ],
                   ),
@@ -251,24 +256,28 @@ class _MembersPageState extends State<MembersPage> {
     return ListenableBuilder(
       listenable: AppData.instance,
       builder: (context, _) {
+        final l10n = AppLocalizations.of(context);
         final d = AppData.instance;
         return ListView(
           padding: const EdgeInsets.all(20),
           children: [
             PageHeader(
-              title: 'Members',
-              subtitle: '${d.members.length} in the community',
+              title: l10n.members,
+              subtitle: l10n.communityMembersCount(d.members.length),
             ),
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                _tabChip('Members (${d.members.length})', false),
-                _tabChip('Requests (${d.requests.length})', true),
+                _tabChip(l10n.memberCountTab(d.members.length), false),
+                _tabChip(l10n.requestCountTab(d.requests.length), true),
               ],
             ),
             const SizedBox(height: 16),
-            if (_showRequests) _requestList(d) else _memberList(d),
+            if (_showRequests)
+              _requestList(context, d)
+            else
+              _memberList(context, d),
           ],
         );
       },
@@ -290,14 +299,18 @@ class SettingsPage extends StatefulWidget {
 class _SettingsPageState extends State<SettingsPage> {
   final _d = AppData.instance;
   late final TextEditingController _name = TextEditingController(text: _d.name);
-  late final TextEditingController _description =
-      TextEditingController(text: _d.description);
-  late final TextEditingController _phone =
-      TextEditingController(text: _d.phone);
-  late final TextEditingController _address =
-      TextEditingController(text: _d.address);
-  late final TextEditingController _guidelines =
-      TextEditingController(text: _d.guidelines);
+  late final TextEditingController _description = TextEditingController(
+    text: _d.description,
+  );
+  late final TextEditingController _phone = TextEditingController(
+    text: _d.phone,
+  );
+  late final TextEditingController _address = TextEditingController(
+    text: _d.address,
+  );
+  late final TextEditingController _guidelines = TextEditingController(
+    text: _d.guidelines,
+  );
   final _formKey = GlobalKey<FormState>();
 
   @override
@@ -311,6 +324,7 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   void _save() {
+    final l10n = AppLocalizations.of(context);
     if (!_formKey.currentState!.validate()) return;
     _d.updateInfo(
       newName: _name.text.trim(),
@@ -319,9 +333,9 @@ class _SettingsPageState extends State<SettingsPage> {
       newAddress: _address.text.trim(),
       newGuidelines: _guidelines.text.trim(),
     );
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Community information saved')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.communityInformationSaved)));
   }
 
   // The selected photo is now Uint8List data, not a file path.
@@ -333,31 +347,32 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   Future<void> _delete() async {
+    final l10n = AppLocalizations.of(context);
     final ok = await confirmDialog(
       context,
-      title: 'Delete community?',
-      message:
-          'This will delete "${_d.name}" and remove all of its members and reports. This cannot be undone.',
-      confirmLabel: 'Delete',
+      title: l10n.deleteCommunityQuestion,
+      message: l10n.deleteCommunityConfirmation(_d.name),
+      confirmLabel: l10n.delete,
     );
     if (ok) _d.deleteCommunity();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final d = _d;
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        const PageHeader(title: 'Community settings', subtitle: 'Manage'),
+        PageHeader(title: l10n.communitySettings, subtitle: l10n.manage),
         FindyCard(
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Community photo',
+                Text(
+                  l10n.communityPhoto,
                   style: TextStyle(fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 10),
@@ -376,15 +391,15 @@ class _SettingsPageState extends State<SettingsPage> {
                           ),
                           label: Text(
                             d.communityPhoto == null
-                                ? 'Add photo'
-                                : 'Change photo',
+                                ? l10n.addPhoto
+                                : l10n.changePhoto,
                           ),
                         ),
                         if (d.communityPhoto != null)
                           TextButton(
                             onPressed: () =>
                                 setState(() => d.setCommunityPhoto(null)),
-                            child: const Text('Remove'),
+                            child: Text(l10n.remove),
                           ),
                       ],
                     ),
@@ -393,37 +408,33 @@ class _SettingsPageState extends State<SettingsPage> {
                 const SizedBox(height: 18),
                 TextFormField(
                   controller: _name,
-                  decoration: const InputDecoration(
-                    labelText: 'Community name',
-                  ),
+                  decoration: InputDecoration(labelText: l10n.communityName),
                   validator: (v) =>
-                      (v ?? '').trim().isEmpty ? 'Name is required' : null,
+                      (v ?? '').trim().isEmpty ? l10n.nameIsRequired : null,
                 ),
                 const SizedBox(height: 14),
                 TextFormField(
                   controller: _description,
                   maxLines: 3,
-                  decoration: const InputDecoration(
-                    labelText: 'Description',
-                  ),
+                  decoration: InputDecoration(labelText: l10n.description),
                   validator: (v) => (v ?? '').trim().isEmpty
-                      ? 'Description is required'
+                      ? l10n.descriptionIsRequired
                       : null,
                 ),
                 const SizedBox(height: 14),
                 TextFormField(
                   controller: _phone,
                   keyboardType: TextInputType.phone,
-                  decoration: const InputDecoration(
-                    labelText: 'Phone number',
+                  decoration: InputDecoration(
+                    labelText: l10n.phoneNumber,
                     prefixIcon: Icon(Icons.phone_outlined),
                   ),
                 ),
                 const SizedBox(height: 14),
                 TextFormField(
                   controller: _address,
-                  decoration: const InputDecoration(
-                    labelText: 'Address',
+                  decoration: InputDecoration(
+                    labelText: l10n.address,
                     prefixIcon: Icon(Icons.place_outlined),
                   ),
                 ),
@@ -431,10 +442,9 @@ class _SettingsPageState extends State<SettingsPage> {
                 TextFormField(
                   controller: _guidelines,
                   maxLines: 6,
-                  decoration: const InputDecoration(
-                    labelText: 'Community guidelines',
-                    helperText:
-                        'What members can post and how they should behave.',
+                  decoration: InputDecoration(
+                    labelText: l10n.communityGuidelines,
+                    helperText: l10n.communityGuidelinesHelper,
                     alignLabelWithHint: true,
                   ),
                 ),
@@ -442,7 +452,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 FilledButton.icon(
                   onPressed: _save,
                   icon: const Icon(Icons.save_outlined),
-                  label: const Text('Save changes'),
+                  label: Text(l10n.saveChanges),
                 ),
               ],
             ),
@@ -453,17 +463,17 @@ class _SettingsPageState extends State<SettingsPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Membership',
+              Text(
+                l10n.membership,
                 style: TextStyle(fontWeight: FontWeight.w800),
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Require approval to join'),
+                title: Text(l10n.requireApprovalToJoin),
                 subtitle: Text(
                   d.requiresApproval
-                      ? 'Private: you approve or reject each request.'
-                      : 'Public: anyone can join instantly.',
+                      ? l10n.privateApprovalDescription
+                      : l10n.publicJoinDescription,
                   style: const TextStyle(color: FindyColors.muted),
                 ),
                 value: d.requiresApproval,
@@ -479,9 +489,9 @@ class _SettingsPageState extends State<SettingsPage> {
             children: [
               Row(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Community status',
+                      l10n.communityStatus,
                       style: TextStyle(fontWeight: FontWeight.w800),
                     ),
                   ),
@@ -489,14 +499,11 @@ class _SettingsPageState extends State<SettingsPage> {
                 ],
               ),
               const SizedBox(height: 6),
-              InfoRow('Admin', d.creator),
-              InfoRow('Created', fmtDate(d.createdOn)),
-              const Text(
-                'Approved by Findy Admin. Visible to users and open to join.',
-                style: TextStyle(
-                  color: FindyColors.muted,
-                  fontSize: 12.5,
-                ),
+              InfoRow(l10n.admin, d.creator),
+              InfoRow(l10n.created, fmtDate(context, d.createdOn)),
+              Text(
+                l10n.approvedByFindyAdmin,
+                style: TextStyle(color: FindyColors.muted, fontSize: 12.5),
               ),
             ],
           ),
@@ -506,20 +513,17 @@ class _SettingsPageState extends State<SettingsPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Danger zone',
+              Text(
+                l10n.dangerZone,
                 style: TextStyle(
                   fontWeight: FontWeight.w800,
                   color: FindyColors.red,
                 ),
               ),
               const SizedBox(height: 6),
-              const Text(
-                'Deleting the community removes its members and reports.',
-                style: TextStyle(
-                  color: FindyColors.muted,
-                  fontSize: 12.5,
-                ),
+              Text(
+                l10n.deletingCommunityDescription,
+                style: TextStyle(color: FindyColors.muted, fontSize: 12.5),
               ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
@@ -528,7 +532,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   foregroundColor: FindyColors.red,
                 ),
                 icon: const Icon(Icons.delete_forever_outlined),
-                label: const Text('Delete community'),
+                label: Text(l10n.delete),
               ),
             ],
           ),

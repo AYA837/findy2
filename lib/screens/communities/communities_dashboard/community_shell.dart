@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hello_ensia/features/auth/login_screen.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import 'community_home.dart';
 import 'community_items.dart';
@@ -16,7 +17,12 @@ class CommunityShell extends StatefulWidget {
 class _CommunityShellState extends State<CommunityShell> {
   int _index = 0;
 
-  static const _titles = ['Home', 'Items', 'Members', 'Settings'];
+  List<String> _titles(AppLocalizations l10n) => [
+    l10n.home,
+    l10n.items,
+    l10n.members,
+    l10n.settings,
+  ];
 
   static const _icons = [
     Icons.dashboard_outlined,
@@ -55,6 +61,8 @@ class _CommunityShellState extends State<CommunityShell> {
     return ListenableBuilder(
       listenable: AppData.instance,
       builder: (context, _) {
+        final l10n = AppLocalizations.of(context);
+        final titles = _titles(l10n);
         if (AppData.instance.deleted) {
           return const _DeletedView();
         }
@@ -90,8 +98,8 @@ class _CommunityShellState extends State<CommunityShell> {
                           size: 40,
                         ),
                         const SizedBox(width: 10),
-                        const Text(
-                          'Findy Community',
+                        Text(
+                          l10n.findyCommunity,
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
@@ -101,10 +109,10 @@ class _CommunityShellState extends State<CommunityShell> {
                     ),
                   ),
                   destinations: [
-                    for (var i = 0; i < _titles.length; i++)
+                    for (var i = 0; i < titles.length; i++)
                       NavigationRailDestination(
                         icon: Icon(_icons[i]),
-                        label: Text(_titles[i]),
+                        label: Text(titles[i]),
                       ),
                   ],
                 ),
@@ -116,11 +124,11 @@ class _CommunityShellState extends State<CommunityShell> {
                       Padding(
                         padding: const EdgeInsets.all(16),
                         child: Align(
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           child: TextButton.icon(
                             onPressed: _logout,
                             icon: const Icon(Icons.logout_rounded),
-                            label: const Text('Log out'),
+                            label: Text(l10n.logOut),
                             style: TextButton.styleFrom(
                               foregroundColor: FindyColors.accent,
                             ),
@@ -143,14 +151,14 @@ class _CommunityShellState extends State<CommunityShell> {
             actions: [
               IconButton(
                 onPressed: _logout,
-                tooltip: 'Log out',
+                tooltip: l10n.logOut,
                 icon: const Icon(
                   Icons.logout_rounded,
                   color: FindyColors.accent,
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(right: 12),
+                padding: const EdgeInsetsDirectional.only(end: 12),
                 child: CommunityImage(
                   AppData.instance.communityPhoto,
                   size: 36,
@@ -167,8 +175,8 @@ class _CommunityShellState extends State<CommunityShell> {
             labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
             onDestinationSelected: _go,
             destinations: [
-              for (var i = 0; i < _titles.length; i++)
-                NavigationDestination(icon: Icon(_icons[i]), label: _titles[i]),
+              for (var i = 0; i < titles.length; i++)
+                NavigationDestination(icon: Icon(_icons[i]), label: titles[i]),
             ],
           ),
         );
@@ -184,6 +192,7 @@ class _DeletedView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: Center(
         child: Padding(
@@ -197,19 +206,19 @@ class _DeletedView extends StatelessWidget {
                 color: FindyColors.accent,
               ),
               const SizedBox(height: 12),
-              const Text(
-                'Community deleted',
+              Text(
+                l10n.communityDeleted,
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 6),
-              const Text(
-                'This community no longer exists.',
+              Text(
+                l10n.communityNoLongerExists,
                 style: TextStyle(color: FindyColors.muted),
               ),
               const SizedBox(height: 18),
               FilledButton(
                 onPressed: AppData.instance.reset,
-                child: const Text('Restore mock community'),
+                child: Text(l10n.restoreMockCommunity),
               ),
             ],
           ),

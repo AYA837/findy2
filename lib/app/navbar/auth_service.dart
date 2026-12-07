@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 /// The three roles supported by the app.
 enum UserRole { user, admin, communityAdmin }
@@ -11,10 +12,10 @@ extension UserRoleX on UserRole {
     UserRole.communityAdmin => 'community_admin',
   };
 
-  String get label => switch (this) {
-    UserRole.user => 'User',
-    UserRole.admin => 'Admin',
-    UserRole.communityAdmin => 'Community',
+  String label(AppLocalizations l10n) => switch (this) {
+    UserRole.user => l10n.user,
+    UserRole.admin => l10n.admin,
+    UserRole.communityAdmin => l10n.community,
   };
 }
 

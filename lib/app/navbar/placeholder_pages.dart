@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import 'auth_service.dart';
 import 'findy_bottom_nav.dart';
- // only valid if this file is also in lib/screens/
+// only valid if this file is also in lib/screens/
 
 /// MVP placeholder pages. Replace any of these with your real screen later;
 /// delete the matching class when you do.
@@ -21,13 +22,14 @@ import 'findy_bottom_nav.dart';
 class SearchPage extends StatelessWidget {
   const SearchPage({super.key});
   @override
-  Widget build(BuildContext context) => const _PagePlaceholder(
-    title: 'Search',
-    description:
-        'Browse and search lost and found items by keyword, '
-        'category or place.',
-    icon: Icons.search_rounded,
-  );
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return _PagePlaceholder(
+      title: l10n.search,
+      description: l10n.searchPageDescription,
+      icon: Icons.search_rounded,
+    );
+  }
 }
 
 /// Opened by the center PLUS button.
@@ -35,12 +37,13 @@ class CreatePage extends StatelessWidget {
   const CreatePage({super.key});
   @override
   Widget build(BuildContext context) {
-    void soon() =>
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('Coming soon')));
+    final l10n = AppLocalizations.of(context);
+    void soon() => ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.comingSoon)));
     return _PagePlaceholder(
-      title: 'Create',
-      description: 'Report a lost item or post something you found.',
+      title: l10n.create,
+      description: l10n.createPageDescription,
       icon: Icons.add_circle_outline_rounded,
       isTab: false,
       footer: Column(
@@ -52,7 +55,7 @@ class CreatePage extends StatelessWidget {
             ),
             onPressed: soon,
             icon: const Icon(Icons.search_off_rounded),
-            label: const Text('Report a lost item'),
+            label: Text(l10n.reportLostItem),
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
@@ -62,7 +65,7 @@ class CreatePage extends StatelessWidget {
             ),
             onPressed: soon,
             icon: const Icon(Icons.check_circle_outline_rounded),
-            label: const Text('Post a found item'),
+            label: Text(l10n.postFoundThing),
           ),
         ],
       ),
@@ -73,13 +76,15 @@ class CreatePage extends StatelessWidget {
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
   @override
-  Widget build(BuildContext context) => _PagePlaceholder(
-    title: 'Profile',
-    description: 'Your account, your posts and your settings.',
-    icon: Icons.person_outline_rounded,
-    // Dev-only role switcher: hidden in release builds.
-    footer: kDebugMode ? const _DevRoleSwitcher() : null,
-  );
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return _PagePlaceholder(
+      title: l10n.profile,
+      description: l10n.profilePageDescription,
+      icon: Icons.person_outline_rounded,
+      footer: kDebugMode ? const _DevRoleSwitcher() : null,
+    );
+  }
 }
 
 /// Visible to admins only.
@@ -89,12 +94,11 @@ class AdminDashboardPage extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: AuthService.instance,
     builder: (context, _) {
+      final l10n = AppLocalizations.of(context);
       if (!AuthService.instance.isAdmin) return const _AccessDenied();
-      return const _PagePlaceholder(
-        title: 'Admin Dashboard',
-        description:
-            'Manage users, communities and reported content '
-            'across the whole platform.',
+      return _PagePlaceholder(
+        title: l10n.adminDashboard,
+        description: l10n.adminDashboardDescription,
         icon: Icons.admin_panel_settings_outlined,
       );
     },
@@ -108,12 +112,13 @@ class CommunityAdminPage extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: AuthService.instance,
     builder: (context, _) {
+      final l10n = AppLocalizations.of(context);
       if (!AuthService.instance.isCommunityAdmin) {
         return const _AccessDenied();
       }
-      return const _PagePlaceholder(
-        title: 'Community Admin',
-        description: 'Moderate items and members of your community.',
+      return _PagePlaceholder(
+        title: l10n.communityAdmin,
+        description: l10n.communityAdminDescription,
         icon: Icons.groups_outlined,
       );
     },
@@ -125,11 +130,14 @@ class CommunityAdminPage extends StatelessWidget {
 class _AccessDenied extends StatelessWidget {
   const _AccessDenied();
   @override
-  Widget build(BuildContext context) => const _PagePlaceholder(
-    title: 'Access denied',
-    description: 'You do not have permission to view this page.',
-    icon: Icons.lock_outline_rounded,
-  );
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return _PagePlaceholder(
+      title: l10n.accessDenied,
+      description: l10n.noPermission,
+      icon: Icons.lock_outline_rounded,
+    );
+  }
 }
 
 class _DevRoleSwitcher extends StatelessWidget {
@@ -137,12 +145,13 @@ class _DevRoleSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: AuthService.instance,
       builder: (context, _) => Column(
         children: [
-          const Text(
-            'DEV · mock role',
+          Text(
+            l10n.devMockRole,
             style: TextStyle(color: Colors.white54, fontSize: 12),
           ),
           const SizedBox(height: 8),
@@ -155,7 +164,7 @@ class _DevRoleSwitcher extends StatelessWidget {
             ),
             segments: [
               for (final r in UserRole.values)
-                ButtonSegment(value: r, label: Text(r.label)),
+                ButtonSegment(value: r, label: Text(r.label(l10n))),
             ],
             selected: {AuthService.instance.role},
             onSelectionChanged: (s) => AuthService.instance.setRole(s.first),

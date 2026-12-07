@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import 'auth_service.dart';
 
@@ -29,30 +30,27 @@ class FindyNavColors {
 }
 
 class _NavSpec {
-  const _NavSpec(this.icon, this.activeIcon, this.label);
+  const _NavSpec(this.icon, this.activeIcon);
   final IconData icon;
   final IconData activeIcon;
-  final String label;
 }
 
 const Map<NavTab, _NavSpec> _specs = {
-  NavTab.home: _NavSpec(Icons.home_outlined, Icons.home_rounded, 'Home'),
+  NavTab.home: _NavSpec(Icons.home_outlined, Icons.home_rounded),
 
-  NavTab.profile: _NavSpec(
-    Icons.person_outline_rounded,
-    Icons.person_rounded,
-    'Profile',
-  ),
+  NavTab.profile: _NavSpec(Icons.person_outline_rounded, Icons.person_rounded),
   NavTab.admin: _NavSpec(
     Icons.admin_panel_settings_outlined,
     Icons.admin_panel_settings,
-    'Admin',
   ),
-  NavTab.community: _NavSpec(
-    Icons.groups_outlined,
-    Icons.groups_rounded,
-    'Community',
-  ),
+  NavTab.community: _NavSpec(Icons.groups_outlined, Icons.groups_rounded),
+};
+
+String _navLabel(AppLocalizations l10n, NavTab tab) => switch (tab) {
+  NavTab.home => l10n.home,
+  NavTab.profile => l10n.profile,
+  NavTab.admin => l10n.admin,
+  NavTab.community => l10n.community,
 };
 
 /// Reusable bottom navigation bar with a centered, elevated PLUS button.
@@ -81,6 +79,7 @@ class FindyBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final bottomInset = MediaQuery.of(context).padding.bottom; // safe area
     final left = tabs.take(1).toList();
     final right = tabs.skip(1).toList();
@@ -88,6 +87,7 @@ class FindyBottomNav extends StatelessWidget {
     Widget item(NavTab t) => Expanded(
       child: _NavItem(
         spec: _specs[t]!,
+        label: _navLabel(l10n, t),
         selected: t == current,
         onTap: () => onTabSelected(t),
       ),
@@ -121,7 +121,7 @@ class FindyBottomNav extends StatelessWidget {
               alignment: Alignment.topCenter,
               child: Semantics(
                 button: true,
-                label: 'Create',
+                label: l10n.create,
                 child: GestureDetector(
                   onTap: onCreate,
                   child: Container(
@@ -161,11 +161,13 @@ class FindyBottomNav extends StatelessWidget {
 class _NavItem extends StatelessWidget {
   const _NavItem({
     required this.spec,
+    required this.label,
     required this.selected,
     required this.onTap,
   });
 
   final _NavSpec spec;
+  final String label;
   final bool selected;
   final VoidCallback onTap;
 
@@ -175,7 +177,7 @@ class _NavItem extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: spec.label,
+      label: label,
       child: InkResponse(
         onTap: onTap,
         radius: 32,
@@ -189,7 +191,7 @@ class _NavItem extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              spec.label,
+              label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

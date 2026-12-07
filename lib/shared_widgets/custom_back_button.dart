@@ -10,6 +10,7 @@ class CustomBackButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
+      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
       onPressed:
           onPressed ??
           () {
@@ -25,7 +26,12 @@ class CustomBackButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.border),
         ),
-        child: const Icon(Icons.arrow_back_ios_new, size: 18),
+        child: Icon(
+          Directionality.of(context) == TextDirection.rtl
+              ? Icons.arrow_forward_ios
+              : Icons.arrow_back_ios_new,
+          size: 18,
+        ),
       ),
     );
   }

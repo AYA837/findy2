@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import 'admin_dashboard.dart';
 
@@ -9,16 +10,14 @@ class MainAppPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: FindyColors.bg,
       appBar: AppBar(
         backgroundColor: FindyColors.bg,
-        title: const Text(
-          'Findy',
-          style: TextStyle(fontWeight: FontWeight.w800),
-        ),
+        title: Text(l10n.findy, style: TextStyle(fontWeight: FontWeight.w800)),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const BackButtonIcon(),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -36,21 +35,21 @@ class MainAppPage extends StatelessWidget {
                   color: FindyColors.accent,
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Welcome to Findy',
+                Text(
+                  l10n.welcomeToFindy,
                   style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Helping people find what matters.',
+                Text(
+                  l10n.findyTagline,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: FindyColors.muted, fontSize: 15),
                 ),
                 const SizedBox(height: 40),
                 _RoleCard(
                   icon: Icons.admin_panel_settings_outlined,
-                  title: 'Admin Dashboard',
-                  subtitle: 'Manage the Findy platform',
+                  title: l10n.adminDashboard,
+                  subtitle: l10n.manageFindyPlatform,
                   onTap: () {
                     Navigator.push(
                       context,
@@ -118,8 +117,10 @@ class _RoleCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
-                Icons.arrow_forward_ios,
+              Icon(
+                Directionality.of(context) == TextDirection.rtl
+                    ? Icons.arrow_back_ios
+                    : Icons.arrow_forward_ios,
                 size: 17,
                 color: FindyColors.accent,
               ),

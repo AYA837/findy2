@@ -16,6 +16,7 @@
 // ============================================================================
 
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'package:hello_ensia/screens/communities/reported_item.dart';
 
 import '../../screens/communities/browseScreen.dart';
@@ -89,10 +90,6 @@ class JoinedCommunity {
     required this.foundItems,
     this.isHighlighted = false,
   });
-
-  /// Builds the "3 new posts today" text, handling singular/plural.
-  String get newPostsText =>
-      '$newPostsToday new ${newPostsToday == 1 ? 'post' : 'posts'} today';
 }
 
 /// A community the user can still join (bottom section "Discover communities").
@@ -275,7 +272,10 @@ class HomePage extends StatelessWidget {
             ),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           final tween = Tween(
-            begin: const Offset(1, 0),
+            begin: Offset(
+              Directionality.of(context) == TextDirection.rtl ? -1 : 1,
+              0,
+            ),
             end: Offset.zero,
           ).chain(CurveTween(curve: Curves.easeInOutCubicEmphasized));
           return SlideTransition(
@@ -289,17 +289,18 @@ class HomePage extends StatelessWidget {
   }
 
   void _showPostItemChoices(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppColors.surface,
       builder: (sheetContext) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'What would you like to post?',
+              Text(
+                l10n.whatWouldYouLikeToPost,
                 style: TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 18,
@@ -312,7 +313,7 @@ class HomePage extends StatelessWidget {
                   Icons.search,
                   color: AppColors.primaryLight,
                 ),
-                title: const Text('I lost something'),
+                title: Text(l10n.iLostSomething),
                 onTap: () {
                   Navigator.pop(sheetContext);
                   Navigator.pushNamed(context, '/post-lost-item');
@@ -323,7 +324,7 @@ class HomePage extends StatelessWidget {
                   Icons.check_circle_outline,
                   color: AppColors.primaryLight,
                 ),
-                title: const Text('I found something'),
+                title: Text(l10n.iFoundSomething),
                 onTap: () {
                   Navigator.pop(sheetContext);
                   Navigator.pushNamed(context, '/post-found-item');
@@ -338,6 +339,7 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       bottomNavigationBar: HomeBottomNavBar(
@@ -364,7 +366,7 @@ class HomePage extends StatelessWidget {
             MaterialPageRoute(builder: (context) => const ProfilePage()),
           );
         },
-        profileLabel: isAdmin ? 'Dashboard' : 'Profile',
+        profileLabel: isAdmin ? l10n.dashboard : l10n.profile,
         profileIcon: isAdmin
             ? Icons.dashboard_outlined
             : Icons.person_outline_rounded,
@@ -378,7 +380,7 @@ class HomePage extends StatelessWidget {
           // ---------------- Scrollable content ----------------
           SafeArea(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(
+              padding: const EdgeInsetsDirectional.fromSTEB(
                 _horizontalPadding,
                 16,
                 _horizontalPadding,
@@ -397,7 +399,7 @@ class HomePage extends StatelessWidget {
                 const SizedBox(height: 26),
 
                 // ---- Your communities ----
-                const SectionTitle('Your communities'),
+                SectionTitle(l10n.yourCommunities),
                 const SizedBox(height: 14),
                 // The spread operator (...) inserts each generated card
                 // directly into the ListView's children.
@@ -419,7 +421,7 @@ class HomePage extends StatelessWidget {
                 const SizedBox(height: 12),
 
                 // ---- Discover communities ----
-                const SectionTitle('Discover communities'),
+                SectionTitle(l10n.discoverCommunities),
                 const SizedBox(height: 14),
                 ..._sampleDiscover.map(
                   (community) => Padding(
@@ -461,11 +463,12 @@ class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key, required this.userName, required this.initials});
 
   /// Returns a greeting that depends on the current hour of the day.
-  String _greeting() {
+  String _greeting(BuildContext context) {
     final hour = DateTime.now().hour;
-    if (hour < 12) return 'Good morning,';
-    if (hour < 18) return 'Good afternoon,';
-    return 'Good evening,';
+    final l10n = AppLocalizations.of(context);
+    if (hour < 12) return l10n.goodMorning;
+    if (hour < 18) return l10n.goodAfternoon;
+    return l10n.goodEvening;
   }
 
   @override
@@ -493,7 +496,7 @@ class HomeHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                _greeting(),
+                _greeting(context),
                 style: const TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 14,
@@ -540,7 +543,7 @@ class CommunitySearchBar extends StatelessWidget {
         // (consider a debounce to avoid calling the API on every keystroke).
       },
       decoration: InputDecoration(
-        hintText: 'Search communities',
+        hintText: AppLocalizations.of(context).searchCommunities,
         hintStyle: const TextStyle(color: AppColors.textMuted),
         filled: true,
         fillColor: AppColors.surface,
@@ -593,6 +596,7 @@ class JoinedCommunityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final highlighted = community.isHighlighted;
 
     return Container(
@@ -621,7 +625,13 @@ class JoinedCommunityCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _StatusBadge(
-                label: community.badgeLabel,
+                label: switch (community.badgeLabel) {
+                  'Live now' => l10n.liveNow,
+                  'Enterprise' => l10n.enterprise,
+                  'Campus' => l10n.campus,
+                  'Transport' => l10n.transport,
+                  _ => community.badgeLabel,
+                },
                 showLiveDot: highlighted,
               ),
               _LocationLabel(label: community.locationLabel),
@@ -646,7 +656,7 @@ class JoinedCommunityCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                community.newPostsText,
+                l10n.newPostsToday(community.newPostsToday),
                 style: const TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 14,
@@ -733,6 +743,7 @@ class _OpenButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
@@ -742,8 +753,8 @@ class _OpenButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
-      child: const Text(
-        'Open',
+      child: Text(
+        l10n.open,
         style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
       ),
     );
@@ -765,6 +776,7 @@ class DiscoverCommunityTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -826,8 +838,8 @@ class DiscoverCommunityTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
-            child: const Text(
-              'Join',
+            child: Text(
+              l10n.join,
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
@@ -877,9 +889,9 @@ class HomeBottomNavBar extends StatelessWidget {
         alignment: Alignment.topCenter,
         children: [
           // ---- Visible bar ----
-          Positioned(
-            left: 0,
-            right: 0,
+          PositionedDirectional(
+            start: 0,
+            end: 0,
             bottom: 0,
             child: Container(
               height: _barHeight + bottomInset,
@@ -894,14 +906,14 @@ class HomeBottomNavBar extends StatelessWidget {
                   _NavItem(
                     icon: Icons.home_outlined,
                     activeIcon: Icons.home_rounded,
-                    label: 'Home',
+                    label: AppLocalizations.of(context).home,
                     isActive: true,
                     onTap: onHomeTap,
                   ),
                   _NavItem(
                     icon: Icons.search_rounded,
                     activeIcon: Icons.search_rounded,
-                    label: 'Browse',
+                    label: AppLocalizations.of(context).browse,
                     onTap: onBrowseTap,
                   ),
                   // Empty space where the floating "+" button sits.

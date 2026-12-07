@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import 'admin_dashboard.dart';
 import 'mock_data.dart';
 
 // ---------------- CLAIM STATUS CHIP ----------------
 
-Widget _claimChip(ClaimStatus s) => s == ClaimStatus.claimed
-    ? const StatusChip('Claimed', FindyColors.green)
-    : const StatusChip('Unclaimed', FindyColors.amber);
+Widget _claimChip(ClaimStatus s, AppLocalizations l10n) => StatusChip(
+  s == ClaimStatus.claimed ? l10n.statusClaimed : l10n.statusUnclaimed,
+  s == ClaimStatus.claimed ? FindyColors.green : FindyColors.amber,
+);
 
 // ---------------- ITEMS PAGE ----------------
 
@@ -37,18 +39,15 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
     return ListenableBuilder(
       listenable: AppData.instance,
       builder: (context, _) {
+        final l10n = AppLocalizations.of(context);
         final data = AppData.instance;
 
         final locations = <String>{
           ...data.items.map((item) => item.location),
           ...data.lostItems.map((item) => item.location),
-        }.toList()
-          ..sort();
+        }.toList()..sort();
 
-        final categories = [
-          'All categories',
-          ...data.categories,
-        ];
+        final categories = ['All categories', ...data.categories];
 
         final allItems = <Widget>[];
 
@@ -57,16 +56,20 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
         // Filter Found items.
         if (_selectedType == 'All' || _selectedType == 'Found') {
           for (final item in data.items) {
-            final matchesSearch = item.name.toLowerCase().contains(search) ||
+            final matchesSearch =
+                item.name.toLowerCase().contains(search) ||
                 item.location.toLowerCase().contains(search);
 
-            final matchesCategory = _selectedCategory == 'All categories' ||
+            final matchesCategory =
+                _selectedCategory == 'All categories' ||
                 item.category == _selectedCategory;
 
-            final matchesLocation = _selectedLocation == 'All locations' ||
+            final matchesLocation =
+                _selectedLocation == 'All locations' ||
                 item.location == _selectedLocation;
 
-            final matchesClaim = _selectedClaimStatus == 'All' ||
+            final matchesClaim =
+                _selectedClaimStatus == 'All' ||
                 (_selectedClaimStatus == 'Claimed' &&
                     item.claim == ClaimStatus.claimed) ||
                 (_selectedClaimStatus == 'Unclaimed' &&
@@ -84,13 +87,16 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
         // Filter Lost items.
         if (_selectedType == 'All' || _selectedType == 'Lost') {
           for (final item in data.lostItems) {
-            final matchesSearch = item.name.toLowerCase().contains(search) ||
+            final matchesSearch =
+                item.name.toLowerCase().contains(search) ||
                 item.location.toLowerCase().contains(search);
 
-            final matchesCategory = _selectedCategory == 'All categories' ||
+            final matchesCategory =
+                _selectedCategory == 'All categories' ||
                 item.category == _selectedCategory;
 
-            final matchesLocation = _selectedLocation == 'All locations' ||
+            final matchesLocation =
+                _selectedLocation == 'All locations' ||
                 item.location == _selectedLocation;
 
             // Claim status applies only to Found items.
@@ -109,8 +115,8 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
           padding: const EdgeInsets.all(20),
           children: [
             PageHeader(
-              title: 'Items Management',
-              subtitle: '${data.totalItemsCount} total items',
+              title: l10n.itemsManagement,
+              subtitle: l10n.totalItemsCount(data.totalItemsCount),
             ),
 
             const SizedBox(height: 20),
@@ -120,7 +126,7 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
               controller: _searchController,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
-                hintText: 'Search by item name or place...',
+                hintText: l10n.searchItemOrPlace,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.clear),
@@ -140,18 +146,15 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
                 final isSmall = constraints.maxWidth < 600;
 
                 final filters = [
+                  _buildDropdown(l10n.category, _selectedCategory, categories, (
+                    value,
+                  ) {
+                    setState(() {
+                      _selectedCategory = value!;
+                    });
+                  }),
                   _buildDropdown(
-                    'Category',
-                    _selectedCategory,
-                    categories,
-                    (value) {
-                      setState(() {
-                        _selectedCategory = value!;
-                      });
-                    },
-                  ),
-                  _buildDropdown(
-                    'Type',
+                    l10n.type,
                     _selectedType,
                     ['All', 'Lost', 'Found'],
                     (value) {
@@ -161,7 +164,7 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
                     },
                   ),
                   _buildDropdown(
-                    'Claim status',
+                    l10n.claimStatus,
                     _selectedClaimStatus,
                     ['All', 'Claimed', 'Unclaimed'],
                     (value) {
@@ -171,7 +174,7 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
                     },
                   ),
                   _buildDropdown(
-                    'Location',
+                    l10n.location,
                     _selectedLocation,
                     ['All locations', ...locations],
                     (value) {
@@ -201,7 +204,7 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
 
             // RESET FILTERS
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton.icon(
                 onPressed: () {
                   _searchController.clear();
@@ -214,14 +217,14 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
                   });
                 },
                 icon: const Icon(Icons.refresh),
-                label: const Text('Reset filters'),
+                label: Text(l10n.resetFilters),
               ),
             ),
 
             const SizedBox(height: 12),
 
             Text(
-              '${allItems.length} results found',
+              l10n.resultsFound(allItems.length),
               style: const TextStyle(
                 fontWeight: FontWeight.w700,
                 color: FindyColors.muted,
@@ -231,11 +234,9 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
             const SizedBox(height: 12),
 
             if (allItems.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(30),
-                child: Center(
-                  child: Text('No items match your filters.'),
-                ),
+              Padding(
+                padding: const EdgeInsets.all(30),
+                child: Center(child: Text(l10n.noItemsMatchFilters)),
               )
             else
               ...allItems,
@@ -253,17 +254,16 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
     List<String> options,
     ValueChanged<String?> onChanged,
   ) {
+    final l10n = AppLocalizations.of(context);
     return DropdownButtonFormField<String>(
-      value: value,
+      initialValue: value,
       isExpanded: true,
-      decoration: InputDecoration(
-        labelText: label,
-      ),
+      decoration: InputDecoration(labelText: label),
       items: options.map((option) {
         return DropdownMenuItem<String>(
           value: option,
           child: Text(
-            option,
+            _filterOptionLabel(option, l10n),
             overflow: TextOverflow.ellipsis,
           ),
         );
@@ -272,12 +272,22 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
     );
   }
 
+  String _filterOptionLabel(String option, AppLocalizations l10n) =>
+      switch (option) {
+        'All categories' => l10n.allCategories,
+        'All locations' => l10n.allLocations,
+        'All' => l10n.all,
+        'Lost' => l10n.lost,
+        'Found' => l10n.found,
+        'Claimed' => l10n.statusClaimed,
+        'Unclaimed' => l10n.statusUnclaimed,
+        _ => option,
+      };
+
   // ---------------- FOUND CARD ----------------
 
-  Widget _buildFoundCard(
-    BuildContext context,
-    FoundItem item,
-  ) {
+  Widget _buildFoundCard(BuildContext context, FoundItem item) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: FindyCard(
@@ -306,12 +316,9 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
                           ),
                         ),
                       ),
-                      StatusChip(
-                        'Found',
-                        FindyColors.green,
-                      ),
+                      StatusChip(l10n.found, FindyColors.green),
                       const SizedBox(width: 6),
-                      _claimChip(item.claim),
+                      _claimChip(item.claim, l10n),
                     ],
                   ),
                   const SizedBox(height: 8),
@@ -320,13 +327,18 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
                     runSpacing: 4,
                     children: [
                       _Meta(Icons.label_outline, item.category),
-                      _Meta(Icons.event, fmtDate(item.dateFound)),
+                      _Meta(
+                        Icons.event,
+                        MaterialLocalizations.of(
+                          context,
+                        ).formatMediumDate(item.dateFound),
+                      ),
                       _Meta(Icons.place_outlined, item.location),
                       _Meta(Icons.person_outline, item.finderName),
                       if (item.claimedBy != null)
                         _Meta(
                           Icons.how_to_reg_outlined,
-                          'Claimed by ${item.claimedBy}',
+                          l10n.claimedBy(item.claimedBy!),
                         ),
                     ],
                   ),
@@ -341,10 +353,8 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
 
   // ---------------- LOST CARD ----------------
 
-  Widget _buildLostCard(
-    BuildContext context,
-    LostItem item,
-  ) {
+  Widget _buildLostCard(BuildContext context, LostItem item) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: FindyCard(
@@ -373,10 +383,7 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
                           ),
                         ),
                       ),
-                      const StatusChip(
-                        'Lost',
-                        FindyColors.red,
-                      ),
+                      StatusChip(l10n.lost, FindyColors.red),
                     ],
                   ),
                   const SizedBox(height: 8),
@@ -385,7 +392,12 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
                     runSpacing: 4,
                     children: [
                       _Meta(Icons.label_outline, item.category),
-                      _Meta(Icons.event, fmtDate(item.dateLost)),
+                      _Meta(
+                        Icons.event,
+                        MaterialLocalizations.of(
+                          context,
+                        ).formatMediumDate(item.dateLost),
+                      ),
                       _Meta(Icons.place_outlined, item.location),
                       _Meta(Icons.person_outline, item.reporterName),
                     ],
@@ -413,18 +425,11 @@ class _Meta extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          icon,
-          size: 14,
-          color: FindyColors.muted,
-        ),
+        Icon(icon, size: 14, color: FindyColors.muted),
         const SizedBox(width: 4),
         Text(
           text,
-          style: const TextStyle(
-            color: FindyColors.muted,
-            fontSize: 12.5,
-          ),
+          style: const TextStyle(color: FindyColors.muted, fontSize: 12.5),
         ),
       ],
     );
@@ -457,12 +462,13 @@ class _ClaimDialogState extends State<_ClaimDialog> {
   }
 
   Future<void> _selectDate() async {
+    final l10n = AppLocalizations.of(context);
     final selectedDate = await showDatePicker(
       context: context,
       initialDate: _claimedOn,
       firstDate: DateTime(2000),
       lastDate: DateTime(2100),
-      helpText: 'Select claim date',
+      helpText: l10n.selectClaimDate,
     );
 
     if (selectedDate != null) {
@@ -484,9 +490,10 @@ class _ClaimDialogState extends State<_ClaimDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AlertDialog(
       backgroundColor: FindyColors.card,
-      title: const Text('Who took this item?'),
+      title: Text(l10n.whoTookThisItem),
       content: SizedBox(
         width: 380,
         child: Form(
@@ -495,38 +502,29 @@ class _ClaimDialogState extends State<_ClaimDialog> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Record the person who recovered "${widget.itemName}".',
-                style: const TextStyle(
-                  color: FindyColors.muted,
-                ),
+                l10n.recordRecoveredPerson(widget.itemName),
+                style: const TextStyle(color: FindyColors.muted),
               ),
               const SizedBox(height: 14),
               TextFormField(
                 controller: _name,
                 autofocus: true,
-                decoration: const InputDecoration(
-                  labelText: 'Full name',
-                ),
+                decoration: InputDecoration(labelText: l10n.fullName),
                 validator: (v) =>
-                    (v ?? '').trim().isEmpty ? 'Name is required' : null,
+                    (v ?? '').trim().isEmpty ? l10n.nameRequired : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _phone,
                 keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(
-                  labelText: 'Phone (optional)',
-                ),
+                decoration: InputDecoration(labelText: l10n.phoneOptional),
               ),
               const SizedBox(height: 16),
-              const Align(
-                alignment: Alignment.centerLeft,
+              Align(
+                alignment: AlignmentDirectional.centerStart,
                 child: Text(
-                  'Claim date',
-                  style: TextStyle(
-                    color: FindyColors.muted,
-                    fontSize: 13,
-                  ),
+                  l10n.claimDate,
+                  style: TextStyle(color: FindyColors.muted, fontSize: 13),
                 ),
               ),
               const SizedBox(height: 6),
@@ -535,7 +533,11 @@ class _ClaimDialogState extends State<_ClaimDialog> {
                 child: OutlinedButton.icon(
                   onPressed: _selectDate,
                   icon: const Icon(Icons.calendar_month),
-                  label: Text(fmtDate(_claimedOn)),
+                  label: Text(
+                    MaterialLocalizations.of(
+                      context,
+                    ).formatMediumDate(_claimedOn),
+                  ),
                 ),
               ),
             ],
@@ -545,12 +547,9 @@ class _ClaimDialogState extends State<_ClaimDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
-        FilledButton(
-          onPressed: _submit,
-          child: const Text('Mark as claimed'),
-        ),
+        FilledButton(onPressed: _submit, child: Text(l10n.markAsClaimed)),
       ],
     );
   }
@@ -559,20 +558,17 @@ class _ClaimDialogState extends State<_ClaimDialog> {
 // ---------------- FOUND ITEM DETAILS ----------------
 
 class FoundItemDetailPage extends StatelessWidget {
-  const FoundItemDetailPage({
-    super.key,
-    required this.item,
-  });
+  const FoundItemDetailPage({super.key, required this.item});
 
   final FoundItem item;
 
   Future<void> _toggleClaim(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
     if (item.claim == ClaimStatus.claimed) {
       final ok = await confirmDialog(
         context,
-        title: 'Mark as unclaimed?',
-        message:
-            'The recorded claimer (${item.claimedBy}) will be removed and the item will be shown as waiting for its owner again.',
+        title: l10n.markAsUnclaimedQuestion,
+        message: l10n.removeRecordedClaimerMessage(item.claimedBy ?? ''),
       );
 
       if (ok) {
@@ -599,10 +595,9 @@ class FoundItemDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Item details'),
-      ),
+      appBar: AppBar(title: Text(l10n.itemDetails)),
       body: ListenableBuilder(
         listenable: AppData.instance,
         builder: (context, _) {
@@ -619,9 +614,7 @@ class FoundItemDetailPage extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: FindyColors.primary.withAlpha(60),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: FindyColors.border,
-                      ),
+                      border: Border.all(color: FindyColors.border),
                     ),
                     child: Icon(
                       categoryIcon(item.category),
@@ -641,20 +634,25 @@ class FoundItemDetailPage extends StatelessWidget {
                           ),
                         ),
                       ),
-                      _claimChip(item.claim),
+                      _claimChip(item.claim, AppLocalizations.of(context)),
                     ],
                   ),
                   const SizedBox(height: 12),
                   FindyCard(
                     child: Column(
                       children: [
-                        InfoRow('Category', item.category),
-                        InfoRow('Date found', fmtDate(item.dateFound)),
-                        InfoRow('Location', item.location),
-                        InfoRow('Finder', item.finderName),
-                        InfoRow('Finder phone', item.finderPhone),
-                        InfoRow('Community', item.community),
-                        InfoRow('Description', item.description),
+                        InfoRow(l10n.categoryLabel, item.category),
+                        InfoRow(
+                          l10n.dateFound,
+                          MaterialLocalizations.of(
+                            context,
+                          ).formatMediumDate(item.dateFound),
+                        ),
+                        InfoRow(l10n.location, item.location),
+                        InfoRow(l10n.finder, item.finderName),
+                        InfoRow(l10n.finderPhone, item.finderPhone),
+                        InfoRow(l10n.communityLabel, item.community),
+                        InfoRow(l10n.descriptionLabel, item.description),
                       ],
                     ),
                   ),
@@ -664,21 +662,23 @@ class FoundItemDetailPage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Claimed by',
+                          Text(
+                            l10n.claimedByLabel,
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
                           const SizedBox(height: 6),
-                          InfoRow('Name', item.claimedBy ?? '-'),
-                          InfoRow('Phone', item.claimedByPhone ?? '-'),
+                          InfoRow(l10n.name, item.claimedBy ?? '-'),
+                          InfoRow(l10n.phone, item.claimedByPhone ?? '-'),
                           InfoRow(
-                            'Claimed on',
+                            l10n.claimedOn,
                             item.claimedOn == null
                                 ? '-'
-                                : fmtDate(item.claimedOn!),
+                                : MaterialLocalizations.of(
+                                    context,
+                                  ).formatMediumDate(item.claimedOn!),
                           ),
                         ],
                       ),
@@ -687,11 +687,9 @@ class FoundItemDetailPage extends StatelessWidget {
                   const SizedBox(height: 16),
                   FilledButton.icon(
                     onPressed: () => _toggleClaim(context),
-                    icon: Icon(
-                      claimed ? Icons.undo : Icons.check_circle,
-                    ),
+                    icon: Icon(claimed ? Icons.undo : Icons.check_circle),
                     label: Text(
-                      claimed ? 'Mark as unclaimed' : 'Mark as claimed',
+                      claimed ? l10n.markAsUnclaimed : l10n.markAsClaimed,
                     ),
                   ),
                 ],
@@ -707,19 +705,15 @@ class FoundItemDetailPage extends StatelessWidget {
 // ---------------- LOST ITEM DETAILS ----------------
 
 class LostItemDetailPage extends StatelessWidget {
-  const LostItemDetailPage({
-    super.key,
-    required this.item,
-  });
+  const LostItemDetailPage({super.key, required this.item});
 
   final LostItem item;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Lost item details'),
-      ),
+      appBar: AppBar(title: Text(l10n.lostItemDetails)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
@@ -731,9 +725,7 @@ class LostItemDetailPage extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: FindyColors.primary.withAlpha(60),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: FindyColors.border,
-                  ),
+                  border: Border.all(color: FindyColors.border),
                 ),
                 child: Icon(
                   categoryIcon(item.category),
@@ -750,18 +742,23 @@ class LostItemDetailPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              const StatusChip('Lost', FindyColors.red),
+              StatusChip(l10n.lost, FindyColors.red),
               const SizedBox(height: 12),
               FindyCard(
                 child: Column(
                   children: [
-                    InfoRow('Category', item.category),
-                    InfoRow('Date lost', fmtDate(item.dateLost)),
-                    InfoRow('Location', item.location),
-                    InfoRow('Reported by', item.reporterName),
-                    InfoRow('Phone', item.reporterPhone),
-                    InfoRow('Community', item.community),
-                    InfoRow('Description', item.description),
+                    InfoRow(l10n.categoryLabel, item.category),
+                    InfoRow(
+                      l10n.dateLost,
+                      MaterialLocalizations.of(
+                        context,
+                      ).formatMediumDate(item.dateLost),
+                    ),
+                    InfoRow(l10n.location, item.location),
+                    InfoRow(l10n.reportedBy, item.reporterName),
+                    InfoRow(l10n.phone, item.reporterPhone),
+                    InfoRow(l10n.communityLabel, item.community),
+                    InfoRow(l10n.descriptionLabel, item.description),
                   ],
                 ),
               ),

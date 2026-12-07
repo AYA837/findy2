@@ -22,6 +22,7 @@
 // ============================================================================
 
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import '/../../theme/app_colors.dart';
 import '/../../Widgets/resuableWidgets.dart';
@@ -140,7 +141,9 @@ class _FoundItemsPageState extends State<FoundItemsPage> {
               const SizedBox(height: 20),
 
               // ---- Search (reuses the search bar of the browse page) ----
-              const ItemSearchBar(hintText: 'Search Found items'),
+              ItemSearchBar(
+                hintText: AppLocalizations.of(context).searchFoundItems,
+              ),
               const SizedBox(height: 14),
 
               // ---- Category chips ----
@@ -199,6 +202,7 @@ class _LostItemsHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Row(
       children: [
         // ---- Rounded back button ----
@@ -209,8 +213,11 @@ class _LostItemsHeader extends StatelessWidget {
           ),
           child: IconButton(
             onPressed: onBack,
-            icon: const Icon(
-              Icons.arrow_back_rounded,
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            icon: Icon(
+              Directionality.of(context) == TextDirection.rtl
+                  ? Icons.arrow_forward_rounded
+                  : Icons.arrow_back_rounded,
               color: AppColors.textPrimary,
             ),
           ),
@@ -222,8 +229,8 @@ class _LostItemsHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Found items',
+              Text(
+                l10n.foundItems,
                 style: TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 26,
@@ -231,7 +238,7 @@ class _LostItemsHeader extends StatelessWidget {
                 ),
               ),
               Text(
-                'in $communityName',
+                l10n.inCommunity(communityName),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -280,6 +287,7 @@ class CategoryFilterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     // One extra entry at index 0 for the "All" chip.
     final chipCount = ItemCategory.values.length + 1;
 
@@ -294,7 +302,7 @@ class CategoryFilterBar extends StatelessWidget {
           final category = index == 0 ? null : ItemCategory.values[index - 1];
 
           return _FilterChip(
-            label: category?.label ?? 'All',
+            label: category?.localizedLabel(l10n) ?? l10n.all,
             isSelected: category == selected,
             onTap: () => onSelected(category),
           );
@@ -389,7 +397,7 @@ class _LostItemsListCard extends StatelessWidget {
             // ListView.separated builds rows lazily (only the visible ones),
             // so it stays fast even with hundreds of items.
             child: ListView.separated(
-              padding: const EdgeInsets.fromLTRB(18, 6, 16, 6),
+              padding: const EdgeInsetsDirectional.fromSTEB(18, 6, 16, 6),
               itemCount: items.length,
               separatorBuilder: (_, __) => const Divider(
                 height: 1,
@@ -404,8 +412,8 @@ class _LostItemsListCard extends StatelessWidget {
           ),
 
           // ---- Red strip on the left edge (full card height) ----
-          const Positioned(
-            left: 0,
+          const PositionedDirectional(
+            start: 0,
             top: 0,
             bottom: 0,
             width: _accentWidth,
@@ -425,14 +433,14 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.search_off_rounded, size: 48, color: AppColors.textMuted),
           SizedBox(height: 12),
           Text(
-            'No lost items found',
+            AppLocalizations.of(context).noFoundItemsFound,
             style: TextStyle(
               color: AppColors.textSecondary,
               fontSize: 16,

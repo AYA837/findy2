@@ -31,6 +31,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'package:hello_ensia/features/auth/login_screen.dart';
 import 'package:hello_ensia/screens/communities/item_details_page.dart';
 import 'package:hello_ensia/app/app_settings.dart';
@@ -38,14 +39,15 @@ import 'package:hello_ensia/profile/settings_screen.dart';
 
 // TODO: adjust this path/class name to match your real login page file.
 
-
 // ----------------------------------------------------------------------------
 // 1. DESIGN TOKENS
 // If you already have a global theme file (app_colors.dart), delete this block
 // and import yours instead – the names are kept short on purpose.
 // ----------------------------------------------------------------------------
 class _C {
-  static const background = Color(0xFF14040A); // page background (near black red)
+  static const background = Color(
+    0xFF14040A,
+  ); // page background (near black red)
   static const card = Color(0xFF2A0A14); // cards / tiles surface
   static const cardBorder = Color(0xFF4A1524); // subtle card outline
   static const primary = Color(0xFFB91C3C); // avatar, main red
@@ -76,7 +78,7 @@ class _S {
 // ----------------------------------------------------------------------------
 
 /// Status of an item. Drives the chip color, icon and label.
-enum ItemStatus { found, lost }  //will be later managed through backend 
+enum ItemStatus { found, lost } //will be later managed through backend
 
 /// The currently logged-in user (top card of the page).
 class UserProfile {
@@ -204,11 +206,8 @@ class ProfilePage extends StatelessWidget {
   }) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => ProfileItemsPage(
-          title: title,
-          items: items,
-          onItemTap: onItemTap,
-        ),
+        builder: (_) =>
+            ProfileItemsPage(title: title, items: items, onItemTap: onItemTap),
       ),
     );
   }
@@ -237,6 +236,7 @@ class ProfilePage extends StatelessWidget {
   }
 
   Widget _buildProfile(BuildContext context, UserProfile displayedUser) {
+    final l10n = AppLocalizations.of(context);
     final handleItemTap =
         onItemTap ?? (item) => _openItemDetails(context, item);
 
@@ -251,7 +251,8 @@ class ProfilePage extends StatelessWidget {
             // ---- Title row: back button + "Your profile" + settings icon --
             SliverToBoxAdapter(
               child: _TopBar(
-                onSettingsTap: onSettingsTap ??
+                onSettingsTap:
+                    onSettingsTap ??
                     () => _openSettings(context, displayedUser.fullName),
               ),
             ),
@@ -262,9 +263,11 @@ class ProfilePage extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: _S.lg),
                 child: _UserCard(
                   user: displayedUser,
-                  onEditTap: onEditProfileTap ??
+                  onEditTap:
+                      onEditProfileTap ??
                       () => _openSettings(context, displayedUser.fullName),
-                  onChangePhotoTap: onChangePhotoTap ??
+                  onChangePhotoTap:
+                      onChangePhotoTap ??
                       () => _openSettings(context, displayedUser.fullName),
                 ),
               ),
@@ -283,7 +286,7 @@ class ProfilePage extends StatelessWidget {
                         // TODO(BL): replace with a value from the backend if
                         // the list is paginated (list.length may be partial).
                         value: postedItems.length,
-                        label: 'Posted items',
+                        label: l10n.postedItems,
                       ),
                     ),
                     const SizedBox(width: _S.md),
@@ -291,7 +294,7 @@ class ProfilePage extends StatelessWidget {
                       child: _StatCard(
                         icon: Icons.search_rounded,
                         value: lostItems.length,
-                        label: 'Lost items',
+                        label: l10n.lostItems,
                       ),
                     ),
                   ],
@@ -302,11 +305,12 @@ class ProfilePage extends StatelessWidget {
             // ---- Section 1: posted items ----------------------------------
             SliverToBoxAdapter(
               child: _SectionHeader(
-                title: 'Your posted items',
-                onSeeAllTap: onSeeAllPostedTap ??
+                title: l10n.yourPostedItems,
+                onSeeAllTap:
+                    onSeeAllPostedTap ??
                     () => _openAllItems(
                       context,
-                      title: 'Your posted items',
+                      title: l10n.yourPostedItems,
                       items: postedItems,
                       onItemTap: handleItemTap,
                     ),
@@ -317,11 +321,12 @@ class ProfilePage extends StatelessWidget {
             // ---- Section 2: lost items ------------------------------------
             SliverToBoxAdapter(
               child: _SectionHeader(
-                title: 'Your lost items',
-                onSeeAllTap: onSeeAllLostTap ??
+                title: l10n.yourLostItems,
+                onSeeAllTap:
+                    onSeeAllLostTap ??
                     () => _openAllItems(
                       context,
-                      title: 'Your lost items',
+                      title: l10n.yourLostItems,
                       items: lostItems,
                       onItemTap: handleItemTap,
                     ),
@@ -355,16 +360,11 @@ class ProfilePage extends StatelessWidget {
     // TODO(BL): sign the user out here (or inside onLogoutTap).
     onLogoutTap?.call();
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => LoginScreen()),
-    );
+    Navigator.push(context, MaterialPageRoute(builder: (_) => LoginScreen()));
   }
 
   void _openSettings(BuildContext context, String initialName) {
-    Navigator.of(
-      context,
-    ).push(
+    Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => SettingsScreen(initialName: initialName),
       ),
@@ -386,22 +386,25 @@ class ProfileItemsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: _C.background,
       body: SafeArea(
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(_S.lg, _S.lg, _S.lg, _S.md),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                _S.lg,
+                _S.lg,
+                _S.lg,
+                _S.md,
+              ),
               child: Row(
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).maybePop(),
-                    tooltip: 'Back to profile',
-                    icon: const Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      color: _C.textPrimary,
-                    ),
+                    tooltip: l10n.backToProfile,
+                    icon: const BackButtonIcon(),
                   ),
                   const SizedBox(width: _S.sm),
                   Expanded(
@@ -421,7 +424,7 @@ class ProfileItemsPage extends StatelessWidget {
               child: items.isEmpty
                   ? Center(
                       child: Text(
-                        'No items yet',
+                        l10n.noItemsYet,
                         style: GoogleFonts.plusJakartaSans(
                           color: _C.textSecondary,
                           fontSize: 15,
@@ -467,27 +470,22 @@ class _TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(_S.lg, _S.lg, _S.sm, _S.lg),
+      padding: const EdgeInsetsDirectional.fromSTEB(_S.lg, _S.lg, _S.sm, _S.lg),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           // ---- Back button: returns to whatever page opened this one ----
           Material(
             color: _C.card,
-            shape: const CircleBorder(
-              side: BorderSide(color: _C.cardBorder),
-            ),
+            shape: const CircleBorder(side: BorderSide(color: _C.cardBorder)),
             child: InkWell(
               customBorder: const CircleBorder(),
               onTap: () => Navigator.maybePop(context),
               child: const Padding(
                 padding: EdgeInsets.all(10),
-                child: Icon(
-                  Icons.arrow_back_ios_new_rounded,
-                  size: 18,
-                  color: _C.textPrimary,
-                ),
+                child: const BackButtonIcon(),
               ),
             ),
           ),
@@ -496,7 +494,7 @@ class _TopBar extends StatelessWidget {
           // ---- Title (takes the remaining width, pushes settings right) --
           Expanded(
             child: Text(
-              'Your profile',
+              l10n.yourProfile,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.plusJakartaSans(
@@ -510,9 +508,12 @@ class _TopBar extends StatelessWidget {
           // ---- Settings button ----
           IconButton(
             onPressed: onSettingsTap,
-            tooltip: 'Settings', // accessibility
-            icon: const Icon(Icons.settings_outlined,
-                color: _C.accent, size: 30),
+            tooltip: l10n.settingsTooltip,
+            icon: const Icon(
+              Icons.settings_outlined,
+              color: _C.accent,
+              size: 30,
+            ),
           ),
         ],
       ),
@@ -528,14 +529,12 @@ class _LogoutButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return GestureDetector(
       onTap: onTap, // TODO(BL): sign the user out and go to the login page.
       behavior: HitTestBehavior.opaque, // the whole pill area is tappable
       child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: _S.xl,
-          vertical: _S.md,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: _S.xl, vertical: _S.md),
         decoration: BoxDecoration(
           color: _C.lostBg,
           borderRadius: BorderRadius.circular(30),
@@ -547,7 +546,7 @@ class _LogoutButton extends StatelessWidget {
             const Icon(Icons.logout_rounded, color: _C.lostFg, size: 20),
             const SizedBox(width: _S.sm),
             Text(
-              'Log out',
+              l10n.logOut,
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -567,11 +566,7 @@ class _UserCard extends StatelessWidget {
   final VoidCallback? onEditTap;
   final VoidCallback? onChangePhotoTap;
 
-  const _UserCard({
-    required this.user,
-    this.onEditTap,
-    this.onChangePhotoTap,
-  });
+  const _UserCard({required this.user, this.onEditTap, this.onChangePhotoTap});
 
   @override
   Widget build(BuildContext context) {
@@ -612,7 +607,7 @@ class _UserCard extends StatelessWidget {
                 OutlinedButton.icon(
                   onPressed: onChangePhotoTap,
                   icon: const Icon(Icons.edit_outlined, size: 16),
-                  label: const Text('Change photo'),
+                  label: Text(AppLocalizations.of(context).changePhoto),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: _C.accent,
                     side: const BorderSide(color: _C.accent),
@@ -678,8 +673,8 @@ class _Avatar extends StatelessWidget {
                 : null,
           ),
           // Camera badge, bottom-right.
-          Positioned(
-            right: -4,
+          PositionedDirectional(
+            end: -4,
             bottom: -4,
             child: GestureDetector(
               onTap: onCameraTap,
@@ -690,8 +685,11 @@ class _Avatar extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: _C.accent, width: 1.5),
                 ),
-                child: const Icon(Icons.photo_camera_outlined,
-                    size: 16, color: Colors.white),
+                child: const Icon(
+                  Icons.photo_camera_outlined,
+                  size: 16,
+                  color: Colors.white,
+                ),
               ),
             ),
           ),
@@ -760,8 +758,9 @@ class _SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(_S.lg, _S.xl, _S.lg, _S.md),
+      padding: const EdgeInsetsDirectional.fromSTEB(_S.lg, _S.xl, _S.lg, _S.md),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -782,15 +781,20 @@ class _SectionHeader extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    'See all',
+                    l10n.seeAll,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                       color: _C.accent,
                     ),
                   ),
-                  const Icon(Icons.chevron_right_rounded,
-                      color: _C.accent, size: 22),
+                  Icon(
+                    Directionality.of(context) == TextDirection.rtl
+                        ? Icons.chevron_left_rounded
+                        : Icons.chevron_right_rounded,
+                    color: _C.accent,
+                    size: 22,
+                  ),
                 ],
               ),
             ),
@@ -932,7 +936,8 @@ class _StatusChip extends StatelessWidget {
     final bg = isFound ? _C.foundBg : _C.lostBg;
     final fg = isFound ? _C.foundFg : _C.lostFg;
     final icon = isFound ? Icons.check_rounded : Icons.error_rounded;
-    final label = isFound ? 'Found' : 'Lost';
+    final l10n = AppLocalizations.of(context);
+    final label = isFound ? l10n.found : l10n.lost;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: _S.md, vertical: _S.sm),
@@ -994,11 +999,7 @@ class _Surface extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final VoidCallback? onTap;
 
-  const _Surface({
-    required this.child,
-    required this.padding,
-    this.onTap,
-  });
+  const _Surface({required this.child, required this.padding, this.onTap});
 
   @override
   Widget build(BuildContext context) {

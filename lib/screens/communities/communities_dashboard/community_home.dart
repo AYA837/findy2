@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import 'mock_data.dart';
 
@@ -23,23 +24,8 @@ class FindyColors {
   static const blue = Color(0xFF6EA8FF);
 }
 
-String fmtDate(DateTime d) {
-  const months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-  return '${d.day} ${months[d.month - 1]} ${d.year}';
-}
+String fmtDate(BuildContext context, DateTime d) =>
+    MaterialLocalizations.of(context).formatMediumDate(d);
 
 String initials(String name) {
   final parts = name.trim().split(RegExp(r'\s+'));
@@ -77,8 +63,9 @@ Future<bool> confirmDialog(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'Confirm',
+  String? confirmLabel,
 }) async {
+  final l10n = AppLocalizations.of(context);
   final result = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -88,11 +75,11 @@ Future<bool> confirmDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(ctx, true),
-          child: Text(confirmLabel),
+          child: Text(confirmLabel ?? l10n.confirm),
         ),
       ],
     ),
@@ -135,6 +122,7 @@ class _TextInputDialogState extends State<TextInputDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AlertDialog(
       backgroundColor: FindyColors.card,
       title: Text(widget.title),
@@ -148,14 +136,14 @@ class _TextInputDialogState extends State<TextInputDialog> {
             maxLines: 3,
             decoration: InputDecoration(labelText: widget.label),
             validator: (v) =>
-                (v ?? '').trim().isEmpty ? 'This field is required' : null,
+                (v ?? '').trim().isEmpty ? l10n.thisFieldIsRequired : null,
           ),
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
         FilledButton(onPressed: _submit, child: Text(widget.confirmLabel)),
       ],
@@ -194,6 +182,7 @@ class Avatar extends StatelessWidget {
 /// Opens the gallery and returns the chosen photo as bytes (null if cancelled).
 Future<Uint8List?> pickPhoto(BuildContext context) async {
   final messenger = ScaffoldMessenger.of(context);
+  final l10n = AppLocalizations.of(context);
 
   try {
     final file = await ImagePicker().pickImage(
@@ -206,9 +195,7 @@ Future<Uint8List?> pickPhoto(BuildContext context) async {
 
     return await file.readAsBytes();
   } catch (_) {
-    messenger.showSnackBar(
-      const SnackBar(content: Text('Could not open the photo picker')),
-    );
+    messenger.showSnackBar(SnackBar(content: Text(l10n.photoPickerError)));
     return null;
   }
 }
@@ -362,12 +349,7 @@ class PageHeader extends StatelessWidget {
 }
 
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(
-    this.text, {
-    super.key,
-    this.actionLabel,
-    this.onAction,
-  });
+  const SectionTitle(this.text, {super.key, this.actionLabel, this.onAction});
 
   final String text;
   final String? actionLabel;
@@ -382,17 +364,11 @@ class SectionTitle extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w800,
-              ),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
             ),
           ),
           if (actionLabel != null)
-            TextButton(
-              onPressed: onAction,
-              child: Text(actionLabel!),
-            ),
+            TextButton(onPressed: onAction, child: Text(actionLabel!)),
         ],
       ),
     );
@@ -432,12 +408,7 @@ class InfoRow extends StatelessWidget {
 }
 
 class ItemThumb extends StatelessWidget {
-  const ItemThumb(
-    this.category, {
-    super.key,
-    this.size = 48,
-    this.photoPath,
-  });
+  const ItemThumb(this.category, {super.key, this.size = 48, this.photoPath});
 
   final String category;
   final double size;
@@ -474,29 +445,33 @@ class ItemThumb extends StatelessWidget {
 
 // Lost / Found and report status chips (used by Home and Items)
 
-Widget typeChip(ReportType t) => t == ReportType.lost
-    ? const StatusChip('Lost', FindyColors.red)
-    : const StatusChip('Found', FindyColors.green);
+Widget typeChip(BuildContext context, ReportType t) {
+  final l10n = AppLocalizations.of(context);
+  return t == ReportType.lost
+      ? StatusChip(l10n.lost, FindyColors.red)
+      : StatusChip(l10n.found, FindyColors.green);
+}
 
-String statusLabel(Report r) {
+String statusLabel(BuildContext context, Report r) {
+  final l10n = AppLocalizations.of(context);
   switch (r.status) {
     case ReportStatus.open:
-      return 'Open';
+      return l10n.open;
     case ReportStatus.pendingReview:
-      return 'Pending review';
+      return l10n.pendingReview;
     case ReportStatus.resolved:
-      return r.type == ReportType.found ? 'Returned' : 'Resolved';
+      return r.type == ReportType.found ? l10n.returned : l10n.statusResolved;
   }
 }
 
-Widget statusChip(Report r) {
+Widget statusChip(BuildContext context, Report r) {
   switch (r.status) {
     case ReportStatus.open:
-      return StatusChip(statusLabel(r), FindyColors.amber);
+      return StatusChip(statusLabel(context, r), FindyColors.amber);
     case ReportStatus.pendingReview:
-      return StatusChip(statusLabel(r), FindyColors.blue);
+      return StatusChip(statusLabel(context, r), FindyColors.blue);
     case ReportStatus.resolved:
-      return StatusChip(statusLabel(r), FindyColors.accent);
+      return StatusChip(statusLabel(context, r), FindyColors.accent);
   }
 }
 
@@ -511,12 +486,13 @@ class HomePage extends StatelessWidget {
   final ValueChanged<int> onNavigate;
 
   Future<void> _announce(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
     final text = await showDialog<String>(
       context: context,
-      builder: (_) => const TextInputDialog(
-        title: 'New announcement',
-        label: 'Message to your community',
-        confirmLabel: 'Post',
+      builder: (_) => TextInputDialog(
+        title: l10n.newAnnouncement,
+        label: l10n.messageToCommunity,
+        confirmLabel: l10n.postAnnouncement,
       ),
     );
 
@@ -529,6 +505,7 @@ class HomePage extends StatelessWidget {
       listenable: AppData.instance,
       builder: (context, _) {
         final d = AppData.instance;
+        final l10n = AppLocalizations.of(context);
         final recent = d.sortedReports;
 
         Widget stat(
@@ -571,15 +548,12 @@ class HomePage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SectionTitle(
-              'Recent lost & found',
-              actionLabel: 'View all',
+              l10n.recentLostAndFound,
+              actionLabel: l10n.viewAll,
               onAction: () => onNavigate(2),
             ),
             FindyCard(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 6,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
               child: Column(
                 children: [
                   for (final r in recent.take(4))
@@ -606,7 +580,7 @@ class HomePage extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  '${r.location} • ${fmtDate(r.date)}',
+                                  '${r.location} • ${fmtDate(context, r.date)}',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
@@ -620,14 +594,14 @@ class HomePage extends StatelessWidget {
                           const SizedBox(width: 8),
                           if (r.pinned)
                             const Padding(
-                              padding: EdgeInsets.only(right: 6),
+                              padding: EdgeInsetsDirectional.only(end: 6),
                               child: Icon(
                                 Icons.push_pin,
                                 size: 16,
                                 color: FindyColors.accent,
                               ),
                             ),
-                          typeChip(r.type),
+                          typeChip(context, r.type),
                         ],
                       ),
                     ),
@@ -641,15 +615,12 @@ class HomePage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SectionTitle(
-              'Recent activity',
-              actionLabel: 'Announce',
+              l10n.recentActivity,
+              actionLabel: l10n.announce,
               onAction: () => _announce(context),
             ),
             FindyCard(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 6,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
               child: Column(
                 children: [
                   for (final a in d.activity.take(5))
@@ -657,24 +628,20 @@ class HomePage extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Row(
                         children: [
-                          Icon(
-                            a.icon,
-                            color: FindyColors.accent,
-                            size: 20,
-                          ),
+                          Icon(a.icon, color: FindyColors.accent, size: 20),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  a.text,
+                                  a.message(l10n),
                                   style: const TextStyle(
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
                                 Text(
-                                  fmtDate(a.date),
+                                  fmtDate(context, a.date),
                                   style: const TextStyle(
                                     color: FindyColors.muted,
                                     fontSize: 12,
@@ -715,11 +682,9 @@ class HomePage extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text(
-                                    'Your community',
-                                    style: TextStyle(
-                                      color: FindyColors.muted,
-                                    ),
+                                  Text(
+                                    l10n.yourCommunity,
+                                    style: TextStyle(color: FindyColors.muted),
                                   ),
                                   Text(
                                     d.name,
@@ -746,11 +711,8 @@ class HomePage extends StatelessWidget {
                         const SizedBox(height: 14),
                         OutlinedButton.icon(
                           onPressed: () => onNavigate(3),
-                          icon: const Icon(
-                            Icons.edit_outlined,
-                            size: 18,
-                          ),
-                          label: const Text('Edit community'),
+                          icon: const Icon(Icons.edit_outlined, size: 18),
+                          label: Text(l10n.editCommunity),
                         ),
                       ],
                     ),
@@ -761,7 +723,7 @@ class HomePage extends StatelessWidget {
                       stat(
                         Icons.people,
                         '${d.members.length}',
-                        'Total members',
+                        l10n.totalMembers,
                         3,
                         highlight: true,
                       ),
@@ -769,14 +731,14 @@ class HomePage extends StatelessWidget {
                       stat(
                         Icons.search_off,
                         '${d.lostCount}',
-                        'Lost reports',
+                        l10n.lostReports,
                         2,
                       ),
                       const SizedBox(width: 12),
                       stat(
                         Icons.inventory_2,
                         '${d.foundCount}',
-                        'Found reports',
+                        l10n.foundReports,
                         2,
                       ),
                     ],
@@ -787,15 +749,12 @@ class HomePage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Row(
+                          Row(
                             children: [
-                              Icon(
-                                Icons.rule,
-                                color: FindyColors.accent,
-                              ),
+                              Icon(Icons.rule, color: FindyColors.accent),
                               SizedBox(width: 8),
                               Text(
-                                'Community guidelines',
+                                l10n.communityGuidelines,
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,
@@ -847,10 +806,7 @@ class _ContactLine extends StatelessWidget {
         Icon(icon, size: 16, color: FindyColors.muted),
         const SizedBox(width: 6),
         Expanded(
-          child: Text(
-            text,
-            style: const TextStyle(color: FindyColors.muted),
-          ),
+          child: Text(text, style: const TextStyle(color: FindyColors.muted)),
         ),
       ],
     );

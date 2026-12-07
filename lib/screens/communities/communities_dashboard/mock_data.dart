@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 enum ReportType { lost, found }
 
@@ -92,10 +93,10 @@ class JoinRequest {
 }
 
 class Activity {
-  const Activity(this.icon, this.text, this.date);
+  const Activity(this.icon, this.message, this.date);
 
   final IconData icon;
-  final String text;
+  final String Function(AppLocalizations) message;
   final DateTime date;
 }
 
@@ -305,22 +306,22 @@ class AppData extends ChangeNotifier {
     activity = [
       Activity(
         Icons.campaign,
-        'Announcement: Lost & found desk is open 9-17',
+        (l10n) => l10n.activityAnnouncement('Lost & found desk is open 9-17'),
         DateTime(2026, 11, 26),
       ),
       Activity(
         Icons.check_circle,
-        'Set of 3 keys handover recorded',
+        (l10n) => l10n.activityHandoverRecorded('Set of 3 keys'),
         DateTime(2026, 11, 24),
       ),
       Activity(
         Icons.person_add,
-        'Omar Cherif joined the community',
+        (l10n) => l10n.activityMemberJoined('Omar Cherif'),
         DateTime(2026, 11, 8),
       ),
       Activity(
         Icons.verified,
-        'Community approved by Findy Admin',
+        (l10n) => l10n.activityCommunityApproved,
         DateTime(2026, 9, 3),
       ),
     ];
@@ -349,8 +350,8 @@ class AppData extends ChangeNotifier {
 
   // ---- Actions --------------------------------------------------------
 
-  void _log(IconData icon, String text) {
-    activity.insert(0, Activity(icon, text, DateTime.now()));
+  void _log(IconData icon, String Function(AppLocalizations) message) {
+    activity.insert(0, Activity(icon, message, DateTime.now()));
   }
 
   void updateInfo({
@@ -366,7 +367,7 @@ class AppData extends ChangeNotifier {
     address = newAddress;
     guidelines = newGuidelines;
 
-    _log(Icons.edit, 'Community information updated');
+    _log(Icons.edit, (l10n) => l10n.activityCommunityInformationUpdated);
     notifyListeners();
   }
 
@@ -380,7 +381,9 @@ class AppData extends ChangeNotifier {
 
     _log(
       Icons.lock_outline,
-      value ? 'Joining now requires approval' : 'Community is now public',
+      value
+          ? (l10n) => l10n.activityApprovalRequired
+          : (l10n) => l10n.activityCommunityNowPublic,
     );
 
     notifyListeners();
@@ -394,7 +397,12 @@ class AppData extends ChangeNotifier {
   void togglePin(Report r) {
     r.pinned = !r.pinned;
 
-    _log(Icons.push_pin, '${r.name} ${r.pinned ? 'pinned' : 'unpinned'}');
+    _log(
+      Icons.push_pin,
+      (l10n) => r.pinned
+          ? l10n.activityReportPinned(r.name)
+          : l10n.activityReportUnpinned(r.name),
+    );
 
     notifyListeners();
   }
@@ -408,7 +416,7 @@ class AppData extends ChangeNotifier {
     r.resolvedByPhone = byPhone.isEmpty ? null : byPhone;
     r.resolvedOn = on;
 
-    _log(Icons.check_circle, '${r.name} recovered by $by');
+    _log(Icons.check_circle, (l10n) => l10n.activityItemRecovered(r.name, by));
 
     notifyListeners();
   }
@@ -427,7 +435,10 @@ class AppData extends ChangeNotifier {
     r.handedOverToPhone = recipientPhone.isEmpty ? null : recipientPhone;
     r.handedOverOn = on;
 
-    _log(Icons.handshake, '${r.name} handed over to $recipient');
+    _log(
+      Icons.handshake,
+      (l10n) => l10n.activityItemHandedOver(r.name, recipient),
+    );
 
     notifyListeners();
   }
@@ -438,7 +449,7 @@ class AppData extends ChangeNotifier {
     r.returnReportedBy = null;
     r.returnNote = null;
 
-    _log(Icons.report_off, 'Return report rejected for ${r.name}');
+    _log(Icons.report_off, (l10n) => l10n.activityReturnReportRejected(r.name));
 
     notifyListeners();
   }
@@ -446,7 +457,7 @@ class AppData extends ChangeNotifier {
   void removeReport(Report r) {
     reports.remove(r);
 
-    _log(Icons.delete_outline, 'Report removed: ${r.name}');
+    _log(Icons.delete_outline, (l10n) => l10n.activityReportRemoved(r.name));
 
     notifyListeners();
   }
@@ -454,7 +465,7 @@ class AppData extends ChangeNotifier {
   void removeMember(Member m) {
     members.remove(m);
 
-    _log(Icons.person_remove, '${m.name} was removed from the community');
+    _log(Icons.person_remove, (l10n) => l10n.activityMemberRemoved(m.name));
 
     notifyListeners();
   }
@@ -471,7 +482,7 @@ class AppData extends ChangeNotifier {
       ),
     );
 
-    _log(Icons.person_add, '${q.name} joined the community');
+    _log(Icons.person_add, (l10n) => l10n.activityMemberJoined(q.name));
 
     notifyListeners();
   }
@@ -479,13 +490,13 @@ class AppData extends ChangeNotifier {
   void rejectRequest(JoinRequest q) {
     requests.remove(q);
 
-    _log(Icons.person_off, 'Join request from ${q.name} rejected');
+    _log(Icons.person_off, (l10n) => l10n.activityJoinRequestRejected(q.name));
 
     notifyListeners();
   }
 
   void postAnnouncement(String text) {
-    _log(Icons.campaign, 'Announcement: $text');
+    _log(Icons.campaign, (l10n) => l10n.activityAnnouncement(text));
 
     notifyListeners();
   }

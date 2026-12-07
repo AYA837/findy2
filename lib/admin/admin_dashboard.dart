@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'package:hello_ensia/features/auth/login_screen.dart';
 
 import 'mock_data.dart';
@@ -17,25 +18,6 @@ class FindyColors {
   static const green = Color(0xFF4CD08B);
   static const red = Color(0xFFFF5A5F);
   static const amber = Color(0xFFFFB74D);
-}
-
-String fmtDate(DateTime d) {
-  const months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-
-  return '${d.day} ${months[d.month - 1]} ${d.year}';
 }
 
 String initials(String name) {
@@ -74,8 +56,9 @@ Future<bool> confirmDialog(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'Confirm',
+  String? confirmLabel,
 }) async {
+  final l10n = AppLocalizations.of(context);
   final result = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -85,11 +68,11 @@ Future<bool> confirmDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(ctx, true),
-          child: Text(confirmLabel),
+          child: Text(confirmLabel ?? l10n.confirm),
         ),
       ],
     ),
@@ -333,13 +316,13 @@ class DashboardPage extends StatelessWidget {
 
   final ValueChanged<int> onNavigate;
 
-  String _greeting() {
+  String _greeting(AppLocalizations l10n) {
     final h = DateTime.now().hour;
 
-    if (h < 12) return 'Good morning,';
-    if (h < 18) return 'Good afternoon,';
+    if (h < 12) return l10n.goodMorning;
+    if (h < 18) return l10n.goodAfternoon;
 
-    return 'Good evening,';
+    return l10n.goodEvening;
   }
 
   @override
@@ -347,28 +330,39 @@ class DashboardPage extends StatelessWidget {
     return ListenableBuilder(
       listenable: AppData.instance,
       builder: (context, _) {
+        final l10n = AppLocalizations.of(context);
         final d = AppData.instance;
 
         final stats = <_Stat>[
           _Stat(
             Icons.people,
             '${d.members.length}',
-            'Total members',
+            l10n.totalMembers,
             5,
             highlight: true,
           ),
           _Stat(
             Icons.apartment,
             '${d.acceptedCommunities}',
-            'Total communities',
+            l10n.totalCommunities,
             4,
           ),
-          _Stat(Icons.search_off, '${d.lostItemsCount}', 'Total lost items', 2),
-          _Stat(Icons.inventory_2, '${d.items.length}', 'Total found items', 2),
+          _Stat(
+            Icons.search_off,
+            '${d.lostItemsCount}',
+            l10n.totalLostItems,
+            2,
+          ),
+          _Stat(
+            Icons.inventory_2,
+            '${d.items.length}',
+            l10n.totalFoundItems,
+            2,
+          ),
           _Stat(
             Icons.hourglass_top,
             '${d.pendingRequests.length}',
-            'Pending requests',
+            l10n.pendingRequests,
             4,
           ),
         ];
@@ -391,8 +385,8 @@ class DashboardPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SectionTitle(
-                  'Recently found items',
-                  actionLabel: 'View all',
+                  l10n.recentlyFoundItems,
+                  actionLabel: l10n.viewAll,
                   onAction: () => onNavigate(2),
                 ),
                 FindyCard(
@@ -422,7 +416,7 @@ class DashboardPage extends StatelessWidget {
                                       ),
                                     ),
                                     Text(
-                                      '${item.category} • ${fmtDate(item.dateFound)}',
+                                      '${item.category} • ${MaterialLocalizations.of(context).formatMediumDate(item.dateFound)}',
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
@@ -435,12 +429,12 @@ class DashboardPage extends StatelessWidget {
                               ),
                               const SizedBox(width: 8),
                               item.claim == ClaimStatus.claimed
-                                  ? const StatusChip(
-                                      'Claimed',
+                                  ? StatusChip(
+                                      l10n.statusClaimed,
                                       FindyColors.green,
                                     )
-                                  : const StatusChip(
-                                      'Unclaimed',
+                                  : StatusChip(
+                                      l10n.statusUnclaimed,
                                       FindyColors.amber,
                                     ),
                             ],
@@ -458,8 +452,8 @@ class DashboardPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SectionTitle(
-                  'Pending community requests',
-                  actionLabel: 'Review',
+                  l10n.pendingCommunityRequests,
+                  actionLabel: l10n.review,
                   onAction: () => onNavigate(4),
                 ),
                 FindyCard(
@@ -468,11 +462,11 @@ class DashboardPage extends StatelessWidget {
                     vertical: 6,
                   ),
                   child: pending.isEmpty
-                      ? const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 16),
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
                           child: Center(
                             child: Text(
-                              'No pending requests',
+                              l10n.noPendingRequests,
                               style: TextStyle(color: FindyColors.muted),
                             ),
                           ),
@@ -498,7 +492,12 @@ class DashboardPage extends StatelessWidget {
                                             ),
                                           ),
                                           Text(
-                                            'by ${r.creator} • ${fmtDate(r.requestDate)}',
+                                            l10n.createdByDate(
+                                              r.creator,
+                                              MaterialLocalizations.of(
+                                                context,
+                                              ).formatMediumDate(r.requestDate),
+                                            ),
                                             style: const TextStyle(
                                               color: FindyColors.muted,
                                               fontSize: 12,
@@ -508,10 +507,7 @@ class DashboardPage extends StatelessWidget {
                                       ),
                                     ),
                                     const SizedBox(width: 8),
-                                    const StatusChip(
-                                      'Pending',
-                                      FindyColors.amber,
-                                    ),
+                                    StatusChip(l10n.pending, FindyColors.amber),
                                   ],
                                 ),
                               ),
@@ -534,7 +530,7 @@ class DashboardPage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _greeting(),
+                            _greeting(l10n),
                             style: const TextStyle(color: FindyColors.muted),
                           ),
                           const Text(
@@ -645,10 +641,11 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        const PageHeader(title: 'Profile', subtitle: 'Admin account'),
+        PageHeader(title: l10n.profile, subtitle: l10n.adminAccount),
         FindyCard(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -665,11 +662,11 @@ class ProfilePage extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const Divider(color: FindyColors.border),
-              const InfoRow('Role', 'Administrator'),
-              const InfoRow('Status', 'Active'),
+              InfoRow(l10n.role, l10n.administrator),
+              InfoRow(l10n.status, l10n.active),
               const SizedBox(height: 8),
-              const Text(
-                'Placeholder profile. Account settings will be added later.',
+              Text(
+                l10n.placeholderAdminProfile,
                 textAlign: TextAlign.center,
                 style: TextStyle(color: FindyColors.muted),
               ),
@@ -679,7 +676,7 @@ class ProfilePage extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: () => _logout(context),
                 icon: const Icon(Icons.logout),
-                label: const Text('Sign out'),
+                label: Text(l10n.signOut),
               ),
             ],
           ),

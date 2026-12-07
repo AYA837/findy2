@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import '../../app/navbar/auth_service.dart';
 import '../../core/constants/app_colors.dart';
 import '../../shared_widgets/custom_back_button.dart';
@@ -35,13 +36,12 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   Future<void> _signUp() async {
+    final l10n = AppLocalizations.of(context);
     if (!(_formKey.currentState?.validate() ?? false)) return;
     if (!_consent) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please accept the privacy and consent notice'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.pleaseAcceptPrivacy)));
       return;
     }
     setState(() => _isLoading = true);
@@ -54,13 +54,14 @@ class _SignupScreenState extends State<SignupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: const CustomBackButton(),
-        title: const Text('Create account'),
+        title: Text(l10n.createAccount),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -72,39 +73,39 @@ class _SignupScreenState extends State<SignupScreen> {
               children: [
                 CustomTextField(
                   controller: _nameController,
-                  label: 'Full name',
+                  label: l10n.fullName,
                   validator: (value) =>
-                      AuthValidator.requiredValue(value, 'Full name'),
+                      AuthValidator.requiredValue(value, l10n.fullName, l10n),
                 ),
                 const SizedBox(height: 16),
                 CustomTextField(
                   controller: _emailController,
-                  label: 'Email',
+                  label: l10n.email,
                   keyboardType: TextInputType.emailAddress,
-                  validator: AuthValidator.email,
+                  validator: (value) => AuthValidator.email(value, l10n),
                 ),
                 const SizedBox(height: 16),
                 CustomTextField(
                   controller: _phoneController,
-                  label: 'Phone number',
+                  label: l10n.phoneNumber,
                   keyboardType: TextInputType.phone,
-                  validator: AuthValidator.phone,
+                  validator: (value) => AuthValidator.phone(value, l10n),
                 ),
                 const SizedBox(height: 16),
                 PasswordTextField(
                   controller: _passwordController,
-                  validator: AuthValidator.password,
+                  validator: (value) => AuthValidator.password(value, l10n),
                 ),
                 const SizedBox(height: 16),
                 PasswordTextField(
                   controller: _confirmPasswordController,
-                  label: 'Confirm password',
+                  label: l10n.confirmPassword,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Confirm password is required';
+                      return l10n.pleaseConfirmPassword;
                     }
                     if (value != _passwordController.text) {
-                      return 'Passwords do not match';
+                      return l10n.passwordsDoNotMatch;
                     }
                     return null;
                   },
@@ -118,14 +119,14 @@ class _SignupScreenState extends State<SignupScreen> {
                   value: _consent,
                   onChanged: (value) =>
                       setState(() => _consent = value ?? false),
-                  title: const Text(
-                    'I accept the privacy notice and consent to use this app.',
+                  title: Text(
+                    l10n.acceptPrivacyNotice,
                     style: TextStyle(color: AppColors.secondaryText),
                   ),
                 ),
                 const SizedBox(height: 16),
                 PrimaryButton(
-                  text: 'Sign Up',
+                  text: l10n.signUp,
                   isLoading: _isLoading,
                   onPressed: _signUp,
                 ),

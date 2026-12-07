@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../shared_widgets/custom_back_button.dart';
@@ -28,11 +29,12 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
   }
 
   void _resetPassword() {
+    final l10n = AppLocalizations.of(context);
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Password reset successfully.')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.passwordResetSuccess)));
     Navigator.pushNamedAndRemoveUntil(
       context,
       widget.isEnterprise ? '/enterprise-login' : '/login',
@@ -42,6 +44,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
@@ -57,8 +60,8 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'Create New Password',
+                Text(
+                  l10n.createNewPassword,
                   style: TextStyle(
                     color: AppColors.text,
                     fontSize: 28,
@@ -66,8 +69,8 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Choose a new password and confirm it below.',
+                Text(
+                  l10n.chooseNewPassword,
                   style: TextStyle(
                     color: AppColors.secondaryText,
                     fontSize: 16,
@@ -77,28 +80,29 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                 const SizedBox(height: 28),
                 PasswordTextField(
                   controller: _passwordController,
-                  label: 'New Password',
-                  validator: AuthValidator.password,
+                  label: l10n.newPassword,
+                  validator: (value) => AuthValidator.password(value, l10n),
                 ),
                 const SizedBox(height: 16),
                 PasswordTextField(
                   controller: _confirmPasswordController,
-                  label: 'Confirm Password',
+                  label: l10n.confirmPassword,
                   validator: (value) {
                     final requiredError = AuthValidator.requiredValue(
                       value,
-                      'Confirm password',
+                      l10n.confirmPassword,
+                      l10n,
                     );
                     if (requiredError != null) return requiredError;
                     if (value != _passwordController.text) {
-                      return 'Passwords do not match';
+                      return l10n.passwordsDoNotMatch;
                     }
                     return null;
                   },
                 ),
                 const SizedBox(height: 24),
                 PrimaryButton(
-                  text: 'Reset Password',
+                  text: l10n.resetPassword,
                   onPressed: _resetPassword,
                 ),
               ],

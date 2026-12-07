@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 /// Whether an item was lost by someone, or found by someone.
 enum ItemStatus { lost, found }
@@ -16,6 +17,15 @@ enum ItemCategory {
   final IconData icon;
 
   const ItemCategory(this.label, this.icon);
+
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+    ItemCategory.wallets => l10n.wallets,
+    ItemCategory.phones => l10n.phones,
+    ItemCategory.keys => l10n.keys,
+    ItemCategory.bags => l10n.bags,
+    ItemCategory.accessories => l10n.accessories,
+    ItemCategory.tech => l10n.tech,
+  };
 }
 
 /// One lost or found item reported inside a community.
@@ -42,13 +52,14 @@ class ReportedItem {
     this.contactPhone,
   });
 
-  String get subtitle => '${category.label} · $location';
+  String subtitle(AppLocalizations l10n) =>
+      '${category.localizedLabel(l10n)} · $location';
 
-  String get timeAgo {
+  String timeAgo(AppLocalizations l10n) {
     final diff = DateTime.now().difference(reportedAt);
-    if (diff.inMinutes < 1) return 'now';
-    if (diff.inHours < 1) return '${diff.inMinutes}m';
-    if (diff.inDays < 1) return '${diff.inHours}h';
-    return '${diff.inDays}d';
+    if (diff.inMinutes < 1) return l10n.now;
+    if (diff.inHours < 1) return l10n.minutesAgoShort(diff.inMinutes);
+    if (diff.inDays < 1) return l10n.hoursAgoShort(diff.inHours);
+    return l10n.daysAgoShort(diff.inDays);
   }
 }

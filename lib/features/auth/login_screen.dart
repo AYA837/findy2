@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import '../../app/navbar/auth_service.dart';
 import '../../core/constants/app_colors.dart';
@@ -50,6 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -76,8 +78,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text(
-                  'Lost & Found',
+                Text(
+                  l10n.lostAndFound,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: AppColors.text,
@@ -102,8 +104,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             color: AppColors.primary,
                             borderRadius: BorderRadius.circular(11),
                           ),
-                          child: const Text(
-                            'Login',
+                          child: Text(
+                            l10n.login,
                             style: TextStyle(fontWeight: FontWeight.w700),
                           ),
                         ),
@@ -116,9 +118,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               builder: (_) => const SignupScreen(),
                             ),
                           ),
-                          child: const SizedBox(
+                          child: SizedBox(
                             height: 44,
-                            child: Center(child: Text('Sign Up')),
+                            child: Center(child: Text(l10n.signUp)),
                           ),
                         ),
                       ),
@@ -128,18 +130,18 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 28),
                 CustomTextField(
                   controller: _emailController,
-                  label: 'Email',
-                  hint: 'you@university.edu',
+                  label: l10n.email,
+                  hint: l10n.emailHint,
                   keyboardType: TextInputType.emailAddress,
-                  validator: AuthValidator.email,
+                  validator: (value) => AuthValidator.email(value, l10n),
                 ),
                 const SizedBox(height: 16),
                 PasswordTextField(
                   controller: _passwordController,
-                  validator: AuthValidator.password,
+                  validator: (value) => AuthValidator.password(value, l10n),
                 ),
                 Align(
-                  alignment: Alignment.centerRight,
+                  alignment: AlignmentDirectional.centerEnd,
                   child: TextButton(
                     onPressed: () => Navigator.push(
                       context,
@@ -148,15 +150,15 @@ class _LoginScreenState extends State<LoginScreen> {
                             const ForgotPasswordScreen(isEnterprise: false),
                       ),
                     ),
-                    child: const Text(
-                      'Forgot Password?',
+                    child: Text(
+                      l10n.forgotPassword,
                       style: TextStyle(color: AppColors.accent),
                     ),
                   ),
                 ),
                 const SizedBox(height: 8),
                 PrimaryButton(
-                  text: 'Login',
+                  text: l10n.login,
                   isLoading: _isLoading,
                   onPressed: _login,
                 ),
@@ -168,8 +170,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       builder: (_) => const EnterpriseLoginScreen(),
                     ),
                   ),
-                  child: const Text(
-                    'Continue as an enterprise',
+                  child: Text(
+                    l10n.continueAsEnterprise,
                     style: TextStyle(color: AppColors.accent),
                   ),
                 ),

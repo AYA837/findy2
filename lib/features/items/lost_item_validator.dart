@@ -1,7 +1,13 @@
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
+
 class LostItemValidator {
-  static String? requiredValue(String? value, String fieldName) {
+  static String? requiredValue(
+    String? value,
+    String fieldName,
+    AppLocalizations l10n,
+  ) {
     if (value == null || value.trim().isEmpty) {
-      return '$fieldName is required';
+      return l10n.requiredField(fieldName);
     }
     return null;
   }

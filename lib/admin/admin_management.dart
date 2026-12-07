@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import 'admin_dashboard.dart';
 import 'mock_data.dart';
@@ -26,11 +27,12 @@ class CategoriesPage extends StatelessWidget {
   }
 
   Future<void> _delete(BuildContext context, String name) async {
+    final l10n = AppLocalizations.of(context);
     final ok = await confirmDialog(
       context,
-      title: 'Delete category?',
-      message: '"$name" will be removed from the list.',
-      confirmLabel: 'Delete',
+      title: l10n.deleteCategoryQuestion,
+      message: l10n.categoryRemovedMessage(name),
+      confirmLabel: l10n.delete,
     );
 
     if (ok) AppData.instance.deleteCategory(name);
@@ -38,6 +40,7 @@ class CategoriesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: AppData.instance,
       builder: (context, _) {
@@ -47,12 +50,12 @@ class CategoriesPage extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           children: [
             PageHeader(
-              title: 'Categories',
-              subtitle: '${cats.length} categories',
+              title: l10n.categories,
+              subtitle: l10n.categoriesCount(cats.length),
               action: FilledButton.icon(
                 onPressed: () => _openForm(context),
                 icon: const Icon(Icons.add),
-                label: const Text('Add'),
+                label: Text(l10n.add),
               ),
             ),
             for (final c in cats)
@@ -77,12 +80,12 @@ class CategoriesPage extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Edit',
+                        tooltip: l10n.edit,
                         onPressed: () => _openForm(context, existing: c),
                         icon: const Icon(Icons.edit_outlined),
                       ),
                       IconButton(
-                        tooltip: 'Delete',
+                        tooltip: l10n.delete,
                         onPressed: () => _delete(context, c),
                         icon: const Icon(
                           Icons.delete_outline,
@@ -110,8 +113,9 @@ class _CategoryDialog extends StatefulWidget {
 }
 
 class _CategoryDialogState extends State<_CategoryDialog> {
-  late final TextEditingController _ctrl =
-      TextEditingController(text: widget.existing ?? '');
+  late final TextEditingController _ctrl = TextEditingController(
+    text: widget.existing ?? '',
+  );
 
   final _formKey = GlobalKey<FormState>();
 
@@ -121,16 +125,16 @@ class _CategoryDialogState extends State<_CategoryDialog> {
     super.dispose();
   }
 
-  String? _validate(String? value) {
+  String? _validate(String? value, AppLocalizations l10n) {
     final t = (value ?? '').trim();
 
-    if (t.isEmpty) return 'Name is required';
+    if (t.isEmpty) return l10n.nameRequired;
 
     final duplicate = AppData.instance.categories.any(
       (c) => c.toLowerCase() == t.toLowerCase() && c != widget.existing,
     );
 
-    return duplicate ? 'This category already exists' : null;
+    return duplicate ? l10n.categoryAlreadyExists : null;
   }
 
   void _submit() {
@@ -141,28 +145,28 @@ class _CategoryDialogState extends State<_CategoryDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AlertDialog(
       backgroundColor: FindyColors.card,
-      title: Text(widget.existing == null ? 'Add category' : 'Edit category'),
+      title: Text(
+        widget.existing == null ? l10n.addCategory : l10n.editCategory,
+      ),
       content: Form(
         key: _formKey,
         child: TextFormField(
           controller: _ctrl,
           autofocus: true,
-          decoration: const InputDecoration(labelText: 'Category name'),
-          validator: _validate,
+          decoration: InputDecoration(labelText: l10n.categoryName),
+          validator: (value) => _validate(value, l10n),
           onFieldSubmitted: (_) => _submit(),
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
-        FilledButton(
-          onPressed: _submit,
-          child: const Text('Save'),
-        ),
+        FilledButton(onPressed: _submit, child: Text(l10n.save)),
       ],
     );
   }
@@ -193,14 +197,14 @@ class _CommunitiesPageState extends State<CommunitiesPage> {
     }
   }
 
-  String _label(RequestStatus s) {
+  String _label(RequestStatus s, AppLocalizations l10n) {
     switch (s) {
       case RequestStatus.pending:
-        return 'Pending';
+        return l10n.pending;
       case RequestStatus.accepted:
-        return 'Accepted';
+        return l10n.accepted;
       case RequestStatus.rejected:
-        return 'Rejected';
+        return l10n.rejected;
     }
   }
 
@@ -209,13 +213,14 @@ class _CommunitiesPageState extends State<CommunitiesPage> {
     Community c,
     RequestStatus status,
   ) async {
+    final l10n = AppLocalizations.of(context);
     if (c.status == status) return;
 
     final ok = await confirmDialog(
       context,
-      title: 'Change community status?',
-      message: '"${c.name}" will be changed to ${_label(status)}.',
-      confirmLabel: 'Change status',
+      title: l10n.changeCommunityStatusQuestion,
+      message: l10n.communityStatusChangeMessage(c.name, _label(status, l10n)),
+      confirmLabel: l10n.changeStatus,
     );
 
     if (ok) {
@@ -233,13 +238,14 @@ class _CommunitiesPageState extends State<CommunitiesPage> {
   }
 
   void _openCommunityDetails(BuildContext context, Community c) {
+    final l10n = AppLocalizations.of(context);
     showDialog<void>(
       context: context,
       builder: (dialogContext) {
         return _CommunityDetailsDialog(
           community: c,
           color: _color,
-          label: _label,
+          label: (status) => _label(status, l10n),
           onChangeStatus: (status) => _changeStatus(dialogContext, c, status),
         );
       },
@@ -248,6 +254,7 @@ class _CommunitiesPageState extends State<CommunitiesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: AppData.instance,
       builder: (context, _) {
@@ -261,8 +268,8 @@ class _CommunitiesPageState extends State<CommunitiesPage> {
           padding: const EdgeInsets.all(20),
           children: [
             PageHeader(
-              title: 'Communities',
-              subtitle: '${all.length} communities',
+              title: l10n.communities,
+              subtitle: l10n.communitiesCount(all.length),
             ),
 
             // Status filters
@@ -270,21 +277,21 @@ class _CommunitiesPageState extends State<CommunitiesPage> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                _filterChip('All', null),
-                _filterChip('Pending', RequestStatus.pending),
-                _filterChip('Accepted', RequestStatus.accepted),
-                _filterChip('Rejected', RequestStatus.rejected),
+                _filterChip(l10n.all, null),
+                _filterChip(l10n.pending, RequestStatus.pending),
+                _filterChip(l10n.accepted, RequestStatus.accepted),
+                _filterChip(l10n.rejected, RequestStatus.rejected),
               ],
             ),
 
             const SizedBox(height: 16),
 
             if (list.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(32),
+              Padding(
+                padding: const EdgeInsets.all(32),
                 child: Center(
                   child: Text(
-                    'No communities here',
+                    l10n.noCommunitiesHere,
                     style: TextStyle(color: FindyColors.muted),
                   ),
                 ),
@@ -311,17 +318,24 @@ class _CommunitiesPageState extends State<CommunitiesPage> {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          StatusChip(_label(c.status), _color(c.status)),
+                          StatusChip(_label(c.status, l10n), _color(c.status)),
                           const SizedBox(width: 4),
-                          const Icon(
-                            Icons.chevron_right,
+                          Icon(
+                            Directionality.of(context) == TextDirection.rtl
+                                ? Icons.chevron_left
+                                : Icons.chevron_right,
                             color: FindyColors.muted,
                           ),
                         ],
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Created by ${c.creator} • ${fmtDate(c.requestDate)}',
+                        l10n.createdByDate(
+                          c.creator,
+                          MaterialLocalizations.of(
+                            context,
+                          ).formatMediumDate(c.requestDate),
+                        ),
                         style: const TextStyle(
                           color: FindyColors.muted,
                           fontSize: 12.5,
@@ -334,8 +348,8 @@ class _CommunitiesPageState extends State<CommunitiesPage> {
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 8),
-                      const Text(
-                        'Click to view community details',
+                      Text(
+                        l10n.clickToViewCommunityDetails,
                         style: TextStyle(
                           color: FindyColors.accent,
                           fontSize: 12,
@@ -374,6 +388,7 @@ class _CommunityDetailsDialog extends StatelessWidget {
     return ListenableBuilder(
       listenable: AppData.instance,
       builder: (context, _) {
+        final l10n = AppLocalizations.of(context);
         final data = AppData.instance;
 
         final memberCount = data.members
@@ -384,18 +399,15 @@ class _CommunityDetailsDialog extends StatelessWidget {
             .where((item) => item.community == community.name)
             .length;
 
-        final foundCount =
-            data.items.where((item) => item.community == community.name).length;
+        final foundCount = data.items
+            .where((item) => item.community == community.name)
+            .length;
 
         return AlertDialog(
           backgroundColor: FindyColors.card,
           title: Row(
             children: [
-              const Icon(
-                Icons.groups,
-                color: FindyColors.accent,
-                size: 26,
-              ),
+              const Icon(Icons.groups, color: FindyColors.accent, size: 26),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -419,15 +431,20 @@ class _CommunityDetailsDialog extends StatelessWidget {
                   const SizedBox(height: 18),
 
                   // Community information
-                  const SectionTitle('Community information'),
-                  InfoRow('Creator', community.creator),
-                  InfoRow('Request date', fmtDate(community.requestDate)),
+                  SectionTitle(l10n.communityInformation),
+                  InfoRow(l10n.creator, community.creator),
+                  InfoRow(
+                    l10n.requestDate,
+                    MaterialLocalizations.of(
+                      context,
+                    ).formatMediumDate(community.requestDate),
+                  ),
                   Row(
                     children: [
-                      const SizedBox(
+                      SizedBox(
                         width: 110,
                         child: Text(
-                          'Current status',
+                          l10n.currentStatus,
                           style: TextStyle(color: FindyColors.muted),
                         ),
                       ),
@@ -441,13 +458,13 @@ class _CommunityDetailsDialog extends StatelessWidget {
                   const SizedBox(height: 18),
 
                   // Community statistics
-                  const SectionTitle('Community statistics'),
+                  SectionTitle(l10n.communityStatistics),
                   Row(
                     children: [
                       Expanded(
                         child: _CommunityStat(
                           icon: Icons.people_outline,
-                          label: 'Members',
+                          label: l10n.members,
                           value: memberCount,
                         ),
                       ),
@@ -455,7 +472,7 @@ class _CommunityDetailsDialog extends StatelessWidget {
                       Expanded(
                         child: _CommunityStat(
                           icon: Icons.search_off,
-                          label: 'Lost items',
+                          label: l10n.lostItems,
                           value: lostCount,
                         ),
                       ),
@@ -463,7 +480,7 @@ class _CommunityDetailsDialog extends StatelessWidget {
                       Expanded(
                         child: _CommunityStat(
                           icon: Icons.inventory_2_outlined,
-                          label: 'Found items',
+                          label: l10n.foundItems,
                           value: foundCount,
                         ),
                       ),
@@ -473,14 +490,10 @@ class _CommunityDetailsDialog extends StatelessWidget {
                   const SizedBox(height: 20),
 
                   // Change status
-                  const SectionTitle('Change community status'),
-                  const Text(
-                    'You can change this status at any time, even if the '
-                    'community was previously rejected.',
-                    style: TextStyle(
-                      color: FindyColors.muted,
-                      fontSize: 12,
-                    ),
+                  SectionTitle(l10n.changeCommunityStatus),
+                  Text(
+                    l10n.communityStatusChangeHelp,
+                    style: TextStyle(color: FindyColors.muted, fontSize: 12),
                   ),
                   const SizedBox(height: 12),
 
@@ -509,7 +522,7 @@ class _CommunityDetailsDialog extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Close'),
+              child: Text(l10n.close),
             ),
 
             // TODO: Connect this button when the user-facing Community Page
@@ -517,7 +530,7 @@ class _CommunityDetailsDialog extends StatelessWidget {
             FilledButton.icon(
               onPressed: null,
               icon: const Icon(Icons.open_in_new),
-              label: const Text('View Community Page'),
+              label: Text(l10n.viewCommunityPage),
             ),
 
             /*
@@ -553,8 +566,9 @@ class _CommunityDetailsDialog extends StatelessWidget {
         side: BorderSide(
           color: isSelected ? color(status) : color(status).withAlpha(100),
         ),
-        backgroundColor:
-            isSelected ? color(status).withAlpha(30) : Colors.transparent,
+        backgroundColor: isSelected
+            ? color(status).withAlpha(30)
+            : Colors.transparent,
       ),
     );
   }
@@ -586,19 +600,13 @@ class _CommunityStat extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             '$value',
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-            ),
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 3),
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: FindyColors.muted,
-              fontSize: 11,
-            ),
+            style: const TextStyle(color: FindyColors.muted, fontSize: 11),
           ),
         ],
       ),
@@ -614,6 +622,7 @@ class MembersPage extends StatelessWidget {
   const MembersPage({super.key});
 
   void _openDetails(BuildContext context, Member m) {
+    final l10n = AppLocalizations.of(context);
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -631,11 +640,14 @@ class MembersPage extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              InfoRow('Phone', m.phone),
-              InfoRow('Registered', fmtDate(m.registered)),
+              InfoRow(l10n.phone, m.phone),
+              InfoRow(
+                l10n.registered,
+                MaterialLocalizations.of(ctx).formatMediumDate(m.registered),
+              ),
               const SizedBox(height: 8),
-              const Text(
-                'Communities joined',
+              Text(
+                l10n.communitiesJoined,
                 style: TextStyle(color: FindyColors.muted),
               ),
               const SizedBox(height: 8),
@@ -653,7 +665,7 @@ class MembersPage extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Close'),
+            child: Text(l10n.close),
           ),
         ],
       ),
@@ -662,6 +674,7 @@ class MembersPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: AppData.instance,
       builder: (context, _) {
@@ -671,8 +684,8 @@ class MembersPage extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           children: [
             PageHeader(
-              title: 'Members',
-              subtitle: '${members.length} members',
+              title: l10n.members,
+              subtitle: l10n.membersCount(members.length),
             ),
             for (final m in members)
               Padding(
@@ -697,19 +710,21 @@ class MembersPage extends StatelessWidget {
                             const SizedBox(height: 2),
                             Text(
                               m.phone,
-                              style: const TextStyle(
-                                color: FindyColors.muted,
-                              ),
+                              style: const TextStyle(color: FindyColors.muted),
                             ),
                             Text(
-                              'Registered ${fmtDate(m.registered)}',
+                              l10n.registeredDate(
+                                MaterialLocalizations.of(
+                                  context,
+                                ).formatMediumDate(m.registered),
+                              ),
                               style: const TextStyle(
                                 color: FindyColors.muted,
                                 fontSize: 12.5,
                               ),
                             ),
                             Text(
-                              'Communities: ${m.communities.join(', ')}',
+                              l10n.communitiesList(m.communities.join(', ')),
                               style: const TextStyle(
                                 color: FindyColors.muted,
                                 fontSize: 12.5,
@@ -718,8 +733,10 @@ class MembersPage extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const Icon(
-                        Icons.chevron_right,
+                      Icon(
+                        Directionality.of(context) == TextDirection.rtl
+                            ? Icons.chevron_left
+                            : Icons.chevron_right,
                         color: FindyColors.muted,
                       ),
                     ],

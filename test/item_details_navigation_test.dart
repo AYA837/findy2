@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'package:hello_ensia/screens/communities/browseScreen.dart';
 import 'package:hello_ensia/screens/communities/reported_item.dart';
 import 'package:hello_ensia/screens/home/homePage.dart' hide AppColors;
 import 'package:hello_ensia/profile/profile_screen.dart' hide ItemStatus;
+
+Widget _localizedApp(Widget home) => MaterialApp(
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: home,
+);
 
 void main() {
   testWidgets('found item opens the shared found details page', (tester) async {
@@ -19,8 +26,8 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: CommunityBrowsePage(lostItems: const [], foundItems: [item]),
+      _localizedApp(
+        CommunityBrowsePage(lostItems: const [], foundItems: [item]),
       ),
     );
     await tester.ensureVisible(find.text(item.title));
@@ -46,8 +53,8 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: CommunityBrowsePage(lostItems: [item], foundItems: const []),
+      _localizedApp(
+        CommunityBrowsePage(lostItems: [item], foundItems: const []),
       ),
     );
     await tester.tap(find.text(item.title));
@@ -59,7 +66,7 @@ void main() {
   });
 
   testWidgets('see-all lost and found lists open item details', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: CommunityBrowsePage()));
+    await tester.pumpWidget(_localizedApp(const CommunityBrowsePage()));
 
     await tester.tap(find.widgetWithText(TextButton, 'See all').first);
     await tester.pumpAndSettle();
@@ -71,9 +78,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Lost items'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    await tester.tap(find.byTooltip('Back').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.arrow_back_ios_new_rounded));
+    await tester.tap(find.byTooltip('Back').first);
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'See all').last);
     await tester.pumpAndSettle();
@@ -84,7 +91,7 @@ void main() {
   });
 
   testWidgets('joining a community opens its own browse data', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: HomePage()));
+    await tester.pumpWidget(_localizedApp(const HomePage()));
     await tester.drag(find.byType(ListView).first, const Offset(0, -1200));
     await tester.pumpAndSettle();
 
@@ -102,7 +109,7 @@ void main() {
   testWidgets('opening a joined community opens its own browse data', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: HomePage()));
+    await tester.pumpWidget(_localizedApp(const HomePage()));
     await tester.drag(find.byType(ListView).first, const Offset(0, -350));
     await tester.pumpAndSettle();
 
@@ -120,7 +127,7 @@ void main() {
   testWidgets('profile found items open details without finder names', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: ProfilePage()));
+    await tester.pumpWidget(_localizedApp(const ProfilePage()));
     await tester.scrollUntilVisible(
       find.text('Black wallet'),
       200,
@@ -138,7 +145,7 @@ void main() {
   testWidgets('profile lost items open details without reporter names', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: ProfilePage()));
+    await tester.pumpWidget(_localizedApp(const ProfilePage()));
     await tester.scrollUntilVisible(
       find.text('Blue headphones'),
       250,
@@ -156,7 +163,7 @@ void main() {
   testWidgets('profile see-all pages show the correct items and return', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: ProfilePage()));
+    await tester.pumpWidget(_localizedApp(const ProfilePage()));
 
     await tester.scrollUntilVisible(
       find.text('Your posted items'),

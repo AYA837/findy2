@@ -1,6 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../app/app_settings.dart';
@@ -58,11 +60,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _saveName() {
+    final l10n = AppLocalizations.of(context);
     final name = _nameController.text.trim();
     if (name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter your name')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.pleaseEnterYourName)));
       return;
     }
 
@@ -72,6 +75,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final settings = _settings;
 
     return Scaffold(
@@ -79,11 +83,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.text,
-        title: const Text('Settings'),
+        title: Text(l10n.settings),
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 12, 24, 28),
           children: [
             Center(
               child: Column(
@@ -106,8 +110,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 )
                               : null,
                         ),
-                        Positioned(
-                          right: 0,
+                        PositionedDirectional(
+                          end: 0,
                           bottom: 0,
                           child: Container(
                             padding: const EdgeInsets.all(9),
@@ -132,7 +136,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   TextButton.icon(
                     onPressed: _pickPhoto,
                     icon: const Icon(Icons.photo_library_outlined),
-                    label: const Text('Change photo'),
+                    label: Text(l10n.changePhoto),
                     style: TextButton.styleFrom(
                       foregroundColor: AppColors.accent,
                     ),
@@ -142,12 +146,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 24),
             _SettingsSection(
-              title: 'Profile',
+              title: l10n.profile,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Full name',
+                  Text(
+                    l10n.fullName,
                     style: TextStyle(
                       color: AppColors.secondaryText,
                       fontSize: 14,
@@ -161,7 +165,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     decoration: InputDecoration(
                       filled: true,
                       fillColor: AppColors.input,
-                      hintText: 'Enter your name',
+                      hintText: l10n.enterYourName,
                       hintStyle: const TextStyle(
                         color: AppColors.secondaryText,
                       ),
@@ -188,7 +192,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         backgroundColor: AppColors.primary,
                         foregroundColor: AppColors.text,
                       ),
-                      child: const Text('Save name'),
+                      child: Text(l10n.saveName),
                     ),
                   ),
                 ],
@@ -196,7 +200,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 16),
             _SettingsSection(
-              title: 'Language',
+              title: l10n.language,
               child: DropdownButtonFormField<Locale>(
                 initialValue: settings?.locale ?? const Locale('en'),
                 dropdownColor: AppColors.card,
@@ -213,30 +217,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     borderSide: const BorderSide(color: AppColors.border),
                   ),
                 ),
-                items: const [
+                items: [
                   DropdownMenuItem(
                     value: Locale('en'),
-                    child: Text('English'),
+                    child: Text(l10n.english),
                   ),
                   DropdownMenuItem(
                     value: Locale('fr'),
-                    child: Text('Français'),
+                    child: Text(l10n.french),
                   ),
                   DropdownMenuItem(
                     value: Locale('ar'),
-                    child: Text('العربية'),
+                    child: Text(l10n.arabic),
                   ),
                 ],
                 onChanged: settings == null
                     ? null
-                    : (locale) {
-                        if (locale != null) settings.updateLocale(locale);
+                    : (locale) async {
+                        if (locale == null) return;
+                        try {
+                          await settings.updateLocale(locale);
+                        } on StateError {
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l10n.languageSaveError)),
+                          );
+                        } on PlatformException {
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l10n.languageSaveError)),
+                          );
+                        }
                       },
               ),
             ),
             const SizedBox(height: 16),
             _SettingsSection(
-              title: 'Theme',
+              title: l10n.theme,
               child: SegmentedButton<ThemeMode>(
                 showSelectedIcon: false,
                 style: SegmentedButton.styleFrom(
@@ -245,23 +262,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   selectedBackgroundColor: AppColors.primary,
                   side: const BorderSide(color: AppColors.border),
                 ),
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: ThemeMode.dark,
                     icon: Icon(Icons.dark_mode_outlined),
-                    label: Text('Dark'),
+                    label: Text(l10n.dark),
                   ),
                   ButtonSegment(
                     value: ThemeMode.light,
                     icon: Icon(Icons.light_mode_outlined),
-                    label: Text('Light'),
+                    label: Text(l10n.light),
                   ),
                 ],
                 selected: {settings?.themeMode ?? ThemeMode.dark},
                 onSelectionChanged: settings == null
                     ? null
-                    : (selection) =>
-                          settings.updateThemeMode(selection.first),
+                    : (selection) => settings.updateThemeMode(selection.first),
               ),
             ),
           ],

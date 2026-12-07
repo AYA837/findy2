@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import '/screens/home/homePage.dart' hide AppColors;
 
 import 'admin_dashboard.dart';
@@ -15,23 +16,23 @@ class AdminShell extends StatefulWidget {
 class _AdminShellState extends State<AdminShell> {
   int _index = 1;
 
-  static const _titles = [
-    'Main App',
-    'Dashboard',
-    'Found Items',
-    'Categories',
-    'Communities',
-    'Members',
-    'Profile',
+  List<String> _titles(AppLocalizations l10n) => [
+    l10n.mainApp,
+    l10n.dashboard,
+    l10n.foundItemsTitle,
+    l10n.categories,
+    l10n.communities,
+    l10n.members,
+    l10n.profile,
   ];
 
-  static const _shortTitles = [
-    'Main App',
-    'Dashboard',
-    'Items',
-    'Categories',
-    'Groups',
-    'People',
+  List<String> _shortTitles(AppLocalizations l10n) => [
+    l10n.mainApp,
+    l10n.dashboard,
+    l10n.items,
+    l10n.categories,
+    l10n.groups,
+    l10n.people,
   ];
 
   static const _icons = [
@@ -75,6 +76,9 @@ class _AdminShellState extends State<AdminShell> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final titles = _titles(l10n);
+    final shortTitles = _shortTitles(l10n);
     final wide = MediaQuery.of(context).size.width >= 900;
 
     final body = Center(
@@ -92,15 +96,18 @@ class _AdminShellState extends State<AdminShell> {
               extended: true,
               selectedIndex: _index,
               onDestinationSelected: _go,
-              leading: const Padding(
-                padding: EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+              leading: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 20,
+                  horizontal: 12,
+                ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Avatar('Findy Admin', size: 40),
                     SizedBox(width: 10),
                     Text(
-                      'Findy Admin',
+                      l10n.findyAdmin,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
@@ -110,10 +117,10 @@ class _AdminShellState extends State<AdminShell> {
                 ),
               ),
               destinations: [
-                for (var i = 0; i < _titles.length; i++)
+                for (var i = 0; i < titles.length; i++)
                   NavigationRailDestination(
                     icon: Icon(_icons[i]),
-                    label: Text(_titles[i]),
+                    label: Text(titles[i]),
                   ),
               ],
             ),
@@ -127,10 +134,10 @@ class _AdminShellState extends State<AdminShell> {
     // Phone layout: bottom navigation (5 tabs), Profile via the avatar.
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Findy Admin'),
+        title: Text(l10n.findyAdmin),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 12),
+            padding: const EdgeInsetsDirectional.only(end: 12),
             child: InkWell(
               customBorder: const CircleBorder(),
               onTap: () => setState(() => _index = 6),
@@ -148,11 +155,8 @@ class _AdminShellState extends State<AdminShell> {
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         onDestinationSelected: _go,
         destinations: [
-          for (var i = 0; i < _shortTitles.length; i++)
-            NavigationDestination(
-              icon: Icon(_icons[i]),
-              label: _shortTitles[i],
-            ),
+          for (var i = 0; i < shortTitles.length; i++)
+            NavigationDestination(icon: Icon(_icons[i]), label: shortTitles[i]),
         ],
       ),
     );

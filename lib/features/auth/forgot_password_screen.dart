@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../shared_widgets/custom_back_button.dart';
@@ -38,6 +39,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
@@ -53,8 +55,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'Forgot Password?',
+                Text(
+                  l10n.forgotPassword,
                   style: TextStyle(
                     color: AppColors.text,
                     fontSize: 28,
@@ -62,8 +64,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Enter the email address associated with your account to reset your password.',
+                Text(
+                  l10n.forgotPasswordDescription,
                   style: TextStyle(
                     color: AppColors.secondaryText,
                     fontSize: 16,
@@ -73,13 +75,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 const SizedBox(height: 28),
                 CustomTextField(
                   controller: _emailController,
-                  label: 'Email',
-                  hint: 'you@university.edu',
+                  label: l10n.email,
+                  hint: l10n.emailHint,
                   keyboardType: TextInputType.emailAddress,
-                  validator: AuthValidator.email,
+                  validator: (value) => AuthValidator.email(value, l10n),
                 ),
                 const SizedBox(height: 24),
-                PrimaryButton(text: 'Continue', onPressed: _continue),
+                PrimaryButton(text: l10n.continueAction, onPressed: _continue),
               ],
             ),
           ),

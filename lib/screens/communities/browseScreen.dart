@@ -18,6 +18,7 @@
 // ============================================================================
 
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'package:hello_ensia/screens/communities/browseFoundItems.dart';
 import 'package:hello_ensia/screens/communities/browseLostItems.dart';
 import 'package:hello_ensia/screens/communities/item_details_page.dart';
@@ -100,6 +101,7 @@ class CommunityBrowsePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     // Fall back to sample data while the backend is not connected.
     final lost = lostItems ?? _sampleLostItems;
     final found = foundItems ?? _sampleFoundItems;
@@ -122,7 +124,7 @@ class CommunityBrowsePage extends StatelessWidget {
 
             // ---------------- Lost items ----------------
             ItemsSectionCard(
-              title: 'Lost items',
+              title: l10n.lostItems,
               headerIcon: Icons.search_rounded,
               accentColor: AppColors.lostAccent,
               items: lost,
@@ -143,7 +145,7 @@ class CommunityBrowsePage extends StatelessWidget {
 
             // ---------------- Found items ----------------
             ItemsSectionCard(
-              title: 'Found items',
+              title: l10n.foundItems,
               headerIcon: Icons.check_rounded,
               accentColor: AppColors.foundAccent,
               items: found,
@@ -158,7 +160,12 @@ class CommunityBrowsePage extends StatelessWidget {
                         ),
                     transitionsBuilder:
                         (context, animation, secondaryAnimation, child) {
-                          const begin = Offset(1.0, 0.0);
+                          final begin = Offset(
+                            Directionality.of(context) == TextDirection.rtl
+                                ? -1
+                                : 1,
+                            0,
+                          );
                           const end = Offset.zero;
                           const curve = Curves.easeInOutCubicEmphasized;
 
@@ -191,11 +198,12 @@ class CommunityBrowsePage extends StatelessWidget {
 }
 
 void openReportedItemDetails(BuildContext context, ReportedItem item) {
+  final l10n = AppLocalizations.of(context);
   Navigator.of(context).push(
     MaterialPageRoute<void>(
       builder: (_) => ItemDetailsPage(
         title: item.title,
-        category: item.category.label,
+        category: item.category.localizedLabel(l10n),
         categoryIcon: item.category.icon,
         location: item.location,
         reportedAt: item.reportedAt,
@@ -229,6 +237,7 @@ class BrowseHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -238,15 +247,14 @@ class BrowseHeader extends StatelessWidget {
           shape: const CircleBorder(
             side: BorderSide(color: AppColors.surfaceBorder),
           ),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: () => Navigator.maybePop(context),
-            child: const Padding(
-              padding: EdgeInsets.all(10),
-              child: Icon(
-                Icons.arrow_back_ios_new_rounded,
-                size: 18,
-                color: AppColors.textPrimary,
+          child: Tooltip(
+            message: MaterialLocalizations.of(context).backButtonTooltip,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: () => Navigator.maybePop(context),
+              child: const Padding(
+                padding: EdgeInsets.all(10),
+                child: BackButtonIcon(),
               ),
             ),
           ),
@@ -258,8 +266,8 @@ class BrowseHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Browse in',
+              Text(
+                l10n.browseIn,
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
               ),
               const SizedBox(height: 2),
@@ -324,7 +332,7 @@ class ItemsSectionCard extends StatelessWidget {
         children: [
           // ---- Card content ----
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 16, 16, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 16, 6),
             child: Column(
               children: [
                 _SectionHeader(
@@ -356,8 +364,8 @@ class ItemsSectionCard extends StatelessWidget {
           ),
 
           // ---- Colored strip on the left edge (full card height) ----
-          Positioned(
-            left: 0,
+          PositionedDirectional(
+            start: 0,
             top: 0,
             bottom: 0,
             width: _accentWidth,
@@ -385,6 +393,7 @@ class _SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Row(
       children: [
         Icon(icon, size: 20, color: AppColors.accentText),
@@ -408,8 +417,8 @@ class _SectionHeader extends StatelessWidget {
             minimumSize: Size.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          child: const Text(
-            'See all',
+          child: Text(
+            l10n.seeAll,
             style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
           ),
         ),
@@ -455,6 +464,7 @@ class ItemListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -500,7 +510,7 @@ class ItemListTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    item.subtitle,
+                    item.subtitle(l10n),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -515,7 +525,7 @@ class ItemListTile extends StatelessWidget {
 
             // ---- Relative time ("2h", "1d") ----
             Text(
-              item.timeAgo,
+              item.timeAgo(l10n),
               style: const TextStyle(
                 color: AppColors.textSecondary,
                 fontSize: 13,

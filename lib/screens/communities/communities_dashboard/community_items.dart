@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import 'mock_data.dart';
 import 'community_home.dart';
@@ -28,6 +29,7 @@ class _ItemsPageState extends State<ItemsPage> {
     return ListenableBuilder(
       listenable: AppData.instance,
       builder: (context, _) {
+        final l10n = AppLocalizations.of(context);
         final q = _query.trim().toLowerCase();
 
         final list = AppData.instance.sortedReports.where((r) {
@@ -44,11 +46,14 @@ class _ItemsPageState extends State<ItemsPage> {
         return ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            const PageHeader(title: 'Lost & Found Items', subtitle: 'Browse'),
+            PageHeader(
+              title: l10n.lostAndFoundItems,
+              subtitle: l10n.browseItemsSubtitle,
+            ),
             TextField(
               onChanged: (v) => setState(() => _query = v),
-              decoration: const InputDecoration(
-                hintText: 'Search items',
+              decoration: InputDecoration(
+                hintText: l10n.searchItems,
                 prefixIcon: Icon(Icons.search),
               ),
             ),
@@ -57,19 +62,19 @@ class _ItemsPageState extends State<ItemsPage> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                _filterChip('All', null),
-                _filterChip('Lost', ReportType.lost),
-                _filterChip('Found', ReportType.found),
+                _filterChip(l10n.all, null),
+                _filterChip(l10n.lost, ReportType.lost),
+                _filterChip(l10n.found, ReportType.found),
               ],
             ),
             const SizedBox(height: 16),
-            SectionTitle('Items (${list.length})'),
+            SectionTitle(l10n.itemsCount(list.length)),
             if (list.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(32),
+              Padding(
+                padding: const EdgeInsets.all(32),
                 child: Center(
                   child: Text(
-                    'No items match',
+                    l10n.noItemsMatch,
                     style: TextStyle(color: FindyColors.muted),
                   ),
                 ),
@@ -96,7 +101,7 @@ class _ItemsPageState extends State<ItemsPage> {
                               children: [
                                 if (r.pinned)
                                   const Padding(
-                                    padding: EdgeInsets.only(right: 6),
+                                    padding: EdgeInsetsDirectional.only(end: 6),
                                     child: Icon(
                                       Icons.push_pin,
                                       size: 16,
@@ -118,7 +123,10 @@ class _ItemsPageState extends State<ItemsPage> {
                             Wrap(
                               spacing: 8,
                               runSpacing: 6,
-                              children: [typeChip(r.type), statusChip(r)],
+                              children: [
+                                typeChip(context, r.type),
+                                statusChip(context, r),
+                              ],
                             ),
                             const SizedBox(height: 8),
                             Text(
@@ -129,7 +137,7 @@ class _ItemsPageState extends State<ItemsPage> {
                               ),
                             ),
                             Text(
-                              'Reported by: ${r.reporter}',
+                              l10n.reportedByWithName(r.reporter),
                               style: const TextStyle(
                                 color: FindyColors.muted,
                                 fontSize: 12.5,
@@ -137,14 +145,14 @@ class _ItemsPageState extends State<ItemsPage> {
                             ),
                             if (r.reporterPhone.isNotEmpty)
                               Text(
-                                'Reporter phone: ${r.reporterPhone}',
+                                l10n.reporterPhoneLabel(r.reporterPhone),
                                 style: const TextStyle(
                                   color: FindyColors.muted,
                                   fontSize: 12.5,
                                 ),
                               ),
                             Text(
-                              'Reported on: ${fmtDate(r.date)}',
+                              l10n.reportedOn(fmtDate(context, r.date)),
                               style: const TextStyle(
                                 color: FindyColors.muted,
                                 fontSize: 12.5,
@@ -152,11 +160,11 @@ class _ItemsPageState extends State<ItemsPage> {
                             ),
                             if (r.type == ReportType.found &&
                                 r.handedOverTo != null)
-                              const Padding(
-                                padding: EdgeInsets.only(top: 5),
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5),
                                 child: Text(
-                                  'Handover information recorded',
-                                  style: TextStyle(
+                                  l10n.handoverInformationRecorded,
+                                  style: const TextStyle(
                                     color: FindyColors.accent,
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
@@ -249,10 +257,11 @@ class _ResolveDialogState extends State<_ResolveDialog> {
   @override
   Widget build(BuildContext context) {
     final found = widget.report.type == ReportType.found;
+    final l10n = AppLocalizations.of(context);
 
     return AlertDialog(
       backgroundColor: FindyColors.card,
-      title: Text(found ? 'Who took this item?' : 'Who recovered this item?'),
+      title: Text(found ? l10n.whoTookThisItem : l10n.whoRecoveredThisItem),
       content: SizedBox(
         width: 380,
         child: Form(
@@ -263,8 +272,8 @@ class _ResolveDialogState extends State<_ResolveDialog> {
             children: [
               Text(
                 found
-                    ? 'Record who received "${widget.report.name}".'
-                    : 'Record who recovered "${widget.report.name}".',
+                    ? l10n.recordWhoReceived(widget.report.name)
+                    : l10n.recordRecoveredItemPerson(widget.report.name),
                 style: const TextStyle(color: FindyColors.muted),
               ),
               const SizedBox(height: 14),
@@ -272,24 +281,26 @@ class _ResolveDialogState extends State<_ResolveDialog> {
                 controller: _name,
                 autofocus: true,
                 decoration: InputDecoration(
-                  labelText: found ? 'Receiver full name' : 'Full name',
+                  labelText: found
+                      ? l10n.returnReceiverFullName
+                      : l10n.fullName,
                 ),
                 validator: (v) =>
-                    (v ?? '').trim().isEmpty ? 'Name is required' : null,
+                    (v ?? '').trim().isEmpty ? l10n.nameIsRequired : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _phone,
                 keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(labelText: 'Phone number'),
+                decoration: InputDecoration(labelText: l10n.phoneNumber),
                 validator: (v) =>
-                    (v ?? '').trim().isEmpty ? 'Phone is required' : null,
+                    (v ?? '').trim().isEmpty ? l10n.phoneIsRequired : null,
               ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: _pickDate,
                 icon: const Icon(Icons.event, size: 18),
-                label: Text('Date: ${fmtDate(_date)}'),
+                label: Text(l10n.dateLabel(fmtDate(context, _date))),
               ),
             ],
           ),
@@ -298,11 +309,11 @@ class _ResolveDialogState extends State<_ResolveDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
         FilledButton(
           onPressed: _submit,
-          child: Text(found ? 'Record handover' : 'Mark as resolved'),
+          child: Text(found ? l10n.recordHandover : l10n.markAsResolved),
         ),
       ],
     );
@@ -344,14 +355,14 @@ class ReportDetailPage extends StatelessWidget {
   }
 
   Future<void> _rejectReturn(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
     final ok = await confirmDialog(
       context,
-      title: 'Reject return report?',
-      message:
-          'The item will go back to Open. '
-          '${report.returnReportedBy ?? 'The member'} '
-          'will not be recorded as having received it.',
-      confirmLabel: 'Reject',
+      title: l10n.rejectReturnReportQuestion,
+      message: l10n.rejectReturnDescription(
+        report.returnReportedBy ?? l10n.theMember,
+      ),
+      confirmLabel: l10n.reject,
     );
 
     if (ok) {
@@ -360,13 +371,12 @@ class ReportDetailPage extends StatelessWidget {
   }
 
   Future<void> _remove(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
     final ok = await confirmDialog(
       context,
-      title: 'Remove this report?',
-      message:
-          '"${report.name}" will be removed from the community. '
-          'Use this for spam or inappropriate reports.',
-      confirmLabel: 'Remove',
+      title: l10n.removeThisReportQuestion,
+      message: l10n.removeReportDescription(report.name),
+      confirmLabel: l10n.remove,
     );
 
     if (ok) {
@@ -388,8 +398,9 @@ class ReportDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Report details')),
+      appBar: AppBar(title: Text(l10n.reportDetails)),
       body: ListenableBuilder(
         listenable: AppData.instance,
         builder: (context, _) {
@@ -435,18 +446,20 @@ class ReportDetailPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
                       onPressed: () => _addPhoto(context),
                       icon: const Icon(Icons.add_a_photo_outlined, size: 18),
-                      label: Text(photo == null ? 'Add photo' : 'Change photo'),
+                      label: Text(
+                        photo == null ? l10n.addPhoto : l10n.changePhoto,
+                      ),
                     ),
                   ),
                   Row(
                     children: [
                       if (report.pinned)
                         const Padding(
-                          padding: EdgeInsets.only(right: 8),
+                          padding: EdgeInsetsDirectional.only(end: 8),
                           child: Icon(
                             Icons.push_pin,
                             color: FindyColors.accent,
@@ -466,7 +479,10 @@ class ReportDetailPage extends StatelessWidget {
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
-                    children: [typeChip(report.type), statusChip(report)],
+                    children: [
+                      typeChip(context, report.type),
+                      statusChip(context, report),
+                    ],
                   ),
                   const SizedBox(height: 12),
 
@@ -474,18 +490,18 @@ class ReportDetailPage extends StatelessWidget {
                   FindyCard(
                     child: Column(
                       children: [
-                        InfoRow('Category', report.category),
-                        InfoRow('Report date', fmtDate(report.date)),
-                        InfoRow('Location', report.location),
-                        InfoRow('Reported by', report.reporter),
+                        InfoRow(l10n.category, report.category),
+                        InfoRow(l10n.reportDate, fmtDate(context, report.date)),
+                        InfoRow(l10n.location, report.location),
+                        InfoRow(l10n.reportedBy, report.reporter),
                         InfoRow(
-                          'Reporter phone',
+                          l10n.reporterPhone,
                           report.reporterPhone.isEmpty
                               ? '-'
                               : report.reporterPhone,
                         ),
-                        InfoRow('Description', report.description),
-                        InfoRow('Status', statusLabel(report)),
+                        InfoRow(l10n.description, report.description),
+                        InfoRow(l10n.status, statusLabel(context, report)),
                       ],
                     ),
                   ),
@@ -497,23 +513,23 @@ class ReportDetailPage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Return reported by a member',
-                            style: TextStyle(
+                          Text(
+                            l10n.returnReportedByMember,
+                            style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
                           const SizedBox(height: 6),
-                          InfoRow('Member', report.returnReportedBy ?? '-'),
-                          InfoRow('Note', report.returnNote ?? '-'),
+                          InfoRow(l10n.member, report.returnReportedBy ?? '-'),
+                          InfoRow(l10n.note, report.returnNote ?? '-'),
                           const SizedBox(height: 8),
                           Row(
                             children: [
                               Expanded(
                                 child: OutlinedButton(
                                   onPressed: () => _rejectReturn(context),
-                                  child: const Text('Reject'),
+                                  child: Text(l10n.reject),
                                 ),
                               ),
                               const SizedBox(width: 10),
@@ -523,7 +539,7 @@ class ReportDetailPage extends StatelessWidget {
                                     context,
                                     initialName: report.returnReportedBy ?? '',
                                   ),
-                                  child: const Text('Verify'),
+                                  child: Text(l10n.verify),
                                 ),
                               ),
                             ],
@@ -540,21 +556,24 @@ class ReportDetailPage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Recovery information',
-                            style: TextStyle(
+                          Text(
+                            l10n.recoveryInformation,
+                            style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
                           const SizedBox(height: 6),
-                          InfoRow('Recovered by', report.resolvedBy ?? '-'),
-                          InfoRow('Phone', report.resolvedByPhone ?? '-'),
+                          InfoRow(l10n.recoveredBy, report.resolvedBy ?? '-'),
                           InfoRow(
-                            'Recovery date',
+                            l10n.phoneNumber,
+                            report.resolvedByPhone ?? '-',
+                          ),
+                          InfoRow(
+                            l10n.recoveryDate,
                             report.resolvedOn == null
                                 ? '-'
-                                : fmtDate(report.resolvedOn!),
+                                : fmtDate(context, report.resolvedOn!),
                           ),
                         ],
                       ),
@@ -568,24 +587,24 @@ class ReportDetailPage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Handover information',
-                            style: TextStyle(
+                          Text(
+                            l10n.handoverInformation,
+                            style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
                           const SizedBox(height: 6),
-                          InfoRow('Received by', report.handedOverTo ?? '-'),
+                          InfoRow(l10n.receivedBy, report.handedOverTo ?? '-'),
                           InfoRow(
-                            'Receiver phone',
+                            l10n.receiverPhone,
                             report.handedOverToPhone ?? '-',
                           ),
                           InfoRow(
-                            'Handover date',
+                            l10n.handoverDate,
                             report.handedOverOn == null
                                 ? '-'
-                                : fmtDate(report.handedOverOn!),
+                                : fmtDate(context, report.handedOverOn!),
                           ),
                         ],
                       ),
@@ -599,7 +618,7 @@ class ReportDetailPage extends StatelessWidget {
                     FilledButton.icon(
                       onPressed: () => _resolve(context),
                       icon: const Icon(Icons.check_circle),
-                      label: const Text('Mark as resolved'),
+                      label: Text(l10n.markAsResolved),
                     ),
                     const SizedBox(height: 10),
                   ],
@@ -616,8 +635,8 @@ class ReportDetailPage extends StatelessWidget {
                       icon: const Icon(Icons.handshake),
                       label: Text(
                         hasHandover
-                            ? 'Update handover information'
-                            : 'Record who took this item',
+                            ? l10n.updateHandoverInformation
+                            : l10n.recordWhoTookThisItem,
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -628,7 +647,7 @@ class ReportDetailPage extends StatelessWidget {
                     icon: Icon(
                       report.pinned ? Icons.push_pin : Icons.push_pin_outlined,
                     ),
-                    label: Text(report.pinned ? 'Unpin' : 'Pin to top'),
+                    label: Text(report.pinned ? l10n.unpin : l10n.pinToTop),
                   ),
                   const SizedBox(height: 10),
                   OutlinedButton.icon(
@@ -637,7 +656,7 @@ class ReportDetailPage extends StatelessWidget {
                       foregroundColor: FindyColors.red,
                     ),
                     icon: const Icon(Icons.delete_outline),
-                    label: const Text('Remove report'),
+                    label: Text(l10n.removeReport),
                   ),
                 ],
               ),

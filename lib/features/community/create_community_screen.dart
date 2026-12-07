@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import '../../app/navbar/auth_service.dart';
 
 import '../../core/constants/app_colors.dart';
@@ -32,6 +33,7 @@ class _CreateCommunityScreenState extends State<CreateCommunityScreen> {
   }
 
   Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context);
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     Community(
@@ -51,15 +53,15 @@ class _CreateCommunityScreenState extends State<CreateCommunityScreen> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
           ),
-          title: const Row(
+          title: Row(
             children: [
               Icon(Icons.hourglass_top, color: AppColors.accent),
               SizedBox(width: 10),
-              Expanded(child: Text('Request submitted')),
+              Expanded(child: Text(l10n.requestSubmitted)),
             ],
           ),
-          content: const Text(
-            'Your request has been submitted. This demo will continue to the Community Dashboard in 10 seconds. This does not mean an administrator has approved or activated your community; manual verification is still required.',
+          content: Text(
+            l10n.communityRequestSubmittedMessage,
             style: TextStyle(color: AppColors.secondaryText),
           ),
         ),
@@ -86,13 +88,14 @@ class _CreateCommunityScreenState extends State<CreateCommunityScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: CustomBackButton(onPressed: _handleBack),
-        title: const Text('Create your community'),
+        title: Text(l10n.createYourCommunity),
       ),
       body: SafeArea(
         child: Form(
@@ -102,39 +105,46 @@ class _CreateCommunityScreenState extends State<CreateCommunityScreen> {
             children: [
               CustomTextField(
                 controller: _nameController,
-                label: 'Community name',
-                hint: 'Central Metro Station',
-                validator: (value) =>
-                    CommunityValidator.requiredValue(value, 'Community name'),
+                label: l10n.communityName,
+                hint: l10n.centralMetroStation,
+                validator: (value) => CommunityValidator.requiredValue(
+                  value,
+                  l10n.communityName,
+                  l10n,
+                ),
               ),
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _descriptionController,
-                label: 'Community description',
-                hint: 'Briefly describe the community',
+                label: l10n.communityDescription,
+                hint: l10n.briefCommunityDescription,
                 maxLines: 4,
                 validator: (value) => CommunityValidator.requiredValue(
                   value,
-                  'Community description',
+                  l10n.communityDescription,
+                  l10n,
                 ),
               ),
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _locationController,
-                label: 'Location',
-                hint: 'Address or area covered',
-                validator: (value) =>
-                    CommunityValidator.requiredValue(value, 'Location'),
+                label: l10n.location,
+                hint: l10n.addressOrArea,
+                validator: (value) => CommunityValidator.requiredValue(
+                  value,
+                  l10n.location,
+                  l10n,
+                ),
               ),
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _phoneController,
-                label: 'Phone number',
+                label: l10n.phoneNumber,
                 keyboardType: TextInputType.phone,
-                validator: CommunityValidator.phone,
+                validator: (value) => CommunityValidator.phone(value, l10n),
               ),
               const SizedBox(height: 24),
-              PrimaryButton(text: 'Create community', onPressed: _submit),
+              PrimaryButton(text: l10n.createYourCommunity, onPressed: _submit),
             ],
           ),
         ),

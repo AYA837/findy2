@@ -1,8 +1,12 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AppSettings extends ChangeNotifier {
+  static const _localePreferenceKey = 'app_locale';
+  static const _supportedLanguageCodes = {'en', 'fr', 'ar'};
+
   String _fullName = 'Amira mehaj';
   bool _hasCustomFullName = false;
   Uint8List? _profilePhoto;
@@ -14,6 +18,16 @@ class AppSettings extends ChangeNotifier {
   Uint8List? get profilePhoto => _profilePhoto;
   ThemeMode get themeMode => _themeMode;
   Locale get locale => _locale;
+
+  static Future<AppSettings> load() async {
+    final preferences = await SharedPreferences.getInstance();
+    final languageCode = preferences.getString(_localePreferenceKey);
+    final settings = AppSettings();
+    if (_supportedLanguageCodes.contains(languageCode)) {
+      settings._locale = Locale(languageCode!);
+    }
+    return settings;
+  }
 
   void updateFullName(String value) {
     final name = value.trim();
@@ -34,8 +48,23 @@ class AppSettings extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updateLocale(Locale value) {
+  Future<void> updateLocale(Locale value) async {
+    if (!_supportedLanguageCodes.contains(value.languageCode)) {
+      throw ArgumentError.value(
+        value,
+        'value',
+        'Unsupported application locale',
+      );
+    }
     if (value == _locale) return;
+    final preferences = await SharedPreferences.getInstance();
+    final saved = await preferences.setString(
+      _localePreferenceKey,
+      value.languageCode,
+    );
+    if (!saved) {
+      throw StateError('Could not persist the application language');
+    }
     _locale = value;
     notifyListeners();
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import 'dart:typed_data';
 
@@ -24,7 +25,7 @@ class PhotoUploadArea extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: imageBytes == null
-            ? const Column(
+            ? Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
@@ -34,7 +35,7 @@ class PhotoUploadArea extends StatelessWidget {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Add a photo',
+                    AppLocalizations.of(context).addPhoto,
                     style: TextStyle(
                       color: AppColors.text,
                       fontWeight: FontWeight.w700,
@@ -47,7 +48,7 @@ class PhotoUploadArea extends StatelessWidget {
                 children: [
                   Image.memory(imageBytes!, fit: BoxFit.cover),
                   Align(
-                    alignment: Alignment.bottomRight,
+                    alignment: AlignmentDirectional.bottomEnd,
                     child: Container(
                       margin: const EdgeInsets.all(8),
                       padding: const EdgeInsets.all(8),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/app/app_settings.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import 'community_home.dart';
 
@@ -9,19 +11,24 @@ class FindyCommunityApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: FindyColors.primary,
-      brightness: Brightness.dark,
-    ).copyWith(
-      primary: FindyColors.primary,
-      onPrimary: Colors.white,
-      secondary: FindyColors.accent,
-      surface: FindyColors.bg,
-    );
+    final settings = AppSettingsScope.maybeOf(context);
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: FindyColors.primary,
+          brightness: Brightness.dark,
+        ).copyWith(
+          primary: FindyColors.primary,
+          onPrimary: Colors.white,
+          secondary: FindyColors.accent,
+          surface: FindyColors.bg,
+        );
 
     return MaterialApp(
-      title: 'Findy Community',
+      onGenerateTitle: (context) => AppLocalizations.of(context).findyCommunity,
       debugShowCheckedModeBanner: false,
+      locale: settings?.locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: scheme,

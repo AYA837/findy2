@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../theme/app_colors.dart';
@@ -29,42 +30,43 @@ class ItemDetailsPage extends StatelessWidget {
   final String? contactPhone;
   final bool showContactSection;
 
-  String get _statusLabel => isFound ? 'Found' : 'Lost';
-  String get _personRole => isFound ? 'finder' : 'reporter';
-  String get _personName => contactName?.trim().isNotEmpty == true
+  String _statusLabel(AppLocalizations l10n) =>
+      isFound ? l10n.found : l10n.lost;
+  String _personName(AppLocalizations l10n) =>
+      contactName?.trim().isNotEmpty == true
       ? contactName!.trim()
       : isFound
-      ? 'Finder name'
-      : 'Reporter name';
-  String get _description => description?.trim().isNotEmpty == true
+      ? l10n.finderName
+      : l10n.reporterName;
+  String _description(AppLocalizations l10n) =>
+      description?.trim().isNotEmpty == true
       ? description!.trim()
-      : 'No additional details were provided.';
+      : l10n.noAdditionalDetails;
 
-  String get _postedLabel {
+  String _postedLabel(AppLocalizations l10n) {
     final elapsed = DateTime.now().difference(reportedAt);
     if (elapsed.inDays >= 1) {
       return elapsed.inDays == 1
-          ? 'Posted yesterday'
-          : 'Posted ${elapsed.inDays} days ago';
+          ? l10n.postedYesterday
+          : l10n.postedDaysAgo(elapsed.inDays);
     }
-    if (elapsed.inHours >= 1) return 'Posted ${elapsed.inHours}h ago';
-    if (elapsed.inMinutes >= 1) return 'Posted ${elapsed.inMinutes}m ago';
-    return 'Posted just now';
+    if (elapsed.inHours >= 1) return l10n.postedHoursAgo(elapsed.inHours);
+    if (elapsed.inMinutes >= 1) return l10n.postedMinutesAgo(elapsed.inMinutes);
+    return l10n.postedJustNow;
   }
 
-  String get _contactInitials {
-    final words = _personName.trim().split(RegExp(r'\s+'));
+  String _contactInitials(AppLocalizations l10n) {
+    final words = _personName(l10n).trim().split(RegExp(r'\s+'));
     return words.take(2).map((word) => word[0].toUpperCase()).join();
   }
 
   Future<void> _contact(BuildContext context, {required bool message}) async {
+    final l10n = AppLocalizations.of(context);
     final phone = contactPhone?.trim();
     if (phone == null || phone.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No phone number is available for this item.'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.noPhoneAvailable)));
       return;
     }
 
@@ -74,7 +76,7 @@ class ItemDetailsPage extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Could not ${message ? 'open messaging' : 'start a call'} for this item.',
+            message ? l10n.couldNotOpenMessaging : l10n.couldNotStartCall,
           ),
         ),
       );
@@ -83,7 +85,8 @@ class ItemDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final personRole = _personRole;
+    final l10n = AppLocalizations.of(context);
+    final statusLabel = _statusLabel(l10n);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -96,11 +99,11 @@ class ItemDetailsPage extends StatelessWidget {
               child: Column(
                 children: [
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
                       onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(Icons.chevron_left_rounded, size: 20),
-                      label: Text('$_statusLabel item'),
+                      icon: const BackButtonIcon(),
+                      label: Text(l10n.statusItem(statusLabel)),
                       style: TextButton.styleFrom(
                         foregroundColor: AppColors.textSecondary,
                         padding: EdgeInsets.zero,
@@ -141,7 +144,7 @@ class ItemDetailsPage extends StatelessWidget {
                               foreground: AppColors.textSecondary,
                             ),
                             _DetailBadge(
-                              label: _statusLabel,
+                              label: statusLabel,
                               background: AppColors.primary,
                               foreground: AppColors.textPrimary,
                             ),
@@ -177,7 +180,10 @@ class ItemDetailsPage extends StatelessWidget {
                                   const SizedBox(width: 10),
                                   Expanded(
                                     child: Text(
-                                      '$_statusLabel at $location',
+                                      l10n.itemAtLocation(
+                                        statusLabel,
+                                        location,
+                                      ),
                                       style: const TextStyle(
                                         color: AppColors.textSecondary,
                                         fontSize: 14,
@@ -188,7 +194,7 @@ class ItemDetailsPage extends StatelessWidget {
                               ),
                               const SizedBox(height: 12),
                               Text(
-                                _description,
+                                _description(l10n),
                                 style: const TextStyle(
                                   color: AppColors.textSecondary,
                                   height: 1.4,
@@ -204,7 +210,9 @@ class ItemDetailsPage extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: AppColors.surface,
                               borderRadius: BorderRadius.circular(18),
-                              border: Border.all(color: AppColors.surfaceBorder),
+                              border: Border.all(
+                                color: AppColors.surfaceBorder,
+                              ),
                             ),
                             child: Row(
                               children: [
@@ -212,7 +220,7 @@ class ItemDetailsPage extends StatelessWidget {
                                   radius: 21,
                                   backgroundColor: AppColors.primary,
                                   child: Text(
-                                    _contactInitials,
+                                    _contactInitials(l10n),
                                     style: const TextStyle(
                                       color: AppColors.textPrimary,
                                       fontWeight: FontWeight.w700,
@@ -226,14 +234,14 @@ class ItemDetailsPage extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        _personName,
+                                        _personName(l10n),
                                         style: const TextStyle(
                                           color: AppColors.textPrimary,
                                           fontWeight: FontWeight.w700,
                                         ),
                                       ),
                                       Text(
-                                        _postedLabel,
+                                        _postedLabel(l10n),
                                         style: const TextStyle(
                                           color: AppColors.textSecondary,
                                           fontSize: 13,
@@ -264,7 +272,9 @@ class ItemDetailsPage extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          'Message the $personRole',
+                          isFound
+                              ? l10n.messageTheFinder
+                              : l10n.messageTheReporter,
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
@@ -277,13 +287,15 @@ class ItemDetailsPage extends StatelessWidget {
                         onPressed: () => _contact(context, message: false),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.textPrimary,
-                          side: const BorderSide(color: AppColors.surfaceBorder),
+                          side: const BorderSide(
+                            color: AppColors.surfaceBorder,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
                         child: Text(
-                          'Call the $personRole',
+                          isFound ? l10n.callTheFinder : l10n.callTheReporter,
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
@@ -297,7 +309,6 @@ class ItemDetailsPage extends StatelessWidget {
       ),
     );
   }
-
 }
 
 class _DetailBadge extends StatelessWidget {

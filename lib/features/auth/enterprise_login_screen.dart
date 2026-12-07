@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import '../../app/navbar/auth_service.dart';
 import '../../core/constants/app_colors.dart';
@@ -41,6 +42,7 @@ class _EnterpriseLoginScreenState extends State<EnterpriseLoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
@@ -52,7 +54,7 @@ class _EnterpriseLoginScreenState extends State<EnterpriseLoginScreen> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           leading: CustomBackButton(onPressed: _backToUserLogin),
-          title: const Text('Enterprise login'),
+          title: Text(l10n.enterpriseLogin),
         ),
         body: SafeArea(
           child: SingleChildScrollView(
@@ -78,17 +80,17 @@ class _EnterpriseLoginScreenState extends State<EnterpriseLoginScreen> {
                   const SizedBox(height: 30),
                   CustomTextField(
                     controller: _emailController,
-                    label: 'Enterprise email',
+                    label: l10n.enterpriseEmail,
                     keyboardType: TextInputType.emailAddress,
-                    validator: AuthValidator.email,
+                    validator: (value) => AuthValidator.email(value, l10n),
                   ),
                   const SizedBox(height: 16),
                   PasswordTextField(
                     controller: _passwordController,
-                    validator: AuthValidator.password,
+                    validator: (value) => AuthValidator.password(value, l10n),
                   ),
                   Align(
-                    alignment: Alignment.centerRight,
+                    alignment: AlignmentDirectional.centerEnd,
                     child: TextButton(
                       onPressed: () => Navigator.push(
                         context,
@@ -97,14 +99,14 @@ class _EnterpriseLoginScreenState extends State<EnterpriseLoginScreen> {
                               const ForgotPasswordScreen(isEnterprise: true),
                         ),
                       ),
-                      child: const Text(
-                        'Forgot Password?',
+                      child: Text(
+                        l10n.forgotPassword,
                         style: TextStyle(color: AppColors.accent),
                       ),
                     ),
                   ),
                   const SizedBox(height: 24),
-                  PrimaryButton(text: 'Login', onPressed: _login),
+                  PrimaryButton(text: l10n.login, onPressed: _login),
                   const SizedBox(height: 14),
                   TextButton(
                     onPressed: () => Navigator.push(
@@ -113,8 +115,8 @@ class _EnterpriseLoginScreenState extends State<EnterpriseLoginScreen> {
                         builder: (_) => const EnterpriseSignupScreen(),
                       ),
                     ),
-                    child: const Text(
-                      'Register an enterprise',
+                    child: Text(
+                      l10n.registerEnterprise,
                       style: TextStyle(color: AppColors.accent),
                     ),
                   ),

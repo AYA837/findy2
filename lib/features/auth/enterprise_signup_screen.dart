@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../shared_widgets/custom_back_button.dart';
@@ -36,11 +37,12 @@ class _EnterpriseSignupScreenState extends State<EnterpriseSignupScreen> {
   }
 
   void _register() {
+    final l10n = AppLocalizations.of(context);
     if (!(_formKey.currentState?.validate() ?? false)) return;
     if (!_consent) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please accept the consent notice')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.pleaseAcceptConsent)));
       return;
     }
     Navigator.pushNamed(context, '/create-community');
@@ -48,13 +50,14 @@ class _EnterpriseSignupScreenState extends State<EnterpriseSignupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: const CustomBackButton(),
-        title: const Text('Enterprise registration'),
+        title: Text(l10n.enterpriseRegistration),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -66,46 +69,52 @@ class _EnterpriseSignupScreenState extends State<EnterpriseSignupScreen> {
               children: [
                 CustomTextField(
                   controller: _organisationController,
-                  label: 'Enterprise / organisation name',
-                  validator: (value) =>
-                      AuthValidator.requiredValue(value, 'Organisation name'),
+                  label: l10n.enterpriseName,
+                  validator: (value) => AuthValidator.requiredValue(
+                    value,
+                    l10n.organisationName,
+                    l10n,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 CustomTextField(
                   controller: _contactController,
-                  label: "Contact person's full name",
-                  validator: (value) =>
-                      AuthValidator.requiredValue(value, 'Contact name'),
+                  label: l10n.contactPersonName,
+                  validator: (value) => AuthValidator.requiredValue(
+                    value,
+                    l10n.contactName,
+                    l10n,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 CustomTextField(
                   controller: _emailController,
-                  label: 'Email',
+                  label: l10n.email,
                   keyboardType: TextInputType.emailAddress,
-                  validator: AuthValidator.email,
+                  validator: (value) => AuthValidator.email(value, l10n),
                 ),
                 const SizedBox(height: 16),
                 CustomTextField(
                   controller: _phoneController,
-                  label: 'Phone number',
+                  label: l10n.phoneNumber,
                   keyboardType: TextInputType.phone,
-                  validator: AuthValidator.phone,
+                  validator: (value) => AuthValidator.phone(value, l10n),
                 ),
                 const SizedBox(height: 16),
                 PasswordTextField(
                   controller: _passwordController,
-                  validator: AuthValidator.password,
+                  validator: (value) => AuthValidator.password(value, l10n),
                 ),
                 const SizedBox(height: 16),
                 PasswordTextField(
                   controller: _confirmController,
-                  label: 'Confirm password',
+                  label: l10n.confirmPassword,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Confirm password is required';
+                      return l10n.pleaseConfirmPassword;
                     }
                     if (value != _passwordController.text) {
-                      return 'Passwords do not match';
+                      return l10n.passwordsDoNotMatch;
                     }
                     return null;
                   },
@@ -117,13 +126,13 @@ class _EnterpriseSignupScreenState extends State<EnterpriseSignupScreen> {
                   value: _consent,
                   onChanged: (value) =>
                       setState(() => _consent = value ?? false),
-                  title: const Text(
-                    'I consent to submitting this enterprise registration.',
+                  title: Text(
+                    l10n.acceptEnterpriseConsent,
                     style: TextStyle(color: AppColors.secondaryText),
                   ),
                 ),
                 const SizedBox(height: 12),
-                PrimaryButton(text: 'Register', onPressed: _register),
+                PrimaryButton(text: l10n.register, onPressed: _register),
               ],
             ),
           ),

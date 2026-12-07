@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'custom_text_field.dart';
 
 class PasswordTextField extends StatefulWidget {
   final TextEditingController controller;
-  final String label;
+  final String? label;
   final String? Function(String?)? validator;
 
   const PasswordTextField({
     super.key,
     required this.controller,
-    this.label = 'Password',
+    this.label,
     this.validator,
   });
 
@@ -24,7 +25,7 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
   Widget build(BuildContext context) {
     return CustomTextField(
       controller: widget.controller,
-      label: widget.label,
+      label: widget.label ?? AppLocalizations.of(context).password,
       obscureText: _obscure,
       validator: widget.validator,
       suffixIcon: IconButton(

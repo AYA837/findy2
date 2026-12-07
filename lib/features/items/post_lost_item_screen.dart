@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'dart:typed_data';
@@ -66,7 +67,9 @@ class _PostLostItemScreenState extends State<PostLostItemScreen> {
     if (selected != null) {
       setState(() {
         _dateLost = selected;
-        _dateController.text = _formatDate(selected);
+        _dateController.text = MaterialLocalizations.of(
+          context,
+        ).formatMediumDate(selected);
       });
     }
   }
@@ -84,24 +87,19 @@ class _PostLostItemScreenState extends State<PostLostItemScreen> {
     setState(() => _selectedImageBytes = bytes);
   }
 
-  String _formatDate(DateTime date) {
-    final day = date.day.toString().padLeft(2, '0');
-    final month = date.month.toString().padLeft(2, '0');
-    return '$day/$month/${date.year}';
-  }
-
   void _submit() {
+    final l10n = AppLocalizations.of(context);
     if (!(_formKey.currentState?.validate() ?? false)) return;
     if (_selectedCategory == null) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Please select a category')));
+      ).showSnackBar(SnackBar(content: Text(l10n.pleaseSelectCategory)));
       return;
     }
     if (_dateLost == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select the date lost')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.pleaseSelectDateLost)));
       return;
     }
 
@@ -117,8 +115,8 @@ class _PostLostItemScreenState extends State<PostLostItemScreen> {
     );
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Lost item submitted successfully in demo mode'),
+      SnackBar(
+        content: Text(l10n.lostItemSubmitted),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -127,13 +125,14 @@ class _PostLostItemScreenState extends State<PostLostItemScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: const CustomBackButton(),
-        title: const Text('Post a lost item'),
+        title: Text(l10n.postLostItem),
       ),
       body: SafeArea(
         child: Form(
@@ -163,31 +162,34 @@ class _PostLostItemScreenState extends State<PostLostItemScreen> {
               const SizedBox(height: 22),
               CustomTextField(
                 controller: _nameController,
-                label: 'Item name',
-                hint: 'Black Samsung phone',
+                label: l10n.itemName,
+                hint: l10n.blackSamsungPhone,
                 validator: (value) =>
-                    LostItemValidator.requiredValue(value, 'Item name'),
+                    LostItemValidator.requiredValue(value, l10n.itemName, l10n),
               ),
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _locationController,
-                label: 'Where did you lose it?',
-                hint: 'University Library',
+                label: l10n.whereDidYouLoseIt,
+                hint: l10n.universityLibrary,
                 validator: (value) =>
-                    LostItemValidator.requiredValue(value, 'Location'),
+                    LostItemValidator.requiredValue(value, l10n.location, l10n),
               ),
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _communityNameController,
-                label: 'Community name',
-                hint: 'e.g. Ensia Campus',
-                validator: (value) =>
-                    LostItemValidator.requiredValue(value, 'Community name'),
+                label: l10n.communityName,
+                hint: l10n.exampleEnsiaCampus,
+                validator: (value) => LostItemValidator.requiredValue(
+                  value,
+                  l10n.communityName,
+                  l10n,
+                ),
               ),
               const SizedBox(height: 16),
               CustomTextField(
-                label: 'Date lost',
-                hint: 'Select date',
+                label: l10n.dateLost,
+                hint: l10n.selectDate,
                 controller: _dateController,
                 readOnly: true,
                 onTap: _pickDate,
@@ -199,15 +201,18 @@ class _PostLostItemScreenState extends State<PostLostItemScreen> {
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _descriptionController,
-                label: 'Description',
-                hint: 'Black phone with a blue case',
+                label: l10n.description,
+                hint: l10n.blackPhoneBlueCase,
                 maxLines: 4,
-                validator: (value) =>
-                    LostItemValidator.requiredValue(value, 'Description'),
+                validator: (value) => LostItemValidator.requiredValue(
+                  value,
+                  l10n.description,
+                  l10n,
+                ),
               ),
               const SizedBox(height: 24),
-              const Text(
-                "Owner's contact information",
+              Text(
+                l10n.ownerContactInformation,
                 style: TextStyle(
                   color: AppColors.text,
                   fontSize: 16,
@@ -217,22 +222,26 @@ class _PostLostItemScreenState extends State<PostLostItemScreen> {
               const SizedBox(height: 12),
               CustomTextField(
                 controller: _contactNameController,
-                label: 'Name',
-                validator: (value) =>
-                    LostItemValidator.requiredValue(value, 'Contact name'),
+                label: l10n.name,
+                validator: (value) => LostItemValidator.requiredValue(
+                  value,
+                  l10n.contactName,
+                  l10n,
+                ),
               ),
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _contactController,
-                label: 'Phone number or email',
+                label: l10n.phoneOrEmail,
                 keyboardType: TextInputType.emailAddress,
                 validator: (value) => LostItemValidator.requiredValue(
                   value,
-                  'Phone number or email',
+                  l10n.phoneOrEmail,
+                  l10n,
                 ),
               ),
               const SizedBox(height: 24),
-              PrimaryButton(text: 'Post lost item', onPressed: _submit),
+              PrimaryButton(text: l10n.postLostItemAction, onPressed: _submit),
             ],
           ),
         ),
