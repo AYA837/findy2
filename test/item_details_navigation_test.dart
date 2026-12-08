@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hello_ensia/l10n/generated/app_localizations.dart';
-import 'package:hello_ensia/screens/communities/browseScreen.dart';
-import 'package:hello_ensia/screens/communities/reported_item.dart';
-import 'package:hello_ensia/screens/home/homePage.dart' hide AppColors;
-import 'package:hello_ensia/profile/profile_screen.dart' hide ItemStatus;
+import 'package:hello_ensia/features/community/community_browse_screen.dart';
+import 'package:hello_ensia/features/community/reported_item.dart';
+import 'package:hello_ensia/features/home/home_page.dart';
+import 'package:hello_ensia/features/profile/profile_screen.dart' hide ItemStatus;
 
 Widget _localizedApp(Widget home) => MaterialApp(
   localizationsDelegates: AppLocalizations.localizationsDelegates,

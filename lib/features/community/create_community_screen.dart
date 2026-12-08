@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:hello_ensia/l10n/generated/app_localizations.dart';
-import '../../app/navbar/auth_service.dart';
+import 'package:hello_ensia/core/services/auth_service.dart';
 
-import '../../core/constants/app_colors.dart';
-import '../../shared_widgets/custom_back_button.dart';
-import '../../shared_widgets/custom_text_field.dart';
-import '../../shared_widgets/primary_button.dart';
+import 'package:hello_ensia/core/theme/app_colors.dart';
+import 'package:hello_ensia/core/widgets/custom_back_button.dart';
+import 'package:hello_ensia/core/widgets/custom_text_field.dart';
+import 'package:hello_ensia/core/widgets/primary_button.dart';
 import 'community.dart';
 import 'community_validator.dart';
 
@@ -49,20 +49,20 @@ class _CreateCommunityScreenState extends State<CreateCommunityScreen> {
       builder: (context) => PopScope(
         canPop: false,
         child: AlertDialog(
-          backgroundColor: AppColors.card,
+          backgroundColor: AppColors.authCard,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
           ),
           title: Row(
             children: [
-              Icon(Icons.hourglass_top, color: AppColors.accent),
+              Icon(Icons.hourglass_top, color: AppColors.authAccent),
               SizedBox(width: 10),
               Expanded(child: Text(l10n.requestSubmitted)),
             ],
           ),
           content: Text(
             l10n.communityRequestSubmittedMessage,
-            style: TextStyle(color: AppColors.secondaryText),
+            style: TextStyle(color: AppColors.authSecondaryText),
           ),
         ),
       ),
@@ -90,7 +90,7 @@ class _CreateCommunityScreenState extends State<CreateCommunityScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.authBackground,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,

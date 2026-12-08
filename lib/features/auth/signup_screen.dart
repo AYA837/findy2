@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:hello_ensia/l10n/generated/app_localizations.dart';
-import '../../app/navbar/auth_service.dart';
-import '../../core/constants/app_colors.dart';
-import '../../shared_widgets/custom_back_button.dart';
-import '../../shared_widgets/custom_text_field.dart';
-import '../../shared_widgets/password_text_field.dart';
-import '../../shared_widgets/primary_button.dart';
+import 'package:hello_ensia/core/services/auth_service.dart';
+import 'package:hello_ensia/core/theme/app_colors.dart';
+import 'package:hello_ensia/core/widgets/custom_back_button.dart';
+import 'package:hello_ensia/core/widgets/custom_text_field.dart';
+import 'package:hello_ensia/core/widgets/password_text_field.dart';
+import 'package:hello_ensia/core/widgets/primary_button.dart';
 import 'auth_validator.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -56,7 +56,7 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.authBackground,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -113,7 +113,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 const SizedBox(height: 12),
                 CheckboxListTile(
                   contentPadding: EdgeInsets.zero,
-                  activeColor: AppColors.primary,
+                  activeColor: AppColors.authPrimary,
                   checkColor: Colors.white,
                   controlAffinity: ListTileControlAffinity.leading,
                   value: _consent,
@@ -121,7 +121,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       setState(() => _consent = value ?? false),
                   title: Text(
                     l10n.acceptPrivacyNotice,
-                    style: TextStyle(color: AppColors.secondaryText),
+                    style: TextStyle(color: AppColors.authSecondaryText),
                   ),
                 ),
                 const SizedBox(height: 16),

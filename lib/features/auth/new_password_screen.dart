@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
-import '../../core/constants/app_colors.dart';
-import '../../shared_widgets/custom_back_button.dart';
-import '../../shared_widgets/password_text_field.dart';
-import '../../shared_widgets/primary_button.dart';
+import 'package:hello_ensia/core/theme/app_colors.dart';
+import 'package:hello_ensia/core/widgets/custom_back_button.dart';
+import 'package:hello_ensia/core/widgets/password_text_field.dart';
+import 'package:hello_ensia/core/widgets/primary_button.dart';
 import 'auth_validator.dart';
 
 class NewPasswordScreen extends StatefulWidget {
@@ -46,7 +46,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.authBackground,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -63,7 +63,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                 Text(
                   l10n.createNewPassword,
                   style: TextStyle(
-                    color: AppColors.text,
+                    color: AppColors.authText,
                     fontSize: 28,
                     fontWeight: FontWeight.w800,
                   ),
@@ -72,7 +72,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                 Text(
                   l10n.chooseNewPassword,
                   style: TextStyle(
-                    color: AppColors.secondaryText,
+                    color: AppColors.authSecondaryText,
                     fontSize: 16,
                     height: 1.5,
                   ),

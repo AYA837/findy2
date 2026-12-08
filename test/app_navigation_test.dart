@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hello_ensia/app/navbar/auth_service.dart';
+import 'package:hello_ensia/core/services/auth_service.dart';
 import 'package:hello_ensia/features/items/post_found_item_screen.dart';
 import 'package:hello_ensia/features/items/post_lost_item_screen.dart';
 import 'package:hello_ensia/main.dart';
-import 'package:hello_ensia/screens/communities/communities_dashboard/community_shell.dart';
-import 'package:hello_ensia/screens/home/homePage.dart' hide AppColors;
+import 'package:hello_ensia/features/community/dashboard/community_shell.dart';
+import 'package:hello_ensia/features/home/home_page.dart';
 
 Future<void> _submitLogin(
   WidgetTester tester, {

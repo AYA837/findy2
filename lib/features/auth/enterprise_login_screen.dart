@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
-import '../../app/navbar/auth_service.dart';
-import '../../core/constants/app_colors.dart';
-import '../../shared_widgets/custom_back_button.dart';
-import '../../shared_widgets/custom_text_field.dart';
-import '../../shared_widgets/password_text_field.dart';
-import '../../shared_widgets/primary_button.dart';
+import 'package:hello_ensia/core/services/auth_service.dart';
+import 'package:hello_ensia/core/theme/app_colors.dart';
+import 'package:hello_ensia/core/widgets/custom_back_button.dart';
+import 'package:hello_ensia/core/widgets/custom_text_field.dart';
+import 'package:hello_ensia/core/widgets/password_text_field.dart';
+import 'package:hello_ensia/core/widgets/primary_button.dart';
 import 'auth_validator.dart';
 import 'enterprise_signup_screen.dart';
 import 'forgot_password_screen.dart';
@@ -49,7 +49,7 @@ class _EnterpriseLoginScreenState extends State<EnterpriseLoginScreen> {
         if (!didPop) _backToUserLogin();
       },
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.authBackground,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
@@ -68,13 +68,13 @@ class _EnterpriseLoginScreenState extends State<EnterpriseLoginScreen> {
                   Container(
                     height: 100,
                     decoration: BoxDecoration(
-                      color: AppColors.card,
+                      color: AppColors.authCard,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: const Icon(
                       Icons.apartment,
                       size: 48,
-                      color: AppColors.accent,
+                      color: AppColors.authAccent,
                     ),
                   ),
                   const SizedBox(height: 30),
@@ -101,7 +101,7 @@ class _EnterpriseLoginScreenState extends State<EnterpriseLoginScreen> {
                       ),
                       child: Text(
                         l10n.forgotPassword,
-                        style: TextStyle(color: AppColors.accent),
+                        style: TextStyle(color: AppColors.authAccent),
                       ),
                     ),
                   ),
@@ -117,7 +117,7 @@ class _EnterpriseLoginScreenState extends State<EnterpriseLoginScreen> {
                     ),
                     child: Text(
                       l10n.registerEnterprise,
-                      style: TextStyle(color: AppColors.accent),
+                      style: TextStyle(color: AppColors.authAccent),
                     ),
                   ),
                 ],

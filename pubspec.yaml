@@ -10,12 +10,14 @@ dependencies:
   cached_network_image: ^4.0.3
   flutter:
     sdk: flutter
+  flutter_bloc: ^9.1.2
   flutter_localizations:
     sdk: flutter
   google_fonts: ^8.2.1
   image_picker: ^1.2.4
   path_provider: ^2.1.6
   shared_preferences: ^2.5.6
+  supabase_flutter: ^2.18.4
   url_launcher: ^6.3.3
 
 dev_dependencies:

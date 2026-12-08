@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hello_ensia/app/app_settings.dart';
+import 'package:hello_ensia/core/config/app_settings.dart';
 import 'package:hello_ensia/l10n/generated/app_localizations.dart';
-import 'package:hello_ensia/profile/profile_screen.dart';
-import 'package:hello_ensia/profile/settings_screen.dart';
+import 'package:hello_ensia/features/profile/profile_screen.dart';
+import 'package:hello_ensia/features/profile/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

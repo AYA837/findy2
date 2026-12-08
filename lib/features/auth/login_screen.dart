@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 
-import '../../app/navbar/auth_service.dart';
-import '../../core/constants/app_colors.dart';
-import '../../shared_widgets/custom_text_field.dart';
-import '../../shared_widgets/password_text_field.dart';
-import '../../shared_widgets/primary_button.dart';
+import 'package:hello_ensia/core/services/auth_service.dart';
+import 'package:hello_ensia/core/theme/app_colors.dart';
+import 'package:hello_ensia/core/widgets/custom_text_field.dart';
+import 'package:hello_ensia/core/widgets/password_text_field.dart';
+import 'package:hello_ensia/core/widgets/primary_button.dart';
 import 'auth_validator.dart';
 import 'signup_screen.dart';
 import 'enterprise_login_screen.dart';
@@ -53,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.authBackground,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
@@ -67,13 +67,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   width: 84,
                   height: 84,
                   decoration: BoxDecoration(
-                    color: AppColors.card,
+                    color: AppColors.authCard,
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.primary, width: 2),
+                    border: Border.all(color: AppColors.authPrimary, width: 2),
                   ),
                   child: const Icon(
                     Icons.location_on_outlined,
-                    color: AppColors.accent,
+                    color: AppColors.authAccent,
                     size: 42,
                   ),
                 ),
@@ -82,7 +82,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   l10n.lostAndFound,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: AppColors.text,
+                    color: AppColors.authText,
                     fontSize: 28,
                     fontWeight: FontWeight.w800,
                   ),
@@ -91,7 +91,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: AppColors.card,
+                    color: AppColors.authCard,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Row(
@@ -101,7 +101,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           height: 44,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: AppColors.primary,
+                            color: AppColors.authPrimary,
                             borderRadius: BorderRadius.circular(11),
                           ),
                           child: Text(
@@ -152,7 +152,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     child: Text(
                       l10n.forgotPassword,
-                      style: TextStyle(color: AppColors.accent),
+                      style: TextStyle(color: AppColors.authAccent),
                     ),
                   ),
                 ),
@@ -172,7 +172,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   child: Text(
                     l10n.continueAsEnterprise,
-                    style: TextStyle(color: AppColors.accent),
+                    style: TextStyle(color: AppColors.authAccent),
                   ),
                 ),
               ],
