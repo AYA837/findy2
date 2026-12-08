@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'admin_dashboard.dart';
+import 'categories/categories_cubit.dart';
+import 'categories/categories_repository.dart';
+import 'categories/categories_state.dart';
+import 'categories/category_model.dart';
 import 'mock_data.dart';
 
 // ---------------------------------------------------------------------------
@@ -10,89 +16,166 @@ import 'mock_data.dart';
 class CategoriesPage extends StatelessWidget {
   const CategoriesPage({super.key});
 
-  Future<void> _openForm(BuildContext context, {String? existing}) async {
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => CategoriesCubit(
+        repository: CategoriesRepository(Supabase.instance.client),
+        communityId: null,
+      )..fetchCategories(),
+      child: const _CategoriesView(),
+    );
+  }
+}
+
+class _CategoriesView extends StatelessWidget {
+  const _CategoriesView();
+
+  Future<void> _openForm(
+    BuildContext context, {
+    String? existing,
+    CategoryModel? existingCategory,
+    required List<CategoryModel> categories,
+  }) async {
     final name = await showDialog<String>(
       context: context,
-      builder: (_) => _CategoryDialog(existing: existing),
+      builder: (_) => _CategoryDialog(
+        existing: existing,
+        existingCategory: existingCategory,
+        categories: categories,
+      ),
     );
 
-    if (name == null) return;
+    if (name == null || !context.mounted) return;
 
-    if (existing == null) {
-      AppData.instance.addCategory(name);
+    final cubit = context.read<CategoriesCubit>();
+    if (existingCategory == null) {
+      await cubit.addCategory(name);
     } else {
-      AppData.instance.renameCategory(existing, name);
+      await cubit.renameCategory(existingCategory.categoryId, name);
     }
-  }
-
-  Future<void> _delete(BuildContext context, String name) async {
-    final ok = await confirmDialog(
-      context,
-      title: 'Delete category?',
-      message: '"$name" will be removed from the list.',
-      confirmLabel: 'Delete',
-    );
-
-    if (ok) AppData.instance.deleteCategory(name);
   }
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: AppData.instance,
-      builder: (context, _) {
-        final cats = AppData.instance.categories;
+    return BlocBuilder<CategoriesCubit, CategoriesState>(
+      builder: (context, state) {
+        final categories = switch (state) {
+          CategoriesLoaded(:final categories) => categories,
+          _ => const <CategoryModel>[],
+        };
+        final isLoading = state is CategoriesLoading;
 
         return ListView(
           padding: const EdgeInsets.all(20),
           children: [
             PageHeader(
               title: 'Categories',
-              subtitle: '${cats.length} categories',
+              subtitle: state is CategoriesLoaded
+                  ? '${categories.length} categories'
+                  : state is CategoriesEmpty
+                  ? '0 categories'
+                  : 'Categories',
               action: FilledButton.icon(
-                onPressed: () => _openForm(context),
+                onPressed: isLoading
+                    ? null
+                    : () => _openForm(context, categories: categories),
                 icon: const Icon(Icons.add),
                 label: const Text('Add'),
               ),
             ),
-            for (final c in cats)
+            if (state is CategoriesLoading)
+              const Padding(
+                padding: EdgeInsets.all(32),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (state is CategoriesError)
               Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: FindyCard(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 6,
-                  ),
-                  child: Row(
+                padding: const EdgeInsets.all(32),
+                child: Center(
+                  child: Column(
                     children: [
-                      Icon(categoryIcon(c), color: FindyColors.accent),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Text(
-                          c,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
+                      Text(
+                        'Could not load categories: ${state.message}',
+                        textAlign: TextAlign.center,
                       ),
-                      IconButton(
-                        tooltip: 'Edit',
-                        onPressed: () => _openForm(context, existing: c),
-                        icon: const Icon(Icons.edit_outlined),
-                      ),
-                      IconButton(
-                        tooltip: 'Delete',
-                        onPressed: () => _delete(context, c),
-                        icon: const Icon(
-                          Icons.delete_outline,
-                          color: FindyColors.red,
-                        ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: () =>
+                            context.read<CategoriesCubit>().fetchCategories(),
+                        icon: const Icon(Icons.refresh),
+                        label: const Text('Retry'),
                       ),
                     ],
                   ),
                 ),
-              ),
+              )
+            else if (state is CategoriesEmpty)
+              const Padding(
+                padding: EdgeInsets.all(32),
+                child: Center(
+                  child: Text(
+                    'No categories yet',
+                    style: TextStyle(color: FindyColors.muted),
+                  ),
+                ),
+              )
+            else if (state is CategoriesLoaded)
+              for (final category in categories)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: FindyCard(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 6,
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          categoryIcon(category.name),
+                          color: category.isActive
+                              ? FindyColors.accent
+                              : FindyColors.muted,
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Text(
+                            category.name,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Edit',
+                          onPressed: () => _openForm(
+                            context,
+                            existing: category.name,
+                            existingCategory: category,
+                            categories: categories,
+                          ),
+                          icon: const Icon(Icons.edit_outlined),
+                        ),
+                        IconButton(
+                          tooltip: category.isActive
+                              ? 'Deactivate'
+                              : 'Activate',
+                          onPressed: () =>
+                              context.read<CategoriesCubit>().setCategoryActive(
+                                category.categoryId,
+                                !category.isActive,
+                              ),
+                          icon: Icon(
+                            category.isActive
+                                ? Icons.visibility_off_outlined
+                                : Icons.visibility_outlined,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
           ],
         );
       },
@@ -101,17 +184,24 @@ class CategoriesPage extends StatelessWidget {
 }
 
 class _CategoryDialog extends StatefulWidget {
-  const _CategoryDialog({this.existing});
+  const _CategoryDialog({
+    this.existing,
+    this.existingCategory,
+    required this.categories,
+  });
 
   final String? existing;
+  final CategoryModel? existingCategory;
+  final List<CategoryModel> categories;
 
   @override
   State<_CategoryDialog> createState() => _CategoryDialogState();
 }
 
 class _CategoryDialogState extends State<_CategoryDialog> {
-  late final TextEditingController _ctrl =
-      TextEditingController(text: widget.existing ?? '');
+  late final TextEditingController _ctrl = TextEditingController(
+    text: widget.existing ?? '',
+  );
 
   final _formKey = GlobalKey<FormState>();
 
@@ -126,8 +216,10 @@ class _CategoryDialogState extends State<_CategoryDialog> {
 
     if (t.isEmpty) return 'Name is required';
 
-    final duplicate = AppData.instance.categories.any(
-      (c) => c.toLowerCase() == t.toLowerCase() && c != widget.existing,
+    final duplicate = widget.categories.any(
+      (category) =>
+          category.name.toLowerCase() == t.toLowerCase() &&
+          category.categoryId != widget.existingCategory?.categoryId,
     );
 
     return duplicate ? 'This category already exists' : null;
@@ -159,10 +251,7 @@ class _CategoryDialogState extends State<_CategoryDialog> {
           onPressed: () => Navigator.pop(context),
           child: const Text('Cancel'),
         ),
-        FilledButton(
-          onPressed: _submit,
-          child: const Text('Save'),
-        ),
+        FilledButton(onPressed: _submit, child: const Text('Save')),
       ],
     );
   }
