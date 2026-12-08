@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'admin/admin_app.dart';
-
+import 'package:supabase_flutter/supabase_flutter.dart';
 // TEAMMATE'S HOME SCREEN
 import 'screens/home/homePage.dart' hide AppColors;
 
@@ -23,8 +23,14 @@ import 'screens/communities/browseScreen.dart';
 import 'screens/communities/communities_dashboard/community_shell.dart';
 import 'profile/settings_screen.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'https://vhvdvitmtuatcqbtskpl.supabase.co',
+    publishableKey: 'sb_publishable_rqDG_QOijydJnCxlW0I4ZA_miPf-inB',
+  );
+
   runApp(const MyApp());
 }
 
@@ -63,11 +69,7 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       themeMode: _settings.themeMode,
       locale: _settings.locale,
-      supportedLocales: const [
-        Locale('en'),
-        Locale('fr'),
-        Locale('ar'),
-      ],
+      supportedLocales: const [Locale('en'), Locale('fr'), Locale('ar')],
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
@@ -106,10 +108,8 @@ class _MyAppState extends State<MyApp> {
           centerTitle: true,
         ),
       ),
-      builder: (context, child) => AppSettingsScope(
-        settings: _settings,
-        child: child!,
-      ),
+      builder: (context, child) =>
+          AppSettingsScope(settings: _settings, child: child!),
 
       // FIRST SCREEN: MY LOGIN SCREEN
       home: const LoginScreen(),
