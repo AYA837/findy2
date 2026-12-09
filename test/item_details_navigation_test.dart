@@ -4,12 +4,20 @@ import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'package:hello_ensia/features/community/community_browse_screen.dart';
 import 'package:hello_ensia/features/community/reported_item.dart';
 import 'package:hello_ensia/features/home/home_page.dart';
-import 'package:hello_ensia/features/profile/profile_screen.dart' hide ItemStatus;
+import 'package:hello_ensia/features/profile/profile_screen.dart'
+    hide ItemStatus;
+import 'package:hello_ensia/features/profile/profile_model.dart';
+import 'package:hello_ensia/features/profile/profile_repository.dart';
 
 Widget _localizedApp(Widget home) => MaterialApp(
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   home: home,
+);
+
+ProfilePage _profilePage() => ProfilePage(
+  repository: _EmptyProfileRepository(),
+  currentUserIdProvider: () => null,
 );
 
 void main() {
@@ -127,7 +135,7 @@ void main() {
   testWidgets('profile found items open details without finder names', (
     tester,
   ) async {
-    await tester.pumpWidget(_localizedApp(const ProfilePage()));
+    await tester.pumpWidget(_localizedApp(_profilePage()));
     await tester.scrollUntilVisible(
       find.text('Black wallet'),
       200,
@@ -145,7 +153,7 @@ void main() {
   testWidgets('profile lost items open details without reporter names', (
     tester,
   ) async {
-    await tester.pumpWidget(_localizedApp(const ProfilePage()));
+    await tester.pumpWidget(_localizedApp(_profilePage()));
     await tester.scrollUntilVisible(
       find.text('Blue headphones'),
       250,
@@ -163,7 +171,7 @@ void main() {
   testWidgets('profile see-all pages show the correct items and return', (
     tester,
   ) async {
-    await tester.pumpWidget(_localizedApp(const ProfilePage()));
+    await tester.pumpWidget(_localizedApp(_profilePage()));
 
     await tester.scrollUntilVisible(
       find.text('Your posted items'),
@@ -193,4 +201,9 @@ void main() {
     expect(find.text('Student ID card'), findsOneWidget);
     expect(find.text('Black wallet'), findsNothing);
   });
+}
+
+class _EmptyProfileRepository implements ProfileRepository {
+  @override
+  Future<ProfileModel?> getProfileById(String userId) async => null;
 }

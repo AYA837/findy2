@@ -13,15 +13,8 @@
 //                      -> NO logic inside: it only DISPLAYS and FORWARDS taps
 //   4. Small private widgets -> one widget = one visual block (easy to reuse)
 //
-// DUMMY DATA FOR NOW
-//   `ProfilePage()` can be used with NO parameters: every data parameter has
-//   a dummy default value (see section 5 at the bottom of this file).
-//   You can also pass your own data: ProfilePage(user: ..., postedItems: ...)
-//
-// HOW TO PLUG THE BUSINESS LOGIC LATER
-//   Wrap <ProfilePage> with your state management (Provider / Riverpod / Bloc)
-//   and pass real data + real callbacks. Look for the "TODO(BL)" comments.
-//   Then simply delete section 5 (the dummy data).
+// Profile information is loaded by ProfileCubit. The existing posted/lost
+// item examples remain local until those features are connected to a backend.
 //
 // NOTE: the bottom navigation bar and the center "+" button are NOT built
 // here – they belong to the app shell (same as the Home / Browse pages).
@@ -30,12 +23,15 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'package:hello_ensia/features/auth/login_screen.dart';
 import 'package:hello_ensia/features/community/item_details_page.dart';
 import 'package:hello_ensia/core/config/app_settings.dart';
 import 'package:hello_ensia/features/profile/settings_screen.dart';
+import 'package:hello_ensia/features/profile/profile_cubit.dart';
+import 'package:hello_ensia/features/profile/profile_repository.dart';
 
 // TODO: adjust this path/class name to match your real login page file.
 
@@ -86,12 +82,16 @@ class UserProfile {
   final String email;
   final String? photoUrl; // null -> we show the initials avatar
   final Uint8List? photoBytes;
+  final String? phone;
+  final String? role;
 
   const UserProfile({
     required this.fullName,
     required this.email,
     this.photoUrl,
     this.photoBytes,
+    this.phone,
+    this.role,
   });
 
   /// "Amira Mansouri" -> "AM". Computed here so widgets stay dumb.
@@ -151,11 +151,14 @@ IconData _profileCategoryIcon(String category) {
 // 3. THE PAGE
 // ----------------------------------------------------------------------------
 class ProfilePage extends StatelessWidget {
-  /// Data (comes from the future BL layer).
-  /// For now each one falls back to the dummy data defined in section 5.
+  /// Retained for callers that used the earlier UI-only profile screen.
+  /// Loaded Supabase data is authoritative for the profile card.
   final UserProfile user;
   final List<ProfileItem> postedItems;
   final List<ProfileItem> lostItems;
+  final String? userId;
+  final ProfileRepository? repository;
+  final String? Function()? currentUserIdProvider;
 
   /// Events (the page only reports taps; the BL decides what happens).
   final VoidCallback? onSettingsTap;
@@ -168,11 +171,12 @@ class ProfilePage extends StatelessWidget {
 
   const ProfilePage({
     super.key,
-    // Default values must be compile-time constants -> that is why the
-    // dummy data below is declared with `const`.
-    this.user = _dummyUser,
+    this.user = const UserProfile(fullName: '', email: ''),
     this.postedItems = _dummyPostedItems,
     this.lostItems = _dummyLostItems,
+    this.userId,
+    this.repository,
+    this.currentUserIdProvider,
     this.onSettingsTap,
     this.onEditProfileTap,
     this.onChangePhotoTap,
@@ -214,28 +218,68 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final settings = AppSettingsScope.maybeOf(context);
-    if (settings != null) {
-      return ListenableBuilder(
-        listenable: settings,
-        builder: (context, _) => _buildProfile(
-          context,
-          UserProfile(
-            fullName: settings.hasCustomFullName
-                ? settings.fullName
-                : user.fullName,
-            email: user.email,
-            photoUrl: user.photoUrl,
-            photoBytes: settings.profilePhoto ?? user.photoBytes,
-          ),
-        ),
-      );
-    }
-
-    return _buildProfile(context, user);
+    return BlocProvider(
+      create: (_) {
+        final cubit = ProfileCubit(
+          repository ?? ProfileRepository(),
+          currentUserIdProvider: currentUserIdProvider,
+        );
+        if (userId == null) {
+          cubit.loadCurrentUserProfile();
+        } else {
+          cubit.loadProfile(userId!);
+        }
+        return cubit;
+      },
+      child: BlocBuilder<ProfileCubit, ProfileState>(
+        builder: (context, state) {
+          final profileUser = state is ProfileLoaded
+              ? UserProfile(
+                  fullName: state.profile.fullName,
+                  email: state.profile.email?.trim().isNotEmpty == true
+                      ? state.profile.email!
+                      : 'Not provided',
+                  photoUrl:
+                      state.profile.profileImage?.trim().isNotEmpty == true
+                      ? state.profile.profileImage
+                      : null,
+                  phone: state.profile.phone?.trim().isNotEmpty == true
+                      ? state.profile.phone
+                      : 'Not provided',
+                  role: state.profile.role,
+                )
+              : user;
+          final settings = AppSettingsScope.maybeOf(context);
+          if (settings == null) {
+            return _buildProfile(context, profileUser, state);
+          }
+          return ListenableBuilder(
+            listenable: settings,
+            builder: (context, _) => _buildProfile(
+              context,
+              UserProfile(
+                fullName: settings.hasCustomFullName
+                    ? settings.fullName
+                    : profileUser.fullName,
+                email: profileUser.email,
+                photoUrl: profileUser.photoUrl,
+                phone: profileUser.phone,
+                role: profileUser.role,
+                photoBytes: settings.profilePhoto ?? profileUser.photoBytes,
+              ),
+              state,
+            ),
+          );
+        },
+      ),
+    );
   }
 
-  Widget _buildProfile(BuildContext context, UserProfile displayedUser) {
+  Widget _buildProfile(
+    BuildContext context,
+    UserProfile displayedUser,
+    ProfileState profileState,
+  ) {
     final l10n = AppLocalizations.of(context);
     final handleItemTap =
         onItemTap ?? (item) => _openItemDetails(context, item);
@@ -261,15 +305,30 @@ class ProfilePage extends StatelessWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: _S.lg),
-                child: _UserCard(
-                  user: displayedUser,
-                  onEditTap:
-                      onEditProfileTap ??
-                      () => _openSettings(context, displayedUser.fullName),
-                  onChangePhotoTap:
-                      onChangePhotoTap ??
-                      () => _openSettings(context, displayedUser.fullName),
-                ),
+                child: profileState is ProfileLoaded
+                    ? _UserCard(
+                        user: displayedUser,
+                        onEditTap:
+                            onEditProfileTap ??
+                            () =>
+                                _openSettings(context, displayedUser.fullName),
+                        onChangePhotoTap:
+                            onChangePhotoTap ??
+                            () =>
+                                _openSettings(context, displayedUser.fullName),
+                      )
+                    : _ProfileStateCard(
+                        state: profileState,
+                        localName: displayedUser.fullName,
+                        onRetry: () {
+                          final cubit = context.read<ProfileCubit>();
+                          if (userId == null) {
+                            cubit.loadCurrentUserProfile();
+                          } else {
+                            cubit.loadProfile(userId!);
+                          }
+                        },
+                      ),
               ),
             ),
 
@@ -602,6 +661,30 @@ class _UserCard extends StatelessWidget {
                     color: _C.textSecondary,
                   ),
                 ),
+                if (user.phone != null) ...[
+                  const SizedBox(height: _S.xs),
+                  Text(
+                    'Phone: ${user.phone!.isEmpty ? 'Not provided' : user.phone}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 12,
+                      color: _C.textSecondary,
+                    ),
+                  ),
+                ],
+                if (user.role != null) ...[
+                  const SizedBox(height: _S.xs),
+                  Text(
+                    'Role: ${user.role}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 12,
+                      color: _C.textSecondary,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: _S.md),
                 // Outlined pill button "Change photo".
                 OutlinedButton.icon(
@@ -628,6 +711,87 @@ class _UserCard extends StatelessWidget {
           Container(width: 1, height: 70, color: _C.cardBorder),
           const SizedBox(width: _S.md),
           _SquareIconButton(icon: Icons.edit_outlined, onTap: onEditTap),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProfileStateCard extends StatelessWidget {
+  const _ProfileStateCard({
+    required this.state,
+    required this.localName,
+    required this.onRetry,
+  });
+
+  final ProfileState state;
+  final String localName;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final (message, showRetry) = switch (state) {
+      ProfileLoading() => ('Loading profile...', false),
+      ProfileUnauthenticated() => (
+        'No signed-in user. Open this page after authentication or supply a user ID.',
+        false,
+      ),
+      ProfileError(profileNotFound: true) => (
+        'No profile was found for this user.',
+        true,
+      ),
+      ProfileError() => (
+        'Could not load your profile. Check your connection and try again.',
+        true,
+      ),
+      _ => ('Profile has not been loaded.', true),
+    };
+
+    return _Surface(
+      padding: const EdgeInsets.all(_S.lg),
+      child: Row(
+        children: [
+          if (state is ProfileLoading)
+            const SizedBox(
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: _C.accent,
+              ),
+            )
+          else
+            const Icon(Icons.info_outline, color: _C.accent),
+          const SizedBox(width: _S.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  message,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 13,
+                    color: _C.textSecondary,
+                  ),
+                ),
+                if (state is ProfileUnauthenticated && localName.isNotEmpty)
+                  Text(
+                    localName,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: _C.textPrimary,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (showRetry)
+            IconButton(
+              onPressed: onRetry,
+              tooltip: 'Retry profile load',
+              icon: const Icon(Icons.refresh_rounded, color: _C.accent),
+            ),
         ],
       ),
     );
@@ -1020,21 +1184,7 @@ class _Surface extends StatelessWidget {
   }
 }
 
-// ----------------------------------------------------------------------------
-// 5. DUMMY DATA
-// Default values used by ProfilePage() until the BL provides real data.
-// DELETE this section (and the `= _dummy...` defaults in the constructor)
-// when the backend is connected.
-//
-// Image paths are optional: uncomment and add the files to your assets folder
-// (and declare them in pubspec.yaml) to see real thumbnails.
-// ----------------------------------------------------------------------------
-const _dummyUser = UserProfile(
-  fullName: 'Amira mehaj',
-  email: 'amira.mehaj@ensi.edu.dz',
-  // photoUrl: 'https://example.com/avatar.jpg',
-);
-
+// Sample posted/lost items remain local until their own features are connected.
 const _dummyPostedItems = <ProfileItem>[
   ProfileItem(
     id: '1',

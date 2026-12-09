@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hello_ensia/core/config/app_settings.dart';
 import 'package:hello_ensia/l10n/generated/app_localizations.dart';
 import 'package:hello_ensia/features/profile/profile_screen.dart';
+import 'package:hello_ensia/features/profile/profile_model.dart';
+import 'package:hello_ensia/features/profile/profile_repository.dart';
 import 'package:hello_ensia/features/profile/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -66,7 +68,10 @@ void main() {
             locale: settings.locale,
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
-            home: const ProfilePage(),
+            home: ProfilePage(
+              repository: _EmptyProfileRepository(),
+              currentUserIdProvider: () => null,
+            ),
           ),
         ),
       ),
@@ -100,4 +105,9 @@ void main() {
     expect(find.text('New Profile Name'), findsOneWidget);
     expect(settings.fullName, 'New Profile Name');
   });
+}
+
+class _EmptyProfileRepository implements ProfileRepository {
+  @override
+  Future<ProfileModel?> getProfileById(String userId) async => null;
 }
