@@ -8,7 +8,7 @@
 -- 3. Configure the Flutter app to use Supabase Auth and these table names.
 -- 4. The supplied Findy ZIP currently uses mock/in-memory data; this schema
 --    does not connect the Flutter UI by itself. Implement repository/service
---    calls and add supabase_flutter to pubspec.yaml.
+--    calls and add supabase_flutter to pubspec.yaml
 --
 -- Authentication:
 -- Supabase Auth owns credentials. This schema deliberately does NOT store
