@@ -1,0 +1,836 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Findy",
+  "language": "Langue",
+  "languageSaveError": "La préférence de langue n’a pas pu être enregistrée. Veuillez réessayer.",
+  "themeSaveError": "La préférence de thème n’a pas pu être enregistrée. Veuillez réessayer.",
+  "languageAndTheme": "Langue et thème",
+  "english": "English",
+  "french": "Français",
+  "arabic": "العربية",
+  "settings": "Paramètres",
+  "profile": "Profil",
+  "enterYourName": "Saisissez votre nom",
+  "pleaseEnterYourName": "Veuillez saisir votre nom",
+  "saveName": "Enregistrer le nom",
+  "changePhoto": "Changer la photo",
+  "theme": "Thème",
+  "dark": "Sombre",
+  "light": "Clair",
+  "login": "Connexion",
+  "signUp": "S’inscrire",
+  "createAccount": "Créer un compte",
+  "email": "E-mail",
+  "emailHint": "vous@universite.edu",
+  "password": "Mot de passe",
+  "forgotPassword": "Mot de passe oublié ?",
+  "forgotPasswordDescription": "Saisissez l’adresse e-mail associée à votre compte pour réinitialiser votre mot de passe.",
+  "continueAsEnterprise": "Continuer en tant qu’organisation",
+  "registerEnterprise": "Inscrire une organisation",
+  "enterpriseLogin": "Connexion organisation",
+  "enterpriseEmail": "E-mail de l’organisation",
+  "enterpriseRegistration": "Inscription d’une organisation",
+  "enterpriseName": "Nom de l’entreprise ou de l’organisation",
+  "contactPersonName": "Nom complet de la personne à contacter",
+  "contactName": "Nom du contact",
+  "organisationName": "Nom de l’organisation",
+  "phoneNumber": "Numéro de téléphone",
+  "confirmPassword": "Confirmer le mot de passe",
+  "newPassword": "Nouveau mot de passe",
+  "createNewPassword": "Créer un nouveau mot de passe",
+  "chooseNewPassword": "Choisissez un nouveau mot de passe et confirmez-le ci-dessous.",
+  "resetPassword": "Réinitialiser le mot de passe",
+  "passwordResetSuccess": "Le mot de passe a bien été réinitialisé.",
+  "continueAction": "Continuer",
+  "acceptPrivacyNotice": "J’accepte la politique de confidentialité et consens à utiliser cette application.",
+  "acceptEnterpriseConsent": "Je consens à l’envoi de cette inscription d’organisation.",
+  "pleaseAcceptPrivacy": "Veuillez accepter l’avis de confidentialité et de consentement",
+  "pleaseAcceptConsent": "Veuillez accepter l’avis de consentement",
+  "register": "S’inscrire",
+  "lostAndFound": "Objets perdus et trouvés",
+  "requiredField": "{fieldName} est obligatoire",
+  "@requiredField": {
+    "placeholders": {
+      "fieldName": {
+        "type": "String"
+      }
+    }
+  },
+  "emailRequired": "L’e-mail est obligatoire",
+  "validEmailRequired": "Saisissez une adresse e-mail valide",
+  "passwordRequired": "Le mot de passe est obligatoire",
+  "phoneRequired": "Le numéro de téléphone est obligatoire",
+  "validPhoneRequired": "Saisissez un numéro de téléphone valide",
+  "passwordsDoNotMatch": "Les mots de passe ne correspondent pas",
+  "pleaseConfirmPassword": "La confirmation du mot de passe est obligatoire",
+  "whatWouldYouLikeToPost": "Que souhaitez-vous publier ?",
+  "iLostSomething": "J’ai perdu quelque chose",
+  "iFoundSomething": "J’ai trouvé quelque chose",
+  "home": "Accueil",
+  "browse": "Parcourir",
+  "browseIn": "Parcourir dans",
+  "create": "Créer",
+  "search": "Rechercher",
+  "admin": "Administration",
+  "community": "Communauté",
+  "dashboard": "Tableau de bord",
+  "yourCommunities": "Vos communautés",
+  "discoverCommunities": "Découvrir des communautés",
+  "searchCommunities": "Rechercher des communautés",
+  "goodMorning": "Bonjour,",
+  "goodAfternoon": "Bon après-midi,",
+  "goodEvening": "Bonsoir,",
+  "newPostsToday": "{count, plural, =0{Aucune nouvelle publication aujourd’hui} =1{1 nouvelle publication aujourd’hui} other{{count} nouvelles publications aujourd’hui}}",
+  "@newPostsToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liveNow": "En direct",
+  "enterprise": "Organisation",
+  "transport": "Transport",
+  "campus": "Campus",
+  "sportsCenter": "Centre sportif",
+  "scientificInstitution": "Établissement scientifique",
+  "open": "Ouvrir",
+  "join": "Rejoindre",
+  "lostItems": "Objets perdus",
+  "foundItems": "Objets trouvés",
+  "noLostItemsFound": "Aucun objet perdu trouvé",
+  "noFoundItemsFound": "Aucun objet trouvé",
+  "all": "Tous",
+  "lost": "Perdu",
+  "found": "Trouvé",
+  "item": "Objet",
+  "statusItem": "Objet {status}",
+  "@statusItem": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "itemName": "Nom de l’objet",
+  "whereDidYouLoseIt": "Où l’avez-vous perdu ?",
+  "whereDidYouFindIt": "Où l’avez-vous trouvé ?",
+  "communityName": "Nom de la communauté",
+  "category": "Catégorie",
+  "phones": "Téléphones",
+  "accessories": "Accessoires",
+  "keys": "Clés",
+  "tech": "Technologie",
+  "wallets": "Portefeuilles",
+  "walletsAndCards": "Portefeuilles et cartes",
+  "bags": "Sacs",
+  "documents": "Documents",
+  "clothing": "Vêtements",
+  "other": "Autre",
+  "description": "Description",
+  "location": "Lieu",
+  "dateLost": "Date de perte",
+  "dateFound": "Date de découverte",
+  "selectDate": "Sélectionner une date",
+  "ownerContactInformation": "Coordonnées du propriétaire",
+  "yourContactInfo": "Vos coordonnées",
+  "name": "Nom",
+  "phoneOrEmail": "Numéro de téléphone ou e-mail",
+  "phoneOrEmailShort": "Téléphone ou e-mail",
+  "postLostItem": "Publier un objet perdu",
+  "postFoundItem": "Publier un objet trouvé",
+  "postLostItemAction": "Publier l’objet perdu",
+  "postFoundItemAction": "Publier l’objet trouvé",
+  "pleaseSelectCategory": "Veuillez sélectionner une catégorie",
+  "pleaseSelectDateLost": "Veuillez sélectionner la date de perte",
+  "pleaseSelectDateFound": "Veuillez sélectionner la date de découverte",
+  "lostItemSubmitted": "Objet perdu envoyé avec succès en mode démo",
+  "foundItemSubmitted": "Objet trouvé envoyé",
+  "foundItemSubmittedMessage": "Le signalement de l’objet trouvé a bien été envoyé en mode démo.",
+  "ok": "OK",
+  "addPhoto": "Ajouter une photo",
+  "blackSamsungPhone": "Téléphone Samsung noir",
+  "universityLibrary": "Bibliothèque universitaire",
+  "exampleEnsiaCampus": "ex. : Campus Ensia",
+  "blackPhoneBlueCase": "Téléphone noir avec une coque bleue",
+  "carKeysRedTag": "ex. : clés de voiture avec un porte-clés rouge",
+  "communityLocationHint": "Lieu dans cette communauté",
+  "dateFormatHint": "JJ / MM / AAAA",
+  "itemDescriptionHint": "Couleur, marque ou tout détail permettant d’identifier l’objet.",
+  "yourName": "Votre nom",
+  "ownerContactHint": "Comment le propriétaire peut vous joindre",
+  "createYourCommunity": "Créer votre communauté",
+  "centralMetroStation": "Station de métro centrale",
+  "briefCommunityDescription": "Décrivez brièvement la communauté",
+  "addressOrArea": "Adresse ou zone couverte",
+  "communityDescription": "Description de la communauté",
+  "requestSubmitted": "Demande envoyée",
+  "inCommunity": "dans {communityName}",
+  "@inCommunity": {
+    "placeholders": {
+      "communityName": {
+        "type": "String"
+      }
+    }
+  },
+  "communityRequestSubmittedMessage": "Votre demande a été envoyée. Cette démo ouvrira le tableau de bord de la communauté dans 10 secondes. Cela ne signifie pas qu’un administrateur a approuvé ou activé votre communauté ; une vérification manuelle reste nécessaire.",
+  "searchLostItems": "Rechercher des objets perdus",
+  "searchFoundItems": "Rechercher des objets trouvés",
+  "searchItems": "Rechercher des objets",
+  "postedItems": "Objets publiés",
+  "yourPostedItems": "Vos objets publiés",
+  "yourLostItems": "Vos objets perdus",
+  "backToProfile": "Retour au profil",
+  "postedYesterday": "Publié hier",
+  "postedDaysAgo": "Publié il y a {count} jours",
+  "@postedDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "postedHoursAgo": "Publié il y a {count} h",
+  "@postedHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "postedMinutesAgo": "Publié il y a {count} min",
+  "@postedMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "postedJustNow": "Publié à l’instant",
+  "now": "à l’instant",
+  "minutesAgoShort": "il y a {count} min",
+  "@minutesAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgoShort": "il y a {count} h",
+  "@hoursAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgoShort": "il y a {count} j",
+  "@daysAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noPhoneAvailable": "Aucun numéro de téléphone n’est disponible pour cet objet.",
+  "couldNotOpenMessaging": "Impossible d’ouvrir la messagerie pour cet objet.",
+  "couldNotStartCall": "Impossible de lancer un appel pour cet objet.",
+  "messageTheFinder": "Écrire à la personne qui a trouvé l’objet",
+  "messageTheReporter": "Écrire à la personne ayant fait le signalement",
+  "callTheFinder": "Appeler la personne qui a trouvé l’objet",
+  "callTheReporter": "Appeler la personne ayant fait le signalement",
+  "finderName": "Nom de la personne qui l’a trouvé",
+  "reporterName": "Nom de la personne ayant fait le signalement",
+  "noAdditionalDetails": "Aucun détail supplémentaire n’a été fourni.",
+  "settingsTooltip": "Paramètres",
+  "changePhotoTooltip": "Changer la photo",
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "close": "Fermer",
+  "delete": "Supprimer",
+  "remove": "Retirer",
+  "approve": "Approuver",
+  "reject": "Refuser",
+  "edit": "Modifier",
+  "add": "Ajouter",
+  "viewCommunityPage": "Voir la page de la communauté",
+  "signOut": "Se déconnecter",
+  "logOut": "Se déconnecter",
+  "comingSoon": "Bientôt disponible",
+  "reportLostItem": "Signaler un objet perdu",
+  "postFoundThing": "Publier un objet trouvé",
+  "accessDenied": "Accès refusé",
+  "noPermission": "Vous n’avez pas l’autorisation d’accéder à cette page.",
+  "searchPageDescription": "Parcourez et recherchez les objets perdus et trouvés par mot-clé, catégorie ou lieu.",
+  "createPageDescription": "Signalez un objet perdu ou publiez un objet que vous avez trouvé.",
+  "profilePageDescription": "Votre compte, vos publications et vos paramètres.",
+  "adminDashboard": "Tableau de bord d’administration",
+  "communityAdmin": "Administration de la communauté",
+  "adminDashboardDescription": "Gérez les utilisateurs, les communautés et les signalements sur toute la plateforme.",
+  "communityAdminDescription": "Modérez les objets et les membres de votre communauté.",
+  "devMockRole": "DÉV · rôle fictif",
+  "deleteCategoryQuestion": "Supprimer la catégorie ?",
+  "categoryRemovedMessage": "« {name} » sera retiré de la liste.",
+  "@categoryRemovedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categories": "Catégories",
+  "categoriesCount": "{count, plural, =1{1 catégorie} other{{count} catégories}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryName": "Nom de la catégorie",
+  "addCategory": "Ajouter une catégorie",
+  "editCategory": "Modifier la catégorie",
+  "nameRequired": "Le nom est obligatoire",
+  "categoryAlreadyExists": "Cette catégorie existe déjà",
+  "noCategoriesYet": "Aucune catégorie pour le moment. Ajoutez-en une pour commencer.",
+  "retry": "Réessayer",
+  "categoriesLoadError": "Impossible de charger les catégories. Vérifiez votre connexion ou vos autorisations, puis réessayez.",
+  "categoriesPermissionDenied": "Votre session actuelle ne permet pas de gérer les catégories. La gestion nécessite un compte administrateur authentifié.",
+  "categoriesActionError": "Impossible d’effectuer cette modification. Vérifiez vos autorisations, puis réessayez.",
+  "categoryCreatedSuccessfully": "Catégorie ajoutée.",
+  "categoryUpdatedSuccessfully": "Catégorie mise à jour.",
+  "categoryDeletedSuccessfully": "Catégorie supprimée.",
+  "categoryStatusUpdatedSuccessfully": "Statut de la catégorie mis à jour.",
+  "categoryActive": "Active",
+  "categoryInactive": "Inactive",
+  "pending": "En attente",
+  "accepted": "Acceptée",
+  "rejected": "Refusée",
+  "changeCommunityStatusQuestion": "Modifier le statut de la communauté ?",
+  "communityStatusChangeMessage": "« {communityName} » passera au statut {status}.",
+  "@communityStatusChangeMessage": {
+    "placeholders": {
+      "communityName": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "noCommunitiesHere": "Aucune communauté ici",
+  "createdByDate": "Créée par {creator} • {date}",
+  "@createdByDate": {
+    "placeholders": {
+      "creator": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "clickToViewCommunityDetails": "Cliquez pour voir les détails de la communauté",
+  "communityInformation": "Informations sur la communauté",
+  "currentStatus": "Statut actuel",
+  "communityStatistics": "Statistiques de la communauté",
+  "changeCommunityStatus": "Modifier le statut de la communauté",
+  "communityStatusChangeHelp": "Vous pouvez modifier ce statut à tout moment, même si la communauté a déjà été refusée.",
+  "communitiesJoined": "Communautés rejointes",
+  "registeredDate": "Inscrit le {date}",
+  "@registeredDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "communitiesList": "Communautés : {names}",
+  "@communitiesList": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "communities": "Communautés",
+  "communitiesCount": "{count, plural, =1{1 communauté} other{{count} communautés}}",
+  "@communitiesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "members": "Membres",
+  "lostItemsLabel": "Objets perdus",
+  "foundItemsLabel": "Objets trouvés",
+  "membersCount": "{count, plural, =1{1 membre} other{{count} membres}}",
+  "@membersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsManagement": "Gestion des objets",
+  "totalItemsCount": "{count} objets au total",
+  "@totalItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchItemOrPlace": "Rechercher par nom d’objet ou lieu...",
+  "resetFilters": "Réinitialiser les filtres",
+  "noItemsMatchFilters": "Aucun objet ne correspond à vos filtres.",
+  "whoTookThisItem": "Qui a récupéré cet objet ?",
+  "fullName": "Nom complet",
+  "phoneOptional": "Téléphone (facultatif)",
+  "markAsClaimed": "Marquer comme récupéré",
+  "markAsUnclaimedQuestion": "Marquer comme non récupéré ?",
+  "noItemsYet": "Aucun objet pour le moment",
+  "seeAll": "Tout afficher",
+  "yourProfile": "Votre profil",
+  "itemDetails": "Détails de l’objet",
+  "lostItemDetails": "Détails de l’objet perdu",
+  "date": "Date",
+  "role": "Rôle",
+  "user": "Utilisateur",
+  "administrator": "Administrateur",
+  "status": "Statut",
+  "active": "Actif",
+  "adminAccount": "Compte administrateur",
+  "goodMorningGreeting": "Bonjour,",
+  "goodAfternoonGreeting": "Bon après-midi,",
+  "goodEveningGreeting": "Bonsoir,",
+  "communityItemListTitle": "Objets perdus et trouvés",
+  "browseSubtitle": "Parcourir",
+  "reportDetails": "Détails du signalement",
+  "dateLabel": "Date : {date}",
+  "@dateLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "whoRecoveredThisItem": "Qui a retrouvé cet objet ?",
+  "receiverFullName": "Nom complet du destinataire",
+  "recordHandover": "Enregistrer la remise",
+  "markAsResolved": "Marquer comme résolu",
+  "rejectReturnReportQuestion": "Refuser le signalement de restitution ?",
+  "removeThisReportQuestion": "Supprimer ce signalement ?",
+  "addPhotoAction": "Ajouter une photo",
+  "verify": "Vérifier",
+  "unpin": "Désépingler",
+  "pinToTop": "Épingler en haut",
+  "removeReport": "Supprimer le signalement",
+  "removeMemberQuestion": "Retirer ce membre ?",
+  "approveRequestQuestion": "Approuver la demande ?",
+  "rejectRequestQuestion": "Refuser la demande ?",
+  "searchMembers": "Rechercher des membres",
+  "communityMembersCount": "{count} dans la communauté",
+  "@communityMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityInformationSaved": "Les informations de la communauté ont été enregistrées",
+  "deleteCommunityQuestion": "Supprimer la communauté ?",
+  "communitySettings": "Paramètres de la communauté",
+  "manage": "Gérer",
+  "address": "Adresse",
+  "communityGuidelines": "Règles de la communauté",
+  "saveChanges": "Enregistrer les modifications",
+  "requireApprovalToJoin": "Exiger une approbation pour rejoindre",
+  "restoreMockCommunity": "Restaurer la communauté fictive",
+  "couldNotOpenPhotoPicker": "Impossible d’ouvrir le sélecteur de photos",
+  "pendingReview": "En attente de vérification",
+  "newAnnouncement": "Nouvelle annonce",
+  "messageToCommunity": "Message à votre communauté",
+  "editCommunity": "Modifier la communauté",
+  "communityStatusOpen": "Ouvert",
+  "communityStatusPending": "En attente de vérification",
+  "postAnnouncement": "Publier l’annonce",
+  "itemsCount": "{count} objets",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "membersInCommunity": "{count} dans la communauté",
+  "@membersInCommunity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "findyAdmin": "Findy Admin",
+  "findyCommunity": "Findy Communauté",
+  "manageFindyPlatform": "Gérer la plateforme Findy",
+  "welcomeToFindy": "Bienvenue sur Findy",
+  "findyTagline": "Aider chacun à retrouver ce qui compte.",
+  "mainApp": "Application principale",
+  "foundItemsTitle": "Objets trouvés",
+  "items": "Objets",
+  "groups": "Groupes",
+  "people": "Personnes",
+  "totalMembers": "Nombre total de membres",
+  "totalCommunities": "Nombre total de communautés",
+  "totalLostItems": "Nombre total d’objets perdus",
+  "totalFoundItems": "Nombre total d’objets trouvés",
+  "pendingRequests": "Demandes en attente",
+  "recentlyFoundItems": "Objets récemment trouvés",
+  "viewAll": "Tout afficher",
+  "pendingCommunityRequests": "Demandes de communauté en attente",
+  "review": "Examiner",
+  "noPendingRequests": "Aucune demande en attente",
+  "placeholderAdminProfile": "Profil provisoire. Les paramètres du compte seront ajoutés ultérieurement.",
+  "type": "Type",
+  "claimStatus": "Statut de récupération",
+  "allCategories": "Toutes les catégories",
+  "allLocations": "Tous les lieux",
+  "resultsFound": "{count} résultats trouvés",
+  "@resultsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectClaimDate": "Sélectionner la date de récupération",
+  "claimDate": "Date de récupération",
+  "recordRecoveredPerson": "Indiquez qui a récupéré « {itemName} ».",
+  "@recordRecoveredPerson": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "claimedBy": "Récupéré par {name}",
+  "@claimedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "claimedByLabel": "Récupéré par",
+  "claimedOn": "Récupéré le",
+  "markAsUnclaimed": "Marquer comme non récupéré",
+  "removeRecordedClaimerMessage": "La personne indiquée ({name}) sera retirée et l’objet sera de nouveau signalé comme en attente de son propriétaire.",
+  "@removeRecordedClaimerMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+      "communityDeleted": "Communauté supprimée",
+      "communityNoLongerExists": "Cette communauté n’existe plus.",
+      "thisFieldIsRequired": "Ce champ est obligatoire",
+      "recentLostAndFound": "Objets récemment perdus et trouvés",
+      "recentActivity": "Activité récente",
+      "yourCommunity": "Votre communauté",
+      "lostReports": "Signalements d’objets perdus",
+      "foundReports": "Signalements d’objets trouvés",
+      "noMembersFound": "Aucun membre trouvé",
+      "joinedDate": "A rejoint le {date}",
+      "@joinedDate": {
+        "placeholders": {
+          "date": {
+            "type": "String"
+          }
+        }
+      },
+      "removeMemberAction": "Retirer le membre",
+      "publicCommunityApprovalHint": "Cette communauté est publique : les personnes la rejoignent immédiatement. Activez « Exiger une approbation » dans les paramètres pour examiner les nouvelles demandes.",
+      "requestedDate": "Demande du {date}",
+      "@requestedDate": {
+        "placeholders": {
+          "date": {
+            "type": "String"
+          }
+        }
+      },
+      "memberCountTab": "Membres ({count})",
+      "@memberCountTab": {
+        "placeholders": {
+          "count": {
+            "type": "int"
+          }
+        }
+      },
+      "requestCountTab": "Demandes ({count})",
+      "@requestCountTab": {
+        "placeholders": {
+          "count": {
+            "type": "int"
+          }
+        }
+      },
+      "communityPhoto": "Photo de la communauté",
+      "nameIsRequired": "Le nom est obligatoire",
+      "descriptionIsRequired": "La description est obligatoire",
+      "communityGuidelinesHelper": "Ce que les membres peuvent publier et le comportement attendu.",
+      "membership": "Adhésion",
+      "privateApprovalDescription": "Privée : vous approuvez ou refusez chaque demande.",
+      "publicJoinDescription": "Publique : tout le monde peut la rejoindre immédiatement.",
+      "communityStatus": "Statut de la communauté",
+      "approvedByFindyAdmin": "Approuvée par Findy Admin. Visible par les utilisateurs et ouverte aux adhésions.",
+      "dangerZone": "Zone sensible",
+      "deletingCommunityDescription": "La suppression de la communauté retire ses membres et ses signalements.",
+      "noItemsMatch": "Aucun objet ne correspond",
+      "reportedByWithName": "Signalé par : {name}",
+      "@reportedByWithName": {
+        "placeholders": {
+          "name": {
+            "type": "String"
+          }
+        }
+      },
+      "reporterPhoneLabel": "Téléphone du déclarant : {phone}",
+      "@reporterPhoneLabel": {
+        "placeholders": {
+          "phone": {
+            "type": "String"
+          }
+        }
+      },
+      "reportedOn": "Signalé le : {date}",
+      "@reportedOn": {
+        "placeholders": {
+          "date": {
+            "type": "String"
+          }
+        }
+      },
+      "handoverInformationRecorded": "Informations de remise enregistrées",
+      "recordWhoReceived": "Indiquez qui a reçu « {itemName} ».",
+      "@recordWhoReceived": {
+        "placeholders": {
+          "itemName": {
+            "type": "String"
+          }
+        }
+      },
+      "reportDate": "Date du signalement",
+      "returnReportedByMember": "Restitution signalée par un membre",
+      "recoveryInformation": "Informations de récupération",
+      "recoveryDate": "Date de récupération",
+      "handoverInformation": "Informations de remise",
+      "receiverPhone": "Téléphone du destinataire",
+      "handoverDate": "Date de remise",
+      "updateHandoverInformation": "Modifier les informations de remise",
+      "recordWhoTookThisItem": "Indiquer qui a pris cet objet",
+      "rejectReturnDescription": "L’objet repassera à l’état « Ouvert ». {member} ne sera pas enregistré comme l’ayant reçu.",
+      "@rejectReturnDescription": {
+        "placeholders": {
+          "member": {
+            "type": "String"
+          }
+        }
+      },
+      "removeReportDescription": "« {itemName} » sera retiré de la communauté. Utilisez cette option pour les signalements indésirables ou inappropriés.",
+      "@removeReportDescription": {
+        "placeholders": {
+          "itemName": {
+            "type": "String"
+          }
+        }
+      },
+      "returningItemRecipient": "Qui a retrouvé cet objet ?",
+      "recordRecoveredItemPerson": "Indiquez qui a retrouvé « {itemName} ».",
+      "@recordRecoveredItemPerson": {
+        "placeholders": {
+          "itemName": {
+            "type": "String"
+          }
+        }
+      },
+      "returnReceiverFullName": "Nom complet du destinataire",
+      "lostAndFoundItems": "Objets perdus et trouvés",
+      "browseItemsSubtitle": "Parcourir",
+      "phoneIsRequired": "Le téléphone est obligatoire",
+      "photoPickerError": "Impossible d’ouvrir le sélecteur de photos",
+      "announce": "Annoncer",
+  "youHaveNoItems": "Vous n’avez encore aucun objet.",
+  "changeStatus": "Modifier le statut",
+  "statusApproved": "Approuvé",
+  "statusOpen": "Ouvert",
+  "statusResolved": "Résolu",
+  "statusClaimed": "Récupéré",
+  "statusUnclaimed": "Non récupéré",
+  "phone": "Téléphone",
+  "creator": "Créateur",
+  "requestDate": "Date de la demande",
+  "registered": "Inscrit",
+  "joined": "A rejoint",
+  "created": "Créé",
+  "descriptionLabel": "Description",
+  "categoryLabel": "Catégorie",
+  "communityLabel": "Communauté",
+  "finder": "Personne ayant trouvé l’objet",
+  "finderPhone": "Téléphone de la personne ayant trouvé l’objet",
+  "reportedBy": "Signalé par",
+  "reporterPhone": "Téléphone du déclarant",
+  "receivedBy": "Reçu par",
+  "recoveredBy": "Retrouvé par",
+  "note": "Note",
+  "member": "Membre",
+  "phoneOrEmailLabel": "Téléphone ou e-mail",
+  "viewDetails": "Voir les détails",
+  "findy": "Findy",
+  "removeMemberConfirmation": "{name} sera retiré de cette communauté.",
+  "@removeMemberConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "approveRequestConfirmation": "{name} deviendra membre de la communauté.",
+  "@approveRequestConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rejectRequestConfirmation": "{name} ne pourra pas rejoindre la communauté avec cette demande.",
+  "@rejectRequestConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCommunityConfirmation": "Cela supprimera « {name} » ainsi que tous ses membres et signalements. Cette action est irréversible.",
+  "@deleteCommunityConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "theMember": "Le membre",
+  "confirm": "Confirmer",
+  "returned": "Restitué",
+  "itemAtLocation": "{status} à {location}",
+  "@itemAtLocation": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "activityAnnouncement": "Annonce : {message}",
+  "@activityAnnouncement": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "activityHandoverRecorded": "Remise de « {itemName} » enregistrée",
+  "@activityHandoverRecorded": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "activityMemberJoined": "{name} a rejoint la communauté",
+  "@activityMemberJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityCommunityApproved": "Communauté approuvée par Findy Admin",
+  "activityCommunityInformationUpdated": "Informations de la communauté mises à jour",
+  "activityApprovalRequired": "Une approbation est désormais requise pour rejoindre la communauté",
+  "activityCommunityNowPublic": "La communauté est désormais publique",
+  "activityReportPinned": "« {itemName} » épinglé",
+  "@activityReportPinned": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "activityReportUnpinned": "« {itemName} » désépinglé",
+  "@activityReportUnpinned": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "activityItemRecovered": "« {itemName} » retrouvé par {name}",
+  "@activityItemRecovered": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityItemHandedOver": "« {itemName} » remis à {name}",
+  "@activityItemHandedOver": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityReturnReportRejected": "Signalement de restitution refusé pour « {itemName} »",
+  "@activityReturnReportRejected": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "activityReportRemoved": "Signalement supprimé : {itemName}",
+  "@activityReportRemoved": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "activityMemberRemoved": "{name} a été retiré de la communauté",
+  "@activityMemberRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityJoinRequestRejected": "Demande d’adhésion de {name} refusée",
+  "@activityJoinRequestRejected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

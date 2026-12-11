@@ -1,0 +1,32 @@
+name: hello_ensia
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  cached_network_image: ^4.0.3
+  firebase_messaging: ^17.1.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.2
+  flutter_localizations:
+    sdk: flutter
+  google_fonts: ^8.2.1
+  http: ^1.6.0
+  image_picker: ^1.2.4
+  path_provider: ^2.1.6
+  shared_preferences: ^2.5.6
+  supabase_flutter: ^2.18.4
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true

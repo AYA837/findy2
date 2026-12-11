@@ -1,0 +1,836 @@
+{
+  "@@locale": "ar",
+  "appTitle": "Findy",
+  "language": "اللغة",
+  "languageSaveError": "تعذّر حفظ تفضيل اللغة. يُرجى المحاولة مرة أخرى.",
+  "themeSaveError": "تعذّر حفظ تفضيل المظهر. يُرجى المحاولة مرة أخرى.",
+  "languageAndTheme": "اللغة والمظهر",
+  "english": "English",
+  "french": "Français",
+  "arabic": "العربية",
+  "settings": "الإعدادات",
+  "profile": "الملف الشخصي",
+  "fullName": "الاسم الكامل",
+  "enterYourName": "أدخل اسمك",
+  "pleaseEnterYourName": "يُرجى إدخال اسمك",
+  "saveName": "حفظ الاسم",
+  "changePhoto": "تغيير الصورة",
+  "theme": "المظهر",
+  "dark": "داكن",
+  "light": "فاتح",
+  "login": "تسجيل الدخول",
+  "signUp": "إنشاء حساب",
+  "createAccount": "إنشاء حساب",
+  "email": "البريد الإلكتروني",
+  "emailHint": "you@university.edu",
+  "password": "كلمة المرور",
+  "forgotPassword": "هل نسيت كلمة المرور؟",
+  "forgotPasswordDescription": "أدخل عنوان البريد الإلكتروني المرتبط بحسابك لإعادة تعيين كلمة المرور.",
+  "continueAsEnterprise": "المتابعة كجهة مؤسسية",
+  "registerEnterprise": "تسجيل جهة مؤسسية",
+  "enterpriseLogin": "تسجيل دخول الجهة المؤسسية",
+  "enterpriseEmail": "البريد الإلكتروني للجهة",
+  "enterpriseRegistration": "تسجيل جهة مؤسسية",
+  "enterpriseName": "اسم الشركة أو المؤسسة",
+  "contactPersonName": "الاسم الكامل للشخص المسؤول عن التواصل",
+  "contactName": "اسم جهة الاتصال",
+  "organisationName": "اسم المؤسسة",
+  "phoneNumber": "رقم الهاتف",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "newPassword": "كلمة مرور جديدة",
+  "createNewPassword": "إنشاء كلمة مرور جديدة",
+  "chooseNewPassword": "اختر كلمة مرور جديدة وأكّدها أدناه.",
+  "resetPassword": "إعادة تعيين كلمة المرور",
+  "passwordResetSuccess": "تمت إعادة تعيين كلمة المرور بنجاح.",
+  "continueAction": "متابعة",
+  "acceptPrivacyNotice": "أوافق على إشعار الخصوصية وأوافق على استخدام هذا التطبيق.",
+  "acceptEnterpriseConsent": "أوافق على إرسال طلب تسجيل هذه الجهة.",
+  "pleaseAcceptPrivacy": "يُرجى الموافقة على إشعار الخصوصية والموافقة",
+  "pleaseAcceptConsent": "يُرجى الموافقة على الإشعار",
+  "register": "تسجيل",
+  "lostAndFound": "المفقودات والمعثورات",
+  "requiredField": "حقل {fieldName} مطلوب",
+  "@requiredField": {
+    "placeholders": {
+      "fieldName": {
+        "type": "String"
+      }
+    }
+  },
+  "emailRequired": "البريد الإلكتروني مطلوب",
+  "validEmailRequired": "أدخل عنوان بريد إلكتروني صالحًا",
+  "passwordRequired": "كلمة المرور مطلوبة",
+  "phoneRequired": "رقم الهاتف مطلوب",
+  "validPhoneRequired": "أدخل رقم هاتف صالحًا",
+  "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
+  "pleaseConfirmPassword": "تأكيد كلمة المرور مطلوب",
+  "whatWouldYouLikeToPost": "ما الذي تريد نشره؟",
+  "iLostSomething": "لقد أضعت شيئًا",
+  "iFoundSomething": "لقد عثرت على شيء",
+  "home": "الرئيسية",
+  "browse": "تصفح",
+  "browseIn": "تصفح في",
+  "create": "إنشاء",
+  "search": "بحث",
+  "admin": "المسؤول",
+  "community": "المجتمع",
+  "dashboard": "لوحة التحكم",
+  "yourCommunities": "مجتمعاتك",
+  "discoverCommunities": "اكتشف المجتمعات",
+  "searchCommunities": "ابحث عن المجتمعات",
+  "goodMorning": "صباح الخير،",
+  "goodAfternoon": "مساء الخير،",
+  "goodEvening": "مساء الخير،",
+  "newPostsToday": "{count, plural, zero{لا توجد منشورات جديدة اليوم} one{منشور جديد واحد اليوم} two{منشوران جديدان اليوم} few{{count} منشورات جديدة اليوم} many{{count} منشورًا جديدًا اليوم} other{{count} منشور جديد اليوم}}",
+  "@newPostsToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liveNow": "مباشر الآن",
+  "enterprise": "مؤسسة",
+  "transport": "النقل",
+  "campus": "الحرم الجامعي",
+  "sportsCenter": "مركز رياضي",
+  "scientificInstitution": "مؤسسة علمية",
+  "open": "فتح",
+  "join": "انضمام",
+  "lostItems": "المفقودات",
+  "foundItems": "المعثرات",
+  "noLostItemsFound": "لم يتم العثور على أغراض مفقودة",
+  "noFoundItemsFound": "لم يتم العثور على أغراض معثور عليها",
+  "all": "الكل",
+  "lost": "مفقود",
+  "found": "معثور عليه",
+  "item": "غرض",
+  "statusItem": "غرض {status}",
+  "@statusItem": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "itemName": "اسم الغرض",
+  "whereDidYouLoseIt": "أين أضعته؟",
+  "whereDidYouFindIt": "أين عثرت عليه؟",
+  "communityName": "اسم المجتمع",
+  "category": "الفئة",
+  "phones": "هواتف",
+  "accessories": "إكسسوارات",
+  "keys": "مفاتيح",
+  "tech": "أجهزة تقنية",
+  "wallets": "محافظ",
+  "walletsAndCards": "محافظ وبطاقات",
+  "bags": "حقائب",
+  "documents": "مستندات",
+  "clothing": "ملابس",
+  "other": "أخرى",
+  "description": "الوصف",
+  "location": "الموقع",
+  "dateLost": "تاريخ الفقدان",
+  "dateFound": "تاريخ العثور",
+  "selectDate": "اختر التاريخ",
+  "ownerContactInformation": "معلومات التواصل مع المالك",
+  "yourContactInfo": "معلومات التواصل معك",
+  "name": "الاسم",
+  "phoneOrEmail": "رقم الهاتف أو البريد الإلكتروني",
+  "phoneOrEmailShort": "الهاتف أو البريد الإلكتروني",
+  "postLostItem": "نشر غرض مفقود",
+  "postFoundItem": "نشر غرض معثور عليه",
+  "postLostItemAction": "نشر الغرض المفقود",
+  "postFoundItemAction": "نشر الغرض المعثور عليه",
+  "pleaseSelectCategory": "يُرجى اختيار فئة",
+  "pleaseSelectDateLost": "يُرجى اختيار تاريخ الفقدان",
+  "pleaseSelectDateFound": "يُرجى اختيار تاريخ العثور",
+  "lostItemSubmitted": "تم إرسال بلاغ الغرض المفقود بنجاح في الوضع التجريبي",
+  "foundItemSubmitted": "تم إرسال بلاغ الغرض المعثور عليه",
+  "foundItemSubmittedMessage": "تم إرسال بلاغ الغرض المعثور عليه بنجاح في الوضع التجريبي.",
+  "ok": "حسنًا",
+  "addPhoto": "إضافة صورة",
+  "blackSamsungPhone": "هاتف سامسونج أسود",
+  "universityLibrary": "مكتبة الجامعة",
+  "exampleEnsiaCampus": "مثال: حرم إنسيا",
+  "blackPhoneBlueCase": "هاتف أسود بغطاء أزرق",
+  "carKeysRedTag": "مثال: مفاتيح سيارة مع ميدالية حمراء",
+  "communityLocationHint": "الموقع داخل هذا المجتمع",
+  "dateFormatHint": "يوم / شهر / سنة",
+  "itemDescriptionHint": "اللون أو العلامة التجارية أو أي تفاصيل تساعد على تحديد الغرض.",
+  "yourName": "اسمك",
+  "ownerContactHint": "كيفية تواصل المالك معك",
+  "createYourCommunity": "إنشاء مجتمعك",
+  "centralMetroStation": "محطة المترو المركزية",
+  "briefCommunityDescription": "اكتب وصفًا موجزًا للمجتمع",
+  "addressOrArea": "العنوان أو المنطقة التي يغطيها المجتمع",
+  "communityDescription": "وصف المجتمع",
+  "requestSubmitted": "تم إرسال الطلب",
+  "inCommunity": "في {communityName}",
+  "@inCommunity": {
+    "placeholders": {
+      "communityName": {
+        "type": "String"
+      }
+    }
+  },
+  "communityRequestSubmittedMessage": "تم إرسال طلبك. ستنتقل هذه النسخة التجريبية إلى لوحة تحكم المجتمع خلال 10 ثوانٍ. لا يعني ذلك أن المسؤول وافق على مجتمعك أو فعّله؛ فما زال التحقق اليدوي مطلوبًا.",
+  "searchLostItems": "ابحث عن المفقودات",
+  "searchFoundItems": "ابحث عن المعثورات",
+  "searchItems": "ابحث عن الأغراض",
+  "postedItems": "الأغراض المنشورة",
+  "yourPostedItems": "الأغراض التي نشرتها",
+  "yourLostItems": "أغراضك المفقودة",
+  "backToProfile": "العودة إلى الملف الشخصي",
+  "postedYesterday": "نُشر أمس",
+  "postedDaysAgo": "نُشر قبل {count} يومًا",
+  "@postedDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "postedHoursAgo": "نُشر قبل {count} ساعة",
+  "@postedHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "postedMinutesAgo": "نُشر قبل {count} دقيقة",
+  "@postedMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "postedJustNow": "نُشر للتو",
+  "now": "الآن",
+  "minutesAgoShort": "قبل {count} د",
+  "@minutesAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgoShort": "قبل {count} س",
+  "@hoursAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgoShort": "قبل {count} ي",
+  "@daysAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noPhoneAvailable": "لا يتوفر رقم هاتف لهذا الغرض.",
+  "couldNotOpenMessaging": "تعذّر فتح تطبيق المراسلة لهذا الغرض.",
+  "couldNotStartCall": "تعذّر بدء مكالمة بخصوص هذا الغرض.",
+  "messageTheFinder": "مراسلة الشخص الذي عثر على الغرض",
+  "messageTheReporter": "مراسلة مقدّم البلاغ",
+  "callTheFinder": "الاتصال بالشخص الذي عثر على الغرض",
+  "callTheReporter": "الاتصال بمقدّم البلاغ",
+  "finderName": "اسم الشخص الذي عثر عليه",
+  "reporterName": "اسم مقدّم البلاغ",
+  "noAdditionalDetails": "لم تتم إضافة تفاصيل أخرى.",
+  "settingsTooltip": "الإعدادات",
+  "changePhotoTooltip": "تغيير الصورة",
+  "cancel": "إلغاء",
+  "save": "حفظ",
+  "close": "إغلاق",
+  "delete": "حذف",
+  "remove": "إزالة",
+  "approve": "موافقة",
+  "reject": "رفض",
+  "edit": "تعديل",
+  "add": "إضافة",
+  "viewCommunityPage": "عرض صفحة المجتمع",
+  "signOut": "تسجيل الخروج",
+  "logOut": "تسجيل الخروج",
+  "comingSoon": "قريبًا",
+  "reportLostItem": "الإبلاغ عن غرض مفقود",
+  "postFoundThing": "نشر غرض معثور عليه",
+  "accessDenied": "الوصول مرفوض",
+  "noPermission": "ليس لديك إذن لعرض هذه الصفحة.",
+  "searchPageDescription": "تصفح وابحث عن الأغراض المفقودة والمعثور عليها بالكلمة المفتاحية أو الفئة أو الموقع.",
+  "createPageDescription": "أبلغ عن غرض مفقود أو انشر غرضًا عثرت عليه.",
+  "profilePageDescription": "حسابك ومنشوراتك وإعداداتك.",
+  "adminDashboard": "لوحة تحكم المسؤول",
+  "communityAdmin": "مسؤول المجتمع",
+  "adminDashboardDescription": "إدارة المستخدمين والمجتمعات والبلاغات على مستوى المنصة.",
+  "communityAdminDescription": "إدارة الأغراض والأعضاء في مجتمعك.",
+  "devMockRole": "للمطور · دور تجريبي",
+  "deleteCategoryQuestion": "هل تريد حذف الفئة؟",
+  "categoryRemovedMessage": "ستتم إزالة «{name}» من القائمة.",
+  "@categoryRemovedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categories": "الفئات",
+  "categoriesCount": "{count, plural, zero{لا توجد فئات} one{فئة واحدة} two{فئتان} few{{count} فئات} many{{count} فئة} other{{count} فئة}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryName": "اسم الفئة",
+  "addCategory": "إضافة فئة",
+  "editCategory": "تعديل الفئة",
+  "nameRequired": "الاسم مطلوب",
+  "categoryAlreadyExists": "هذه الفئة موجودة بالفعل",
+  "noCategoriesYet": "لا توجد فئات بعد. أضف فئة للبدء.",
+  "retry": "إعادة المحاولة",
+  "categoriesLoadError": "تعذّر تحميل الفئات. تحقق من الاتصال أو الأذونات ثم حاول مرة أخرى.",
+  "categoriesPermissionDenied": "لا تسمح جلستك الحالية بإدارة الفئات. تتطلب الإدارة مستخدمًا مسجّل الدخول بصلاحيات مسؤول.",
+  "categoriesActionError": "تعذّر إكمال التغيير على الفئة. تحقق من الأذونات ثم حاول مرة أخرى.",
+  "categoryCreatedSuccessfully": "تمت إضافة الفئة.",
+  "categoryUpdatedSuccessfully": "تم تحديث الفئة.",
+  "categoryDeletedSuccessfully": "تم حذف الفئة.",
+  "categoryStatusUpdatedSuccessfully": "تم تحديث حالة الفئة.",
+  "categoryActive": "نشطة",
+  "categoryInactive": "غير نشطة",
+  "pending": "قيد الانتظار",
+  "accepted": "مقبول",
+  "rejected": "مرفوض",
+  "changeCommunityStatusQuestion": "هل تريد تغيير حالة المجتمع؟",
+  "communityStatusChangeMessage": "ستتغير حالة «{communityName}» إلى {status}.",
+  "@communityStatusChangeMessage": {
+    "placeholders": {
+      "communityName": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "noCommunitiesHere": "لا توجد مجتمعات هنا",
+  "createdByDate": "أنشأه {creator} • {date}",
+  "@createdByDate": {
+    "placeholders": {
+      "creator": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "clickToViewCommunityDetails": "اضغط لعرض تفاصيل المجتمع",
+  "communityInformation": "معلومات المجتمع",
+  "currentStatus": "الحالة الحالية",
+  "communityStatistics": "إحصاءات المجتمع",
+  "changeCommunityStatus": "تغيير حالة المجتمع",
+  "communityStatusChangeHelp": "يمكنك تغيير هذه الحالة في أي وقت، حتى لو سبق رفض المجتمع.",
+  "communitiesJoined": "المجتمعات التي انضم إليها",
+  "registeredDate": "تاريخ التسجيل: {date}",
+  "@registeredDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "communitiesList": "المجتمعات: {names}",
+  "@communitiesList": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "communities": "المجتمعات",
+  "communitiesCount": "{count, plural, zero{لا توجد مجتمعات} one{مجتمع واحد} two{مجتمعان} few{{count} مجتمعات} many{{count} مجتمعًا} other{{count} مجتمع}}",
+  "@communitiesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "members": "الأعضاء",
+  "lostItemsLabel": "المفقودات",
+  "foundItemsLabel": "المعثرات",
+  "membersCount": "{count, plural, zero{لا يوجد أعضاء} one{عضو واحد} two{عضوان} few{{count} أعضاء} many{{count} عضوًا} other{{count} عضو}}",
+  "@membersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsManagement": "إدارة الأغراض",
+  "totalItemsCount": "إجمالي الأغراض: {count}",
+  "@totalItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchItemOrPlace": "ابحث باسم الغرض أو الموقع...",
+  "resetFilters": "إعادة ضبط عوامل التصفية",
+  "noItemsMatchFilters": "لا توجد أغراض تطابق عوامل التصفية.",
+  "whoTookThisItem": "من استلم هذا الغرض؟",
+  "phoneOptional": "الهاتف (اختياري)",
+  "markAsClaimed": "تحديد على أنه مستلَم",
+  "markAsUnclaimedQuestion": "هل تريد تحديده على أنه غير مستلَم؟",
+  "noItemsYet": "لا توجد أغراض حتى الآن",
+  "seeAll": "عرض الكل",
+  "yourProfile": "ملفك الشخصي",
+  "itemDetails": "تفاصيل الغرض",
+  "lostItemDetails": "تفاصيل الغرض المفقود",
+  "date": "التاريخ",
+  "role": "الدور",
+  "user": "مستخدم",
+  "administrator": "مسؤول",
+  "status": "الحالة",
+  "active": "نشط",
+  "adminAccount": "حساب المسؤول",
+  "goodMorningGreeting": "صباح الخير،",
+  "goodAfternoonGreeting": "مساء الخير،",
+  "goodEveningGreeting": "مساء الخير،",
+  "communityItemListTitle": "الأغراض المفقودة والمعثور عليها",
+  "browseSubtitle": "تصفح",
+  "reportDetails": "تفاصيل البلاغ",
+  "dateLabel": "التاريخ: {date}",
+  "@dateLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "whoRecoveredThisItem": "من استعاد هذا الغرض؟",
+  "receiverFullName": "الاسم الكامل للمستلم",
+  "recordHandover": "تسجيل التسليم",
+  "markAsResolved": "تحديد على أنه تمت معالجته",
+  "rejectReturnReportQuestion": "هل تريد رفض بلاغ إعادة الغرض؟",
+  "removeThisReportQuestion": "هل تريد إزالة هذا البلاغ؟",
+  "addPhotoAction": "إضافة صورة",
+  "verify": "تحقق",
+  "unpin": "إلغاء التثبيت",
+  "pinToTop": "تثبيت في الأعلى",
+  "removeReport": "إزالة البلاغ",
+  "removeMemberQuestion": "هل تريد إزالة العضو؟",
+  "approveRequestQuestion": "هل تريد الموافقة على الطلب؟",
+  "rejectRequestQuestion": "هل تريد رفض الطلب؟",
+  "searchMembers": "ابحث عن الأعضاء",
+  "communityMembersCount": "{count} في المجتمع",
+  "@communityMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityInformationSaved": "تم حفظ معلومات المجتمع",
+  "deleteCommunityQuestion": "هل تريد حذف المجتمع؟",
+  "communitySettings": "إعدادات المجتمع",
+  "manage": "إدارة",
+  "address": "العنوان",
+  "communityGuidelines": "إرشادات المجتمع",
+  "saveChanges": "حفظ التغييرات",
+  "requireApprovalToJoin": "اشتراط الموافقة على الانضمام",
+  "restoreMockCommunity": "استعادة المجتمع التجريبي",
+  "couldNotOpenPhotoPicker": "تعذّر فتح أداة اختيار الصور",
+  "pendingReview": "قيد المراجعة",
+  "newAnnouncement": "إعلان جديد",
+  "messageToCommunity": "رسالة إلى مجتمعك",
+  "editCommunity": "تعديل المجتمع",
+  "communityStatusOpen": "مفتوح",
+  "communityStatusPending": "قيد المراجعة",
+  "postAnnouncement": "نشر الإعلان",
+  "itemsCount": "{count} أغراض",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "membersInCommunity": "{count} في المجتمع",
+  "@membersInCommunity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "findyAdmin": "إدارة Findy",
+  "findyCommunity": "مجتمع Findy",
+  "manageFindyPlatform": "إدارة منصة Findy",
+  "welcomeToFindy": "مرحبًا بك في Findy",
+  "findyTagline": "نساعد الناس على العثور على ما يهمهم.",
+  "mainApp": "التطبيق الرئيسي",
+  "foundItemsTitle": "المعثرات",
+  "items": "الأغراض",
+  "groups": "المجموعات",
+  "people": "الأشخاص",
+  "totalMembers": "إجمالي الأعضاء",
+  "totalCommunities": "إجمالي المجتمعات",
+  "totalLostItems": "إجمالي المفقودات",
+  "totalFoundItems": "إجمالي المعثورات",
+  "pendingRequests": "الطلبات قيد الانتظار",
+  "recentlyFoundItems": "المعثرات حديثًا",
+  "viewAll": "عرض الكل",
+  "pendingCommunityRequests": "طلبات المجتمعات قيد الانتظار",
+  "review": "مراجعة",
+  "noPendingRequests": "لا توجد طلبات قيد الانتظار",
+  "placeholderAdminProfile": "ملف شخصي مؤقت. ستُضاف إعدادات الحساب لاحقًا.",
+  "type": "النوع",
+  "claimStatus": "حالة الاستلام",
+  "allCategories": "جميع الفئات",
+  "allLocations": "جميع المواقع",
+  "resultsFound": "عدد النتائج: {count}",
+  "@resultsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectClaimDate": "اختر تاريخ الاستلام",
+  "claimDate": "تاريخ الاستلام",
+  "recordRecoveredPerson": "سجّل اسم الشخص الذي استعاد «{itemName}».",
+  "@recordRecoveredPerson": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "claimedBy": "استلمه {name}",
+  "@claimedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "claimedByLabel": "تم الاستلام بواسطة",
+  "claimedOn": "تاريخ الاستلام",
+  "markAsUnclaimed": "تحديد على أنه غير مستلَم",
+  "removeRecordedClaimerMessage": "ستتم إزالة اسم المستلم المسجّل ({name})، وسيظهر الغرض مجددًا على أنه بانتظار مالكه.",
+  "@removeRecordedClaimerMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+      "communityDeleted": "تم حذف المجتمع",
+      "communityNoLongerExists": "لم يعد هذا المجتمع موجودًا.",
+      "thisFieldIsRequired": "هذا الحقل مطلوب",
+      "recentLostAndFound": "أحدث المفقودات والمعثورات",
+      "recentActivity": "النشاط الأخير",
+      "yourCommunity": "مجتمعك",
+      "lostReports": "بلاغات المفقودات",
+      "foundReports": "بلاغات المعثورات",
+      "noMembersFound": "لم يتم العثور على أعضاء",
+      "joinedDate": "تاريخ الانضمام: {date}",
+      "@joinedDate": {
+        "placeholders": {
+          "date": {
+            "type": "String"
+          }
+        }
+      },
+      "removeMemberAction": "إزالة العضو",
+      "publicCommunityApprovalHint": "هذا المجتمع عام، لذا ينضم الأشخاص إليه فورًا. فعّل «اشتراط الموافقة» في الإعدادات لمراجعة الطلبات الجديدة.",
+      "requestedDate": "تاريخ الطلب: {date}",
+      "@requestedDate": {
+        "placeholders": {
+          "date": {
+            "type": "String"
+          }
+        }
+      },
+      "memberCountTab": "الأعضاء ({count})",
+      "@memberCountTab": {
+        "placeholders": {
+          "count": {
+            "type": "int"
+          }
+        }
+      },
+      "requestCountTab": "الطلبات ({count})",
+      "@requestCountTab": {
+        "placeholders": {
+          "count": {
+            "type": "int"
+          }
+        }
+      },
+      "communityPhoto": "صورة المجتمع",
+      "nameIsRequired": "الاسم مطلوب",
+      "descriptionIsRequired": "الوصف مطلوب",
+      "communityGuidelinesHelper": "ما يمكن للأعضاء نشره والسلوك المتوقع منهم.",
+      "membership": "العضوية",
+      "privateApprovalDescription": "خاص: توافق على كل طلب أو ترفضه.",
+      "publicJoinDescription": "عام: يمكن لأي شخص الانضمام فورًا.",
+      "communityStatus": "حالة المجتمع",
+      "approvedByFindyAdmin": "وافق عليه مسؤول Findy. يظهر للمستخدمين ومتاح للانضمام.",
+      "dangerZone": "منطقة الخطر",
+      "deletingCommunityDescription": "يؤدي حذف المجتمع إلى إزالة أعضائه وبلاغاته.",
+      "noItemsMatch": "لا توجد أغراض مطابقة",
+      "reportedByWithName": "أبلغ عنه: {name}",
+      "@reportedByWithName": {
+        "placeholders": {
+          "name": {
+            "type": "String"
+          }
+        }
+      },
+      "reporterPhoneLabel": "هاتف المُبلّغ: {phone}",
+      "@reporterPhoneLabel": {
+        "placeholders": {
+          "phone": {
+            "type": "String"
+          }
+        }
+      },
+      "reportedOn": "تاريخ البلاغ: {date}",
+      "@reportedOn": {
+        "placeholders": {
+          "date": {
+            "type": "String"
+          }
+        }
+      },
+      "handoverInformationRecorded": "تم تسجيل معلومات التسليم",
+      "recordWhoReceived": "سجّل اسم من استلم «{itemName}».",
+      "@recordWhoReceived": {
+        "placeholders": {
+          "itemName": {
+            "type": "String"
+          }
+        }
+      },
+      "reportDate": "تاريخ البلاغ",
+      "returnReportedByMember": "أبلغ أحد الأعضاء عن إعادة الغرض",
+      "recoveryInformation": "معلومات الاستعادة",
+      "recoveryDate": "تاريخ الاستعادة",
+      "handoverInformation": "معلومات التسليم",
+      "receiverPhone": "هاتف المستلم",
+      "handoverDate": "تاريخ التسليم",
+      "updateHandoverInformation": "تحديث معلومات التسليم",
+      "recordWhoTookThisItem": "سجّل اسم من أخذ هذا الغرض",
+      "rejectReturnDescription": "ستعود حالة الغرض إلى «مفتوح». ولن يُسجّل {member} على أنه استلمه.",
+      "@rejectReturnDescription": {
+        "placeholders": {
+          "member": {
+            "type": "String"
+          }
+        }
+      },
+      "removeReportDescription": "ستتم إزالة «{itemName}» من المجتمع. استخدم هذا الخيار للبلاغات المزعجة أو غير اللائقة.",
+      "@removeReportDescription": {
+        "placeholders": {
+          "itemName": {
+            "type": "String"
+          }
+        }
+      },
+      "returningItemRecipient": "من استعاد هذا الغرض؟",
+      "recordRecoveredItemPerson": "سجّل اسم من استعاد «{itemName}».",
+      "@recordRecoveredItemPerson": {
+        "placeholders": {
+          "itemName": {
+            "type": "String"
+          }
+        }
+      },
+      "returnReceiverFullName": "الاسم الكامل للمستلم",
+      "lostAndFoundItems": "المفقودات والمعثورات",
+      "browseItemsSubtitle": "تصفّح",
+      "phoneIsRequired": "رقم الهاتف مطلوب",
+      "photoPickerError": "تعذّر فتح أداة اختيار الصور",
+      "announce": "إعلان",
+  "youHaveNoItems": "ليس لديك أي أغراض حتى الآن.",
+  "changeStatus": "تغيير الحالة",
+  "statusApproved": "تمت الموافقة",
+  "statusOpen": "مفتوح",
+  "statusResolved": "تمت المعالجة",
+  "statusClaimed": "تم الاستلام",
+  "statusUnclaimed": "لم يتم الاستلام",
+  "phone": "الهاتف",
+  "creator": "المنشئ",
+  "requestDate": "تاريخ الطلب",
+  "registered": "تاريخ التسجيل",
+  "joined": "تاريخ الانضمام",
+  "created": "تاريخ الإنشاء",
+  "descriptionLabel": "الوصف",
+  "categoryLabel": "الفئة",
+  "communityLabel": "المجتمع",
+  "finder": "الشخص الذي عثر على الغرض",
+  "finderPhone": "هاتف الشخص الذي عثر على الغرض",
+  "reportedBy": "مقدّم البلاغ",
+  "reporterPhone": "هاتف مقدّم البلاغ",
+  "receivedBy": "المستلم",
+  "recoveredBy": "الشخص الذي استعاد الغرض",
+  "note": "ملاحظة",
+  "member": "عضو",
+  "phoneOrEmailLabel": "الهاتف أو البريد الإلكتروني",
+  "viewDetails": "عرض التفاصيل",
+  "findy": "Findy",
+  "removeMemberConfirmation": "ستتم إزالة {name} من هذا المجتمع.",
+  "@removeMemberConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "approveRequestConfirmation": "سينضم {name} إلى المجتمع.",
+  "@approveRequestConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rejectRequestConfirmation": "لن يتمكن {name} من الانضمام عبر هذا الطلب.",
+  "@rejectRequestConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCommunityConfirmation": "سيؤدي ذلك إلى حذف «{name}» وإزالة جميع أعضائه وبلاغاته. لا يمكن التراجع عن هذا الإجراء.",
+  "@deleteCommunityConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "theMember": "العضو",
+  "confirm": "تأكيد",
+  "returned": "تمت إعادته",
+  "itemAtLocation": "{status} في {location}",
+  "@itemAtLocation": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "activityAnnouncement": "إعلان: {message}",
+  "@activityAnnouncement": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "activityHandoverRecorded": "تم تسجيل تسليم {itemName}",
+  "@activityHandoverRecorded": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "activityMemberJoined": "انضم {name} إلى المجتمع",
+  "@activityMemberJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityCommunityApproved": "وافق مسؤول Findy على المجتمع",
+  "activityCommunityInformationUpdated": "تم تحديث معلومات المجتمع",
+  "activityApprovalRequired": "أصبح الانضمام يتطلب موافقة",
+  "activityCommunityNowPublic": "أصبح المجتمع عامًا",
+  "activityReportPinned": "تم تثبيت {itemName}",
+  "@activityReportPinned": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "activityReportUnpinned": "تم إلغاء تثبيت {itemName}",
+  "@activityReportUnpinned": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "activityItemRecovered": "استعاد {name} الغرض {itemName}",
+  "@activityItemRecovered": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityItemHandedOver": "تم تسليم {itemName} إلى {name}",
+  "@activityItemHandedOver": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityReturnReportRejected": "تم رفض بلاغ إعادة {itemName}",
+  "@activityReturnReportRejected": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "activityReportRemoved": "تمت إزالة البلاغ: {itemName}",
+  "@activityReportRemoved": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "activityMemberRemoved": "تمت إزالة {name} من المجتمع",
+  "@activityMemberRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityJoinRequestRejected": "تم رفض طلب انضمام {name}",
+  "@activityJoinRequestRejected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

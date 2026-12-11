@@ -1,0 +1,5 @@
+{
+    "java.compile.nullAnalysis.mode": "automatic",
+    "cmake.sourceDirectory": "C:/Users/Aya/Desktop/flutter_project/hello_ensia/linux",
+    "git.ignoreLimitWarning": true
+}
